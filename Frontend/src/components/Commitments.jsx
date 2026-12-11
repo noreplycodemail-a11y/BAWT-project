@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const commitments = [
   {
     title: "Environmental stewardship",
@@ -38,20 +40,22 @@ const commitments = [
 ];
 
 export default function Commitments() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
     <section
-      className="border-y border-[#e8eee9] bg-[#fbfcfa] px-5 py-16 md:py-24"
+      className="border-y border-[#e8eee9] bg-[#fbfcfa] px-4 py-10 md:px-5 md:py-28"
       id="commitments"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-12 grid gap-5 md:grid-cols-[1fr_.8fr] md:items-end lg:mb-16">
+        <div className="mb-6 grid gap-3 md:mb-12 md:grid-cols-[1fr_.8fr] md:items-end lg:mb-20">
           <div data-reveal>
             <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
               <span className="h-0.5 w-7 bg-[#f2cf45]"></span>
               How we work
             </p>
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl">
               Our <span className="text-[#176f4e]">commitments</span>
             </h2>
           </div>
@@ -64,65 +68,74 @@ export default function Commitments() {
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {/* Editorial List Layout */}
+        <div className="border-t border-[#dfe9e1]">
           {commitments.map((commitment, index) => (
-            <article
-              className="group relative overflow-hidden rounded-2xl border border-[#dfe9e1] bg-white p-6 sm:p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#073f2b] hover:bg-[#073f2b] hover:shadow-2xl"
-              data-reveal
+            <div
               key={commitment.title}
+              className={`group relative grid gap-2 border-b border-[#dfe9e1] py-4 md:grid-cols-[120px_1fr_1.2fr] md:items-center md:gap-10 md:py-10 md:transition-colors md:duration-500 md:hover:bg-[#f3f8f4] ${
+                index >= 4 && !showAll ? "hidden md:grid" : "grid"
+              }`}
+              data-reveal
               style={{ transitionDelay: `${index * 50}ms` }}
             >
-              {/* Left Yellow Accent Bar on Hover */}
-              <div className="absolute left-0 top-0 h-full w-1.5 bg-[#f2cf45] scale-y-0 origin-top transition-transform duration-500 group-hover:scale-y-100"></div>
+              {/* Left Yellow Bar on Hover */}
+              <div className="absolute left-0 top-0 h-full w-1 bg-[#f2cf45] scale-y-0 origin-top transition-transform duration-500 group-hover:scale-y-100"></div>
 
-              {/* Big Background Number */}
-              <span className="absolute -right-2 -top-6 text-8xl font-black text-[#12392d]/5 transition-colors duration-500 group-hover:text-white/5 select-none pointer-events-none">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              {/* Column 1: Number & Category */}
+              <div className="flex flex-row items-center justify-between gap-3 pl-3 md:flex-col md:items-start md:justify-start md:gap-2 md:pl-6">
+                <span className="text-2xl font-black text-[#12392d]/10 md:text-4xl md:transition-colors md:duration-500 md:group-hover:text-[#176f4e]/20">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#176f4e] md:mt-2">
+                  {commitment.category}
+                </span>
+              </div>
 
-              <div className="relative z-10 flex flex-col h-full">
-                {/* Category Badge */}
-                <div className="mb-5 flex items-center gap-2">
-                  <span className="flex h-2 w-2 rounded-full bg-[#e6bd4b] transition-all duration-300 group-hover:scale-150 group-hover:bg-[#f2cf45]"></span>
-                  <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#176f4e] transition-colors duration-300 group-hover:text-[#f2cf45]">
-                    {commitment.category}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="mb-3 text-xl font-bold leading-snug text-[#12392d] transition-colors duration-300 group-hover:text-white">
+              {/* Column 2: Title */}
+              <div className="pl-4 md:pl-0">
+                <h3 className="text-base font-bold leading-snug text-[#12392d] md:text-3xl md:transition-colors md:duration-300 md:group-hover:text-[#176f4e]">
                   {commitment.title}
                 </h3>
+              </div>
 
-                {/* Description */}
-                <p className="text-sm leading-relaxed text-[#596a60] transition-colors duration-300 group-hover:text-slate-300 flex-grow">
+              {/* Column 3: Description */}
+              <div className="pl-4 md:pl-0">
+                <p className="line-clamp-2 text-xs leading-relaxed text-[#596a60] md:line-clamp-none md:text-base">
                   {commitment.description}
                 </p>
               </div>
-            </article>
+            </div>
           ))}
         </div>
+        <button
+          type="button"
+          className="mt-5 w-full rounded-full border border-[#176f4e]/25 py-3 text-xs font-bold text-[#176f4e] md:hidden"
+          onClick={() => setShowAll((current) => !current)}
+          aria-expanded={showAll}
+        >
+          {showAll ? "Show less" : "View all commitments"}
+        </button>
 
-        {/* Bottom Callout Box */}
+        {/* Bottom Callout Box - Upgraded */}
         <div
-          className="mt-10 relative overflow-hidden rounded-3xl bg-[#073f2b] p-8 sm:p-10 md:grid md:grid-cols-[.8fr_1.2fr] md:items-center md:gap-10 lg:mt-14 lg:p-12 shadow-xl"
+          className="mt-16 relative overflow-hidden rounded-[2rem] bg-[#073f2b] p-8 sm:p-12 md:grid md:grid-cols-[.8fr_1.2fr] md:items-center md:gap-12 lg:mt-24 lg:p-16 shadow-2xl"
           data-reveal
         >
-          {/* Decorative background circles */}
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/5 blur-2xl"></div>
-          <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#f2cf45]/10 blur-xl"></div>
+          {/* Decorative Elements */}
+          <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 h-64 w-64 rounded-full bg-[#f2cf45]/10 blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 h-48 w-48 rounded-full bg-[#176f4e]/40 blur-2xl"></div>
 
           <div className="relative z-10">
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#f2cf45]">
+            <p className="inline-block rounded-full bg-[#f2cf45]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-[#f2cf45]">
               From expertise to action
             </p>
-            <h3 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
+            <h3 className="mt-6 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
               Local impact, <br className="hidden sm:block" /> built together.
             </h3>
           </div>
-          <div className="relative z-10 mt-6 md:mt-0">
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+          <div className="relative z-10 mt-8 md:mt-0 border-l-2 border-[#f2cf45]/30 pl-6 md:pl-8">
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
               We bridge the gap between institutional expertise and grassroots
               execution. Our diverse pool of specialists—spanning corporate
               leaders, government scholars, and retired industry veterans—delivers

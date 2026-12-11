@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     if (
@@ -70,7 +71,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const updateScrollState = () => setShowBackToTop(window.scrollY > 500);
+    const updateScrollState = () => {
+      const scrollTop = window.scrollY;
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollableHeight > 0
+          ? Math.min(100, Math.max(0, (scrollTop / scrollableHeight) * 100))
+          : 0;
+
+      setShowBackToTop(scrollTop > 500);
+      setScrollProgress(progress);
+    };
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
 
@@ -105,6 +117,15 @@ export default function App() {
 
   return (
     <>
+      <div
+        className="fixed inset-x-0 top-0 z-[100] h-1 bg-transparent"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-[#073f2b] via-[#176f4e] to-[#72b54a] transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
       <Navbar />
       <main id="top">
         <Hero />
@@ -117,7 +138,7 @@ export default function App() {
       </main>
       <Footer />
       <button
-        className={`fixed bottom-6 right-6 z-50 grid h-12 w-12 place-items-center rounded-full border border-[#f2cf45]/60 bg-[#073f2b] text-xl font-bold text-[#f2cf45] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#0d5037] ${
+        className={`fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full p-1 shadow-xl transition duration-300 hover:-translate-y-1 md:bottom-6 md:right-6 ${
           showBackToTop
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-3 opacity-0"
@@ -127,8 +148,13 @@ export default function App() {
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         onClick={scrollToTop}
+        style={{
+          background: `conic-gradient(#176f4e ${scrollProgress}%, #dfe9e1 ${scrollProgress}% 100%)`,
+        }}
       >
-        ↑
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-[#073f2b] text-center text-white">
+          <span className="text-sm font-bold leading-none text-[#f2cf45]">↑</span>
+        </span>
       </button>
     </>
   );

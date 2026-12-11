@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import bawtLogo from "../../assets/bawt-navbar-logo.png";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,7 +58,7 @@ export default function Navbar() {
           <a className="group flex items-center gap-3 shrink-0" href="#top">
             <img
               className="h-12 w-auto shrink-0 object-contain md:h-14"
-              src="/assets/bawt-navbar-logo.png"
+              src={bawtLogo}
               alt="Logo"
             />
             <span className="text-base font-bold leading-[1.15] tracking-tight text-[#0f2e24] md:text-[17px]">

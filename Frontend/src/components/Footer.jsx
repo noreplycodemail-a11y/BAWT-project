@@ -1,3 +1,6 @@
+import bawtLogo from "../../assets/bawt-navbar-logo.png";
+import codeCrafterLogo from "../../assets/code-crafter-logo.png";
+
 export default function Footer() {
   return (
     <section className="border-t border-[#eee8d7] bg-[#faf8f0] pt-12 text-[#12392d]" id="partner">
@@ -19,7 +22,7 @@ export default function Footer() {
             <div className="mb-5 flex items-center gap-3">
               <img
                 className="h-16 w-auto object-contain md:h-20"
-                src="/assets/bawt-navbar-logo.png"
+                src={bawtLogo}
                 alt="Brothers & Associates Welfare Trust"
               />
               <span className="text-lg font-bold leading-[1.15] tracking-tight text-white md:text-xl">
@@ -79,10 +82,15 @@ export default function Footer() {
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-5 text-center md:flex-row md:px-8 md:text-left lg:px-10">
             <p className="text-xs text-slate-400">© {new Date().getFullYear()} Brothers & Associates Welfare Trust. All rights reserved.</p>
             <p className="text-xs text-slate-400">Inspire <span className="text-[#f2cf45]">·</span> Transform <span className="text-[#f2cf45]">·</span> Empower</p>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-slate-400">Designed & developed by</span>
-              <img className="h-8 w-auto object-contain" src="/assets/code-crafter-logo.png" alt="Code Crafter Web Solutions" />
-            </div>
+            <a 
+  href="https://codecrafter.co.in/" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+>
+  <span className="text-xs text-slate-400">Designed & developed by</span>
+  <img className="h-8 w-auto object-contain" src={codeCrafterLogo} alt="Code Crafter Web Solutions" />
+</a>
           </div>
         </div>
       </footer>

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const impactAreas = [
   "Advancing environmental protection through large-scale plantation, green landscaping, and nature-based solutions for carbon emission reduction.",
   "Providing comprehensive capacity-building initiatives and technical support to optimize productivity in farming, horticulture, fisheries, and animal husbandry.",
@@ -10,13 +12,15 @@ const impactAreas = [
 ];
 
 export default function CoreImpact() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
     <section
-      className="border-y border-[#dfe9e1] bg-[#f7faf6] px-5 py-16 md:py-24"
+      className="border-y border-[#dfe9e1] bg-[#f7faf6] px-4 py-10 md:px-5 md:py-24"
       id="core-impact"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-9 grid gap-5 md:grid-cols-[1.05fr_.95fr] md:items-end lg:mb-12">
+        <div className="mb-5 grid gap-3 md:mb-9 md:grid-cols-[1.05fr_.95fr] md:items-end lg:mb-12">
           <div data-reveal>
             <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
               <span className="h-0.5 w-7 bg-[#f2cf45]"></span>
@@ -55,21 +59,31 @@ export default function CoreImpact() {
             </p>
           </div>
 
-          <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
+          <ul className="grid gap-2 md:grid-cols-2 md:gap-4">
             {impactAreas.map((area, index) => (
               <li
-                className="flex items-start gap-3 rounded-xl border border-white/80 bg-white/80 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#9fc5a8] hover:shadow-md sm:p-5"
+                className={`flex items-start gap-2 rounded-xl border border-white/80 bg-white/80 p-3 shadow-sm md:gap-3 md:p-5 md:transition md:duration-300 md:hover:-translate-y-0.5 md:hover:border-[#9fc5a8] md:hover:shadow-md ${
+                  index >= 4 && !showAll ? "hidden md:flex" : "flex"
+                }`}
                 key={area}
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2cf45]/35 text-xs font-bold text-[#176f4e]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="pt-1 text-sm leading-relaxed text-[#344a3d]">
+                <p className="line-clamp-2 pt-1 text-xs leading-relaxed text-[#344a3d] md:line-clamp-none md:text-sm">
                   {area}
                 </p>
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className="mt-4 w-full rounded-full border border-[#176f4e]/25 py-3 text-xs font-bold text-[#176f4e] md:hidden"
+            onClick={() => setShowAll((current) => !current)}
+            aria-expanded={showAll}
+          >
+            {showAll ? "Show less" : "View all priorities"}
+          </button>
         </div>
       </div>
     </section>

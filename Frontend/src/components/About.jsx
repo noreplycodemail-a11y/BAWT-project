@@ -1,3 +1,5 @@
+import communityImage from "../../assets/image-3.jpeg";
+
 export default function About() {
   return (
     <section className="border-y border-[#dfe9e1] bg-[#f4f8f5] px-5 py-16 md:py-24" id="about">
@@ -25,7 +27,7 @@ export default function About() {
         </div>
         <div className="group relative" data-reveal>
           <div className="overflow-hidden rounded-[2rem] shadow-xl">
-            <img className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" src="/assets/image-3.jpeg" alt="Community participants and trainers at a trust event" />
+            <img className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" src={communityImage} alt="Community participants and trainers at a trust event" />
           </div>
           <div className="absolute -bottom-5 left-4 max-w-[260px] rounded-2xl bg-[#e6bd4b] px-5 py-4 text-[#263b32] shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl sm:left-8">
             <p className="text-sm font-bold">Community at the centre</p>

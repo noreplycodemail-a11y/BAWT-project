@@ -1,20 +1,24 @@
 import { useEffect, useState } from "react";
+import image1 from "../../assets/image-1.jpeg";
+import image3 from "../../assets/image-3.jpeg";
+import image5 from "../../assets/image-5.jpeg";
+import image6 from "../../assets/image-6.jpeg";
 
 const heroSlides = [
   {
-    src: "/assets/image-1.jpeg",
+    src: image1,
     alt: "Community program participants receiving recognition",
   },
   {
-    src: "/assets/image-3.jpeg",
+    src: image3,
     alt: "Community members and trainers at a capacity-building event",
   },
   {
-    src: "/assets/image-5.jpeg",
+    src: image5,
     alt: "Community members taking part in a skills workshop",
   },
   {
-    src: "/assets/image-6.jpeg",
+    src: image6,
     alt: "Experts leading a community training session",
   },
 ];
@@ -42,16 +46,16 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-white">
-      <div className="mx-auto grid min-h-[calc(100svh-114px)] max-w-7xl items-center px-5 md:grid-cols-[.92fr_1.08fr] md:px-8 lg:px-10">
+      <div className="mx-auto grid min-h-[calc(100svh-114px)] max-w-7xl items-center px-4 md:grid-cols-[.92fr_1.08fr] md:px-8 lg:px-10">
         <div className="relative z-10 py-6 md:py-5 lg:py-6" data-hero-enter="copy">
           <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#176f4e]">
             <span className="h-0.5 w-8 bg-[#f2cf45]"></span>
             Inspire · Transform · Empower
           </p>
-          <h1 className="max-w-2xl text-4xl font-bold leading-none tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl 2xl:text-7xl">
+          <h1 className="max-w-2xl text-3xl font-bold leading-none tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl 2xl:text-7xl">
             Catalyzing sustainable change, <span className="box-decoration-clone bg-gradient-to-r from-[#176f4e] via-[#159266] to-[#75a93d] bg-clip-text text-transparent">empowering communities.</span>
           </h1>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-[#596a60] md:text-lg">
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#596a60] md:text-lg">
             Together for a greener, healthier and more inclusive tomorrow.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -64,7 +68,7 @@ export default function Hero() {
           </div>
         </div>
         <div
-          className="relative min-h-[350px] md:h-[min(76svh,580px)]"
+          className="relative min-h-[260px] md:h-[min(76svh,580px)] md:min-h-[350px]"
           data-hero-enter="visual"
           role="region"
           aria-roledescription="carousel"
