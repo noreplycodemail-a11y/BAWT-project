@@ -2,39 +2,189 @@ import farmerImage from "../../assets/image-4.jpeg";
 import communityImage from "../../assets/image-5.jpeg";
 import workshopImage from "../../assets/image-6.jpeg";
 
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Leaf,
+  Users,
+  GraduationCap,
+} from "lucide-react";
+
+import {
+  handleSpotlightMove,
+  resetSpotlightTilt,
+} from "../utils/motion";
+
 const initiatives = [
-  [farmerImage, "Farmer capacity building"],
-  [communityImage, "Community skills & livelihoods"],
-  [workshopImage, "Expert-led workshops"],
+  {
+    image: farmerImage,
+    title: "Farmer Capacity Building",
+    description:
+      "Building knowledge, strengthening agricultural skills and creating better opportunities for farmers.",
+    icon: Leaf,
+  },
+  {
+    image: communityImage,
+    title: "Community Skills & Livelihoods",
+    description:
+      "Empowering communities through practical skills, sustainable livelihoods and local participation.",
+    icon: Users,
+  },
+  {
+    image: workshopImage,
+    title: "Expert-led Workshops",
+    description:
+      "Connecting people with expert guidance, knowledge and opportunities for meaningful growth.",
+    icon: GraduationCap,
+  },
 ];
 
 export default function Impact() {
   return (
-    <section className="border-y border-[#eee8d7] bg-[#faf8f0] py-10 text-[#12392d] md:py-24" id="impact">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
-        <div className="mb-7 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
-          <div data-reveal>
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]"><span className="h-0.5 w-7 bg-[#f2cf45]"></span> Our initiatives</p>
-            <h2 className="max-w-md text-2xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Driving change across <span className="sm:block">communities.</span>
+    <section
+      id="impact"
+      className="section-seam relative overflow-hidden border-t border-[#dce8de] bg-white px-5 py-16 text-[#12392D] md:py-24"
+    >
+      {/* Background Decorations */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#DDEBD7]/40 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#E6EEDB]/60 blur-[100px]" />
+
+      <div className="relative mx-auto max-w-7xl">
+
+        {/* Section Heading */}
+        <div className="mb-10 flex flex-col justify-between gap-8 lg:mb-14 lg:flex-row lg:items-end">
+          <div data-reveal="left">
+            {/* Eyebrow */}
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-9 bg-[#E8BD28]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#176F4E]">
+                Our Initiatives & Impact
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h2 className="max-w-[720px] text-4xl font-extrabold leading-[1.12] tracking-[-0.045em] text-[#12392D] sm:text-5xl lg:text-[60px]">
+              Turning ideas into
+              <br className="hidden sm:block" />
+              <span className="text-[#178052]">
+                meaningful impact.
+              </span>
             </h2>
-            <p className="mt-2 text-sm text-[#596a60]">Skills, opportunity and local action for a more progressive society.</p>
+
+            <p className="mt-5 max-w-[540px] text-sm leading-7 text-[#68766D] sm:text-base">
+              Discover how we work with communities, create opportunities
+              and bring sustainable change through meaningful initiatives.
+            </p>
           </div>
-          <a className="inline-flex items-center gap-3 rounded-full border border-[#176f4e]/30 px-4 py-2 text-xs font-semibold text-[#176f4e] transition hover:border-[#176f4e] hover:bg-[#176f4e] hover:text-white" data-reveal href="#team">Meet our experts <span>↗</span></a>
+
+          {/* View All Button */}
+          <a
+            href="#team"
+            data-reveal="right"
+            className="group inline-flex w-fit items-center gap-4 rounded-full border border-[#176F4E]/25 bg-white px-6 py-4 text-sm font-bold text-[#176F4E] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#176F4E] hover:bg-[#176F4E] hover:text-white hover:shadow-lg"
+          >
+            Explore Our Work
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#176F4E]/10 transition-all duration-300 group-hover:bg-white/20">
+              <ArrowUpRight
+                size={17}
+                className="transition-transform duration-300 group-hover:rotate-45"
+              />
+            </span>
+          </a>
         </div>
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
-          {initiatives.map(([image, title], index) => (
-            <article className="w-[78vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e8eee9] bg-white shadow-sm md:w-auto md:shrink md:transition md:duration-300 md:hover:-translate-y-1 md:hover:shadow-lg" data-reveal key={image} style={{ transitionDelay: `${index * 100}ms` }}>
-              <div className="overflow-hidden">
-                <img className="h-40 w-full object-cover md:h-52 md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-[1.05]" src={image} alt={title} />
-              </div>
-              <div className="flex items-center justify-between gap-2 px-5 py-4">
-                <h3 className="text-sm font-semibold text-[#12392d]">{title}</h3>
-                <span className="shrink-0 text-xs font-semibold text-[#176f4e] transition-transform duration-300 group-hover:translate-x-1">Our work</span>
-              </div>
-            </article>
-          ))}
+
+        {/* Section Divider Line */}
+        <hr className="mb-10 border-t border-[#DCE7D9]" />
+
+        {/* Initiatives Grid (Sharp Cards & Less Gap) */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {initiatives.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <article
+                key={item.title}
+                data-reveal
+                style={{
+                  transitionDelay: `${index * 100}ms`,
+                  "--spotlight-color": "rgb(242 207 69 / 12%)",
+                }}
+                onPointerMove={(e) => handleSpotlightMove(e, 3)}
+                onPointerLeave={resetSpotlightTilt}
+                // Sharp Cards (rounded-none) with Yellow Border on Hover
+                className="group relative overflow-hidden rounded-none border border-[#E5EAE0] bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#f2cf45] hover:shadow-[0_20px_40px_rgba(242,207,69,0.12)]"
+              >
+                {/* Image Section */}
+                <div className="relative h-[240px] overflow-hidden sm:h-[260px]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+
+                  {/* Image Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-80" />
+                </div>
+
+                {/* Content Section */}
+                <div className="flex flex-col p-5 sm:p-6">
+                  
+                  {/* Icon & Title Row */}
+                  <div className="mb-4 flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#EAF2E9] text-[#176F4E] transition-colors duration-300 group-hover:bg-[#176F4E] group-hover:text-white">
+                      <Icon size={20} strokeWidth={2} />
+                    </div>
+                    <h3 className="text-lg font-bold leading-snug tracking-tight text-[#12392D] mt-1">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#718077]">
+                    {item.description}
+                  </p>
+
+                  {/* Bottom Row */}
+                  <div className="mt-6 flex items-center justify-between border-t border-[#EAEFE9] pt-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#176F4E]">
+                      Our Work
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center bg-[#EAF2E9] text-[#176F4E] transition-all duration-300 group-hover:bg-[#f2cf45] group-hover:text-[#12392D]">
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </span>
+                  </div>
+                </div>
+
+              </article>
+            );
+          })}
         </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-md border border-[#DCE7D9] bg-[#f4f8f5] px-6 py-6 sm:flex-row sm:px-8">
+          <div>
+            <h3 className="text-lg font-bold text-[#12392D] sm:text-xl">
+              Together, we can create lasting change.
+            </h3>
+            <p className="mt-1 text-sm text-[#78847A]">
+              Be a part of our journey towards a stronger society.
+            </p>
+          </div>
+          <a
+            href="#partner"
+            className="group inline-flex shrink-0 items-center gap-2 bg-[#073F2D] px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#176F4E] hover:shadow-lg"
+          >
+            Get Involved
+            <ArrowUpRight
+              size={16}
+              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
+        </div>
+
       </div>
     </section>
   );

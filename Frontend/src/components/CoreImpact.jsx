@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
 
 const impactAreas = [
   "Advancing environmental protection through large-scale plantation, green landscaping, and nature-based solutions for carbon emission reduction.",
@@ -13,17 +14,25 @@ const impactAreas = [
 
 export default function CoreImpact() {
   const [showAll, setShowAll] = useState(false);
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    if (!showAll || !listRef.current) return;
+    listRef.current.querySelectorAll("[data-reveal]").forEach((el) => {
+      el.classList.add("is-visible");
+    });
+  }, [showAll]);
 
   return (
     <section
-      className="border-y border-[#dfe9e1] bg-[#f7faf6] px-4 py-10 md:px-5 md:py-24"
+      className="section-seam border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24"
       id="core-impact"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-5 grid gap-3 md:mb-9 md:grid-cols-[1.05fr_.95fr] md:items-end lg:mb-12">
-          <div data-reveal>
+          <div data-reveal="left">
             <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-              <span className="h-0.5 w-7 bg-[#f2cf45]"></span>
+              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
               Our purpose
             </p>
             <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[#12392d] sm:text-4xl lg:text-5xl">
@@ -33,7 +42,8 @@ export default function CoreImpact() {
           </div>
           <p
             className="max-w-2xl text-base leading-relaxed text-[#596a60] md:justify-self-end md:text-lg"
-            data-reveal
+            data-reveal="right"
+            style={{ transitionDelay: "90ms" }}
           >
             Our Welfare Trust believes in the power of collaboration, where people,
             communities, and organizations work together to achieve shared goals,
@@ -42,8 +52,8 @@ export default function CoreImpact() {
         </div>
 
         <div
-          className="rounded-[1.75rem] border border-[#cfe2d2] bg-[#e5f1e6] p-5 sm:p-7 lg:rounded-[2rem] lg:p-10"
-          data-reveal
+          className="relative overflow-hidden rounded-lg border border-[#cfe2d2] bg-[#e5f1e6] p-5 sm:p-7 lg:p-10"
+          data-reveal="scale"
         >
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
             <div>
@@ -59,18 +69,25 @@ export default function CoreImpact() {
             </p>
           </div>
 
-          <ul className="grid gap-2 md:grid-cols-2 md:gap-4">
+          <ul ref={listRef} className="grid gap-2 md:grid-cols-2 md:gap-4">
             {impactAreas.map((area, index) => (
               <li
-                className={`flex items-start gap-2 rounded-xl border border-white/80 bg-white/80 p-3 shadow-sm md:gap-3 md:p-5 md:transition md:duration-300 md:hover:-translate-y-0.5 md:hover:border-[#9fc5a8] md:hover:shadow-md ${
+                className={`spotlight-card tilt-card group items-start gap-2 rounded-md border border-white/80 bg-white/85 p-3 shadow-sm md:gap-3 md:p-5 md:hover:-translate-y-1 md:hover:border-[#9fc5a8] md:hover:bg-white md:hover:shadow-[0_14px_30px_rgb(23,111,78,0.09)] ${
                   index >= 4 && !showAll ? "hidden md:flex" : "flex"
                 }`}
                 key={area}
+                data-reveal="scale"
+                style={{
+                  transitionDelay: `${index * 55}ms`,
+                  "--spotlight-color": "rgb(23 111 78 / 11%)",
+                }}
+                onPointerMove={(e) => handleSpotlightMove(e, 2.5)}
+                onPointerLeave={resetSpotlightTilt}
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2cf45]/35 text-xs font-bold text-[#176f4e]">
+                <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2cf45]/40 text-xs font-bold text-[#176f4e] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#073f2b] group-hover:text-[#f2cf45]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="line-clamp-2 pt-1 text-xs leading-relaxed text-[#344a3d] md:line-clamp-none md:text-sm">
+                <p className="relative z-10 line-clamp-2 pt-1 text-xs leading-relaxed text-[#344a3d] transition-colors duration-300 group-hover:text-[#12392d] md:line-clamp-none md:text-sm">
                   {area}
                 </p>
               </li>
@@ -78,7 +95,7 @@ export default function CoreImpact() {
           </ul>
           <button
             type="button"
-            className="mt-4 w-full rounded-full border border-[#176f4e]/25 py-3 text-xs font-bold text-[#176f4e] md:hidden"
+            className="mt-4 w-full rounded-full border border-[#176f4e]/25 py-3 text-xs font-bold text-[#176f4e] transition-colors hover:bg-[#176f4e] hover:text-white md:hidden"
             onClick={() => setShowAll((current) => !current)}
             aria-expanded={showAll}
           >

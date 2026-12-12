@@ -36,7 +36,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px 40px 0px" },
     );
 
     const initiallyVisible = [];
@@ -96,7 +96,7 @@ export default function App() {
       return;
     }
 
-    const duration = Math.min(6500, Math.max(1800, startY * 1.5));
+    const duration = Math.min(1100, Math.max(450, startY * 0.35));
     const startedAt = performance.now();
     const animateScroll = (currentTime) => {
       const progress = Math.min((currentTime - startedAt) / duration, 1);
@@ -122,8 +122,8 @@ export default function App() {
         aria-hidden="true"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#073f2b] via-[#176f4e] to-[#72b54a] transition-[width] duration-150"
-          style={{ width: `${scrollProgress}%` }}
+          className="h-full origin-left bg-gradient-to-r from-[#073f2b] via-[#176f4e] to-[#f2cf45] transition-transform duration-150"
+          style={{ transform: `scaleX(${scrollProgress / 100})` }}
         />
       </div>
       <Navbar />
