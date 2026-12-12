@@ -3,7 +3,7 @@ import image1 from "../../assets/image-1.jpeg";
 import image3 from "../../assets/image-3.jpeg";
 // import image5 from "../../assets/image-5.jpeg";
 //import image6 from "../../assets/image-6.jpeg";
-import { useCountUp } from "../utils/motion";
+import { BTN_SHIMMER_CLASS, useCountUp } from "../utils/motion";
 
 const heroSlides = [
   {
@@ -106,8 +106,8 @@ export default function Hero() {
           ========================================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {/* Soft Ambient Glows */}
-        <div className="ambient-orb absolute -left-24 top-8 h-64 w-64 rounded-full bg-[#176f4e]/8 blur-3xl"></div>
-        <div className="ambient-orb-slow absolute left-1/3 top-1/4 h-56 w-56 rounded-full bg-[#ecc244]/10 blur-3xl"></div>
+        <div className="animate-[orb-drift_14s_ease-in-out_infinite] absolute -left-24 top-8 h-64 w-64 rounded-full bg-[#176f4e]/8 blur-3xl"></div>
+        <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] absolute left-1/3 top-1/4 h-56 w-56 rounded-full bg-[#ecc244]/10 blur-3xl"></div>
 
         {/* Left Edge Decorative Leaf Peek */}
         <svg className="absolute -left-2 top-36 hidden h-20 w-10 text-[#3c8d4e]/85 xl:block" viewBox="0 0 40 90" fill="currentColor">
@@ -182,8 +182,7 @@ export default function Hero() {
           <div className="py-1">
             {/* Eyebrow Pill */}
             <div
-              className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#176f4e]/25 bg-white/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#0f2e24] shadow-2xs"
-              data-hero-enter="eyebrow"
+              className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#176f4e]/25 bg-white/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#0f2e24] shadow-2xs animate-[hero-mask-up_620ms_40ms_cubic-bezier(0.22,1,0.36,1)_both]"
             >
               <svg className="h-3.5 w-3.5 text-[#176f4e]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
@@ -193,14 +192,13 @@ export default function Hero() {
 
             {/* 4-Line Editorial Headline */}
             <h1
-              className="text-3xl font-extrabold leading-[1.03] tracking-tight text-[#0c2c20] sm:text-4xl lg:text-[2.75rem] xl:text-[3.35rem]"
-              data-hero-enter="title"
+              className="text-3xl font-extrabold leading-[1.03] tracking-tight text-[#0c2c20] sm:text-4xl lg:text-[2.75rem] xl:text-[3.35rem] animate-[hero-mask-up_760ms_120ms_cubic-bezier(0.22,1,0.36,1)_both]"
             >
               Catalyzing
               <br />
               sustainable change,
               <br />
-              <span className="hero-gradient-text bg-gradient-to-r from-[#176f4e] via-[#1b875e] to-[#2e9957] bg-clip-text italic text-transparent">
+              <span className="bg-[length:200%_auto] animate-[gradient-flow_6s_ease-in-out_infinite] bg-gradient-to-r from-[#176f4e] via-[#1b875e] to-[#2e9957] bg-clip-text italic text-transparent">
                 empowering
               </span>
               <br />
@@ -219,7 +217,7 @@ export default function Hero() {
                     stroke="#ecc244"
                     strokeWidth="6"
                     strokeLinecap="round"
-                    className="brush-underline-path"
+                    className="[stroke-dasharray:420] [stroke-dashoffset:420] animate-[brush-draw_1000ms_480ms_cubic-bezier(0.22,1,0.36,1)_forwards]"
                   />
                 </svg>
               </span>
@@ -227,17 +225,16 @@ export default function Hero() {
 
             {/* Subtitle */}
             <p
-              className="mt-3.5 max-w-md text-sm leading-relaxed text-[#4f6257] md:text-[15.5px]"
-              data-hero-enter="subtitle"
+              className="mt-3.5 max-w-md text-sm leading-relaxed text-[#4f6257] md:text-[15.5px] animate-[hero-mask-up_700ms_220ms_cubic-bezier(0.22,1,0.36,1)_both]"
             >
               Together for a greener, healthier and more inclusive tomorrow. Creating meaningful impact through community-driven initiatives.
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-5 flex flex-wrap items-center gap-4" data-hero-enter="actions">
+            <div className="mt-5 flex flex-wrap items-center gap-4 animate-[hero-mask-up_700ms_320ms_cubic-bezier(0.22,1,0.36,1)_both]">
               <a
                 href="#core-impact"
-                className="btn-shimmer group inline-flex items-center gap-2.5 rounded-full bg-[#0b3b29] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgb(11,59,41,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#13543b] hover:shadow-[0_16px_34px_rgb(11,59,41,0.3)]"
+                className={`${BTN_SHIMMER_CLASS} group inline-flex items-center gap-2.5 rounded-full bg-[#0b3b29] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgb(11,59,41,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#13543b] hover:shadow-[0_16px_34px_rgb(11,59,41,0.3)]`}
               >
                 Discover Our Work
                 <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
@@ -259,15 +256,14 @@ export default function Hero() {
 
           {/* RIGHT ORGANIC ARCHED PHOTO FRAME + FLOATING STAT CARD */}
           <div
-            className="relative mx-auto w-full max-w-[560px] pb-4 lg:max-w-none lg:pb-0"
-            data-hero-enter="visual"
+            className="relative mx-auto w-full max-w-[560px] pb-4 lg:max-w-none lg:pb-0 animate-[hero-enter-right_820ms_140ms_cubic-bezier(0.22,1,0.36,1)_both]"
             role="region"
             aria-roledescription="carousel"
             aria-label="Community activities"
           >
             {/* Decorative Emerging Leaves (Bottom-Left of Photo) */}
             <svg
-              className="gentle-float pointer-events-none absolute -left-6 bottom-20 z-10 hidden h-24 w-20 sm:block"
+              className="animate-[gentle-float_5.2s_ease-in-out_infinite] pointer-events-none absolute -left-6 bottom-20 z-10 hidden h-24 w-20 sm:block"
               viewBox="0 0 120 140"
               fill="none"
               aria-hidden="true"
@@ -352,7 +348,7 @@ export default function Hero() {
                         {isActive && (
                           <span
                             key={`progress-${activeSlide}`}
-                            className="slide-progress-fill absolute inset-0 rounded-full bg-[#ecc244]"
+                            className="origin-left animate-[slide-progress_5000ms_linear_forwards] absolute inset-0 rounded-full bg-[#ecc244]"
                           />
                         )}
                       </button>
@@ -382,7 +378,7 @@ export default function Hero() {
             {/* Floating Stat Card (136+ Registered Trust 2023) */}
             <div
               ref={regRef}
-              className="gentle-float absolute -bottom-1 left-1 z-30 flex items-center gap-3 rounded-2xl border border-white bg-[#fbfbf8]/96 px-4 py-3 shadow-[0_18px_42px_rgb(7,59,39,0.16)] backdrop-blur-sm sm:-left-8 sm:bottom-3 sm:px-5 sm:py-3.5"
+              className="animate-[gentle-float_5.2s_ease-in-out_infinite] absolute -bottom-1 left-1 z-30 flex items-center gap-3 rounded-2xl border border-white bg-[#fbfbf8]/96 px-4 py-3 shadow-[0_18px_42px_rgb(7,59,39,0.16)] backdrop-blur-sm sm:-left-8 sm:bottom-3 sm:px-5 sm:py-3.5"
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e7f3ea] text-[#176f4e]">
                 <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -409,8 +405,7 @@ export default function Hero() {
           ========================================= */}
       <div className="relative z-20 mx-auto mt-4 w-full max-w-7xl md:mt-4">
         <div
-          className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#e3ece5] bg-white shadow-[0_18px_46px_rgb(7,59,39,0.14)] lg:grid-cols-4 lg:divide-x lg:divide-[#e6eee8]"
-          data-hero-enter="stats"
+          className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#e3ece5] bg-white shadow-[0_18px_46px_rgb(7,59,39,0.14)] lg:grid-cols-4 lg:divide-x lg:divide-[#e6eee8] animate-[hero-mask-up_700ms_400ms_cubic-bezier(0.22,1,0.36,1)_both]"
         >
           {pillars.map((pillar) => (
             <a

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
+import { SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, TILT_CARD_CLASS, handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
 
 const impactAreas = [
   "Advancing environmental protection through large-scale plantation, green landscaping, and nature-based solutions for carbon emission reduction.",
@@ -25,7 +25,7 @@ export default function CoreImpact() {
 
   return (
     <section
-      className="section-seam border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24"
+      className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24`}
       id="core-impact"
     >
       <div className="mx-auto max-w-7xl">
@@ -72,24 +72,26 @@ export default function CoreImpact() {
           <ul ref={listRef} className="grid gap-2 md:grid-cols-2 md:gap-4">
             {impactAreas.map((area, index) => (
               <li
-                className={`spotlight-card tilt-card group items-start gap-2 rounded-md border border-white/80 bg-white/85 p-3 shadow-sm md:gap-3 md:p-5 md:hover:-translate-y-1 md:hover:border-[#9fc5a8] md:hover:bg-white md:hover:shadow-[0_14px_30px_rgb(23,111,78,0.09)] ${
-                  index >= 4 && !showAll ? "hidden md:flex" : "flex"
-                }`}
                 key={area}
-                data-reveal="scale"
+                data-reveal={index % 2 === 0 ? "left" : "right"}
                 style={{
-                  transitionDelay: `${index * 55}ms`,
-                  "--spotlight-color": "rgb(23 111 78 / 11%)",
+                  transitionDelay: `${Math.floor(index / 2) * 90 + (index % 2) * 50}ms`,
                 }}
-                onPointerMove={(e) => handleSpotlightMove(e, 2.5)}
-                onPointerLeave={resetSpotlightTilt}
+                className={index >= 4 && !showAll ? "hidden md:block" : "block"}
               >
-                <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2cf45]/40 text-xs font-bold text-[#176f4e] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#073f2b] group-hover:text-[#f2cf45]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="relative z-10 line-clamp-2 pt-1 text-xs leading-relaxed text-[#344a3d] transition-colors duration-300 group-hover:text-[#12392d] md:line-clamp-none md:text-sm">
-                  {area}
-                </p>
+                <div
+                  className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} group flex h-full items-start gap-2 rounded-md border border-white/80 bg-white/85 p-3 shadow-sm md:gap-3 md:p-5 md:hover:-translate-y-1 md:hover:border-[#9fc5a8] md:hover:bg-white md:hover:shadow-[0_14px_30px_rgb(23,111,78,0.09)]`}
+                  style={{ "--spotlight-color": "rgb(23 111 78 / 11%)" }}
+                  onPointerMove={(e) => handleSpotlightMove(e, 2.5)}
+                  onPointerLeave={resetSpotlightTilt}
+                >
+                  <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f2cf45]/40 text-xs font-bold text-[#176f4e] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#073f2b] group-hover:text-[#f2cf45]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="relative z-10 line-clamp-2 pt-1 text-xs leading-relaxed text-[#344a3d] transition-colors duration-300 group-hover:text-[#12392d] md:line-clamp-none md:text-sm">
+                    {area}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>

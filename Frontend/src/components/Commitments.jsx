@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import commitmentsBg from "../../assets/commitments-bg.jpg";
+import { SECTION_SEAM_CLASS } from "../utils/motion";
 
 const commitments = [
   {
@@ -54,7 +55,7 @@ export default function Commitments() {
 
   return (
     <section
-      className="section-seam relative overflow-hidden border-t border-[#dfe8e1] bg-white px-5 py-16 md:py-24"
+      className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#dfe8e1] bg-white px-5 py-16 md:py-24`}
       id="commitments"
     >
       {/* Natural-Ratio Botanical Silk Waves (Softly Feathered Top & Bottom) */}
@@ -98,12 +99,13 @@ export default function Commitments() {
           {commitments.map((commitment, index) => (
             <div
               key={commitment.title}
-              className={`commitment-card group relative grid gap-3 border-b border-[#dfe9e1] py-5 transition-colors duration-500 hover:bg-[#f3f8f4] md:grid-cols-[120px_1fr_1.2fr] md:items-center md:gap-10 md:py-8 ${
-                index >= 4 && !showAll ? "hidden md:grid" : "grid"
-              }`}
               data-reveal
               style={{ transitionDelay: `${index * 60}ms` }}
+              className={index >= 4 && !showAll ? "hidden md:block" : "block"}
             >
+              <div
+                className="group relative isolate grid gap-3 overflow-hidden border-b border-[#dfe9e1] py-5 transition-colors duration-500 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:origin-left before:scale-x-0 before:bg-[linear-gradient(115deg,#e5f1e6,#f3f7e8)] before:transition-transform before:duration-[450ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100 focus-within:before:scale-x-100 [&>:not([data-commitment-bar])]:relative [&>:not([data-commitment-bar])]:z-[1] md:grid-cols-[120px_1fr_1.2fr] md:items-center md:gap-10 md:py-8"
+              >
               {/* Left Yellow Bar on Hover */}
               <div
                 data-commitment-bar="true"
@@ -136,6 +138,7 @@ export default function Commitments() {
                   {commitment.description}
                 </p>
               </div>
+              </div>
             </div>
           ))}
         </div>
@@ -150,41 +153,7 @@ export default function Commitments() {
         </button>
 
         {/* Bottom Callout Box - Premium Glass & Glow */}
-       <div
-  className="mt-12 relative overflow-hidden rounded-lg bg-[#073f2b] py-6 px-6 shadow-2xl sm:py-8 sm:px-8 md:grid md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8 lg:mt-16 lg:py-10 lg:px-10"
-  data-reveal="scale"
->
-  {/* Decorative Living Orbs */}
-  <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#f2cf45]/20 blur-3xl"></div>
-  <div className="pointer-events-none absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-[#176f4e]/60 blur-2xl"></div>
-  <div className="pointer-events-none absolute inset-0 rounded-lg border border-white/10"></div>
-
-  <div className="relative z-10">
-    <p className="inline-flex items-center gap-2 rounded-full border border-[#f2cf45]/30 bg-[#f2cf45]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#f2cf45] backdrop-blur-sm">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#f2cf45] animate-pulse"></span>
-      From expertise to action
-    </p>
-    {/* br tag removed & responsive text size */}
-    <h3 className="mt-3 text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
-      Local impact, built together.
-    </h3>
-    <a 
-      href="#partner" 
-      className="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#f2cf45] transition-colors hover:text-white"
-    >
-      Start a conversation 
-      <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-1" />
-    </a>
-  </div>
-
-  <div className="relative z-10 mt-5 md:mt-0">
-    <div className="rounded-md border border-white/10 bg-white/5 p-3 sm:p-4 backdrop-blur-md">
-      <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-        We bridge institutional expertise and grassroots execution. Our specialists deliver tailored training and mentorship to build self-sustaining livelihoods for farmers, youth, and women-led enterprises.
-      </p>
-    </div>
-  </div>
-</div>
+      
       </div>
     </section>
   );

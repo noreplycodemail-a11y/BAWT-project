@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
-import { useActiveSection } from "../utils/motion";
+import { BTN_SHIMMER_CLASS, useActiveSection } from "../utils/motion";
 
 const sectionIds = ["top", "about", "impact", "team", "partner"];
 
@@ -106,7 +106,7 @@ export default function Navbar() {
                   key={item.id}
                   href={item.href}
                   data-active={isActive}
-                  className={`nav-link-fx text-[14px] font-semibold transition-colors duration-300 lg:text-[15px] ${
+                  className={`relative py-1 text-[14px] font-semibold transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-gradient-to-r after:from-[#059669] after:to-[#eab308] after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100 data-[active=true]:after:scale-x-100 lg:text-[15px] ${
                     isActive ? "text-[#176f4e]" : "text-[#1e293b] hover:text-[#176f4e]"
                   }`}
                 >
@@ -119,7 +119,7 @@ export default function Navbar() {
           <div className="hidden shrink-0 items-center gap-4 md:flex">
             <a
               href="#partner"
-              className="btn-shimmer group inline-flex items-center gap-2 rounded-full bg-[#ecc244] px-6 py-2.5 text-[14px] font-bold text-[#0f2e24] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f2cf45] hover:shadow-md"
+              className={`${BTN_SHIMMER_CLASS} group inline-flex items-center gap-2 rounded-full bg-[#ecc244] px-6 py-2.5 text-[14px] font-bold text-[#0f2e24] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f2cf45] hover:shadow-md`}
             >
               Partner with us
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
@@ -162,7 +162,7 @@ export default function Navbar() {
               <a
                 href="#partner"
                 onClick={closeMenu}
-                className="btn-shimmer w-full rounded-full bg-[#ecc244] px-6 py-3 text-center text-[15px] font-bold text-[#0f2e24] shadow-sm"
+                className={`${BTN_SHIMMER_CLASS} w-full rounded-full bg-[#ecc244] px-6 py-3 text-center text-[15px] font-bold text-[#0f2e24] shadow-sm`}
               >
                 Partner with us →
               </a>

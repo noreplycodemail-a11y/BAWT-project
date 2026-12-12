@@ -1,5 +1,5 @@
 import communityImage from "../../assets/image-3.jpeg";
-import { handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
+import { OSCAR_BORDER_CLASS, TILT_CARD_CLASS, handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
 
 const coreValues = ["Empathy", "Integrity", "Collaboration"];
 
@@ -31,14 +31,15 @@ export default function About() {
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5 text-sm font-semibold text-[#46584b]">
             {coreValues.map((value, index) => (
-              <span
+              <div
                 key={value}
                 data-reveal="scale"
                 style={{ transitionDelay: `${180 + index * 70}ms` }}
-                className="cursor-default rounded-full border border-[#d9cdb6] bg-[#fffaf1] px-4 py-2 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#e6bd4b] hover:bg-[#fef6e4] hover:shadow-md"
               >
-                {value}
-              </span>
+                <span className="inline-block cursor-default rounded-full border border-[#d9cdb6] bg-[#fffaf1] px-4 py-2 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#e6bd4b] hover:bg-[#fef6e4] hover:shadow-md">
+                  {value}
+                </span>
+              </div>
             ))}
           </div>
           <div
@@ -56,19 +57,20 @@ export default function About() {
           data-reveal="right"
           style={{ transitionDelay: "120ms" }}
         >
-          <div
-            className="oscar-frame tilt-card rounded-md shadow-xl"
-            data-reveal="image"
-            onPointerMove={(e) => handleSpotlightMove(e, 4)}
-            onPointerLeave={resetSpotlightTilt}
-          >
-            <img
-              className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-              src={communityImage}
-              alt="Community participants and trainers at a trust event"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#073f2b]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-            <div className="oscar-frame-border"></div>
+          <div data-reveal="image">
+            <div
+              className={`${TILT_CARD_CLASS} relative overflow-hidden rounded-md shadow-xl`}
+              onPointerMove={(e) => handleSpotlightMove(e, 4)}
+              onPointerLeave={resetSpotlightTilt}
+            >
+              <img
+                className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                src={communityImage}
+                alt="Community participants and trainers at a trust event"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#073f2b]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <div className={OSCAR_BORDER_CLASS}></div>
+            </div>
           </div>
 
           <div className="absolute -bottom-5 left-4 z-10 max-w-[260px] rounded-md bg-[#e6bd4b] px-5 py-4 text-[#263b32] shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:shadow-[0_18px_36px_rgb(18,57,45,0.2)] sm:left-8">

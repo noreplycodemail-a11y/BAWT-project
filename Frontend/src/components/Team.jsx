@@ -2,7 +2,15 @@ import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import workshopImage from "../../assets/image-3.jpeg";
 import womenImage from "../../assets/image-5.jpeg";
 import meetingImage from "../../assets/image-6.jpeg";
-import { handleSpotlightMove, resetSpotlightTilt } from "../utils/motion";
+import {
+  BTN_SHIMMER_CLASS,
+  OSCAR_BORDER_CLASS,
+  SECTION_SEAM_CLASS,
+  SPOTLIGHT_CARD_CLASS,
+  TILT_CARD_CLASS,
+  handleSpotlightMove,
+  resetSpotlightTilt,
+} from "../utils/motion";
 
 const experts = [
   {
@@ -31,7 +39,7 @@ const gallery = [
 
 export default function Team() {
   return (
-    <section className="section-seam overflow-hidden border-t border-[#dfe9e1] bg-[#f2f7f3] px-5 py-16 md:py-24" id="team">
+    <section className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#dfe9e1] bg-[#f2f7f3] px-5 py-16 md:py-24`} id="team">
       <div className="mx-auto max-w-7xl">
         {/* Top Section: Header & Logo */}
         <div className="mb-6 flex flex-col-reverse items-start justify-between gap-3 md:mb-12 md:gap-6 lg:flex-row lg:items-end">
@@ -56,13 +64,13 @@ export default function Team() {
 
         {/* Chief Trustee Highlight (Premium Dark Card) */}
         <div
-          className="spotlight-card relative mb-8 overflow-hidden rounded-lg bg-[#073f2b] p-5 shadow-lg md:mb-16 md:p-12 md:shadow-2xl"
+          className={`${SPOTLIGHT_CARD_CLASS} relative mb-8 overflow-hidden rounded-lg bg-[#073f2b] p-5 shadow-lg md:mb-16 md:p-12 md:shadow-2xl`}
           data-reveal="scale"
           style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
           onPointerMove={(e) => handleSpotlightMove(e)}
         >
-          <div className="ambient-orb pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-[#f2cf45]/12 blur-3xl"></div>
-          <div className="ambient-orb-slow pointer-events-none absolute -left-10 -bottom-10 h-48 w-48 rounded-full bg-[#176f4e]/55 blur-2xl"></div>
+          <div className="animate-[orb-drift_14s_ease-in-out_infinite] pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-[#f2cf45]/12 blur-3xl"></div>
+          <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute -left-10 -bottom-10 h-48 w-48 rounded-full bg-[#176f4e]/55 blur-2xl"></div>
 
           <div className="relative z-10 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
             <div className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f2cf45] px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#073f2b] shadow-sm">
@@ -89,17 +97,17 @@ export default function Team() {
           </h3>
           <div className="grid grid-cols-2 gap-2 md:gap-5">
             {experts.map((expert, index) => (
-              <article
+              <div
                 key={expert.name}
-                className="spotlight-card tilt-card group relative overflow-hidden rounded-md border border-[#e3ece5] bg-white p-3 md:p-8 md:hover:-translate-y-1.5 md:hover:border-[#176f4e]/35 md:hover:shadow-[0_20px_42px_rgb(7,63,43,0.1)]"
                 data-reveal="scale"
-                style={{
-                  transitionDelay: `${index * 80}ms`,
-                  "--spotlight-color": "rgb(23 111 78 / 10%)",
-                }}
-                onPointerMove={(e) => handleSpotlightMove(e, 4)}
-                onPointerLeave={resetSpotlightTilt}
+                style={{ transitionDelay: `${index * 80}ms` }}
               >
+                <article
+                  className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} group relative h-full overflow-hidden rounded-md border border-[#e3ece5] bg-white p-3 md:p-8 md:hover:-translate-y-1.5 md:hover:border-[#176f4e]/35 md:hover:shadow-[0_20px_42px_rgb(7,63,43,0.1)]`}
+                  style={{ "--spotlight-color": "rgb(23 111 78 / 10%)" }}
+                  onPointerMove={(e) => handleSpotlightMove(e, 4)}
+                  onPointerLeave={resetSpotlightTilt}
+                >
                 {/* Number Background Fixed */}
                 <span className="pointer-events-none absolute right-4 top-4 text-6xl font-black text-[#176f4e]/10 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:text-[#176f4e]/25">
                   {String(index + 1).padStart(2, "0")}
@@ -116,7 +124,8 @@ export default function Team() {
                     {expert.role}
                   </p>
                 </div>
-              </article>
+                </article>
+              </div>
             ))}
           </div>
         </div>
@@ -144,7 +153,7 @@ export default function Team() {
               {/* Premium Button Upgrade */}
               <a
                 href="#partner"
-                className="btn-shimmer group relative mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#073f2b] px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#176f4e] hover:shadow-[0_12px_32px_rgb(7,63,43,0.3)]"
+                className={`${BTN_SHIMMER_CLASS} group relative mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#073f2b] px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#176f4e] hover:shadow-[0_12px_32px_rgb(7,63,43,0.3)]`}
               >
                 <span className="absolute inset-0 flex h-full w-full -translate-x-full items-center justify-center bg-[#f2cf45] text-[#073f2b] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0">
                   Let&apos;s Connect ↗
@@ -160,7 +169,7 @@ export default function Team() {
           <div className="grid h-[400px] grid-cols-2 grid-rows-2 gap-4 sm:h-[500px]">
             {/* Big Image Top Left */}
             <div
-              className="oscar-frame group relative row-span-2 overflow-hidden rounded-md border-4 border-white shadow-lg"
+              className="group relative row-span-2 overflow-hidden rounded-md border-4 border-white shadow-lg"
               data-reveal="image"
             >
               <img
@@ -169,7 +178,7 @@ export default function Team() {
                 alt={gallery[0].alt}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073f2b]/65 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-              <div className="oscar-frame-border"></div>
+              <div className={OSCAR_BORDER_CLASS}></div>
               <span className="pointer-events-none absolute bottom-4 left-4 z-10 translate-y-2 rounded-full bg-[#f2cf45] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#073f2b] opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 {gallery[0].label}
               </span>
@@ -177,7 +186,7 @@ export default function Team() {
 
             {/* Top Right Image */}
             <div
-              className="oscar-frame group relative overflow-hidden rounded-md border-4 border-white shadow-lg"
+              className="group relative overflow-hidden rounded-md border-4 border-white shadow-lg"
               data-reveal="image"
               style={{ transitionDelay: "110ms" }}
             >
@@ -187,7 +196,7 @@ export default function Team() {
                 alt={gallery[1].alt}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073f2b]/65 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-              <div className="oscar-frame-border"></div>
+              <div className={OSCAR_BORDER_CLASS}></div>
               <span className="pointer-events-none absolute bottom-3 left-3 z-10 translate-y-2 rounded-full bg-[#f2cf45] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#073f2b] opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 {gallery[1].label}
               </span>
@@ -195,7 +204,7 @@ export default function Team() {
 
             {/* Bottom Right Image */}
             <div
-              className="oscar-frame group relative overflow-hidden rounded-md border-4 border-white shadow-lg"
+              className="group relative overflow-hidden rounded-md border-4 border-white shadow-lg"
               data-reveal="image"
               style={{ transitionDelay: "200ms" }}
             >
@@ -205,7 +214,7 @@ export default function Team() {
                 alt={gallery[2].alt}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073f2b]/65 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-              <div className="oscar-frame-border"></div>
+              <div className={OSCAR_BORDER_CLASS}></div>
               <span className="pointer-events-none absolute bottom-3 left-3 z-10 translate-y-2 rounded-full bg-[#f2cf45] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#073f2b] opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 {gallery[2].label}
               </span>

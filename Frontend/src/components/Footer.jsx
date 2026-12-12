@@ -1,14 +1,14 @@
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import codeCrafterLogo from "../../assets/code-crafter-logo.png";
-import { handleSpotlightMove } from "../utils/motion";
+import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, handleSpotlightMove } from "../utils/motion";
 
 export default function Footer() {
   return (
-    <section className="section-seam border-t border-[#e7dfca] bg-[#faf8f0] pt-16 text-[#12392d]" id="partner">
+    <section className={`${SECTION_SEAM_CLASS} border-t border-[#e7dfca] bg-[#faf8f0] pt-16 text-[#12392d]`} id="partner">
       <div className="px-5">
         <div className="mx-auto max-w-7xl">
           <div
-          className="partner-cta spotlight-card flex min-h-[280px] flex-col items-start justify-center gap-6 rounded-lg bg-[#073f2b] px-6 py-12 text-white shadow-2xl sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-14"
+          className={`${SPOTLIGHT_CARD_CLASS} relative isolate flex min-h-[280px] flex-col items-start justify-center gap-6 overflow-hidden rounded-lg bg-[#073f2b] [background-image:radial-gradient(ellipse_at_86%_18%,rgb(242_207_69/18%),transparent_34%),linear-gradient(115deg,#073f2b_0%,#0b4933_58%,#126344_100%)] px-6 py-12 text-white shadow-2xl before:pointer-events-none before:absolute before:-top-44 before:-right-28 before:z-0 before:aspect-square before:w-[30rem] before:rounded-full before:border before:border-[#f2cf45]/30 before:shadow-[0_0_0_1.5rem_rgb(242_207_69/6%),0_0_0_3rem_rgb(242_207_69/4%),0_0_0_6rem_rgb(242_207_69/2%)] before:animate-[ring-breathe_12s_ease-in-out_infinite] sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-14`}
           data-reveal="scale"
           style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
           onPointerMove={(e) => handleSpotlightMove(e)}
@@ -22,7 +22,7 @@ export default function Footer() {
             </h2>
           </div>
           <a
-            className="btn-shimmer group relative z-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f2cf45] px-6 text-sm font-bold text-[#12392d] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9bd2d] hover:shadow-[0_14px_30px_rgb(242,207,69,0.35)]"
+            className={`${BTN_SHIMMER_CLASS} group relative z-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f2cf45] px-6 text-sm font-bold text-[#12392d] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9bd2d] hover:shadow-[0_14px_30px_rgb(242,207,69,0.35)]`}
             href="mailto:trust.bawt@gmail.com"
           >
             Start a conversation{" "}
@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <footer className="site-footer mt-10 border-t-[3px] border-[#f2cf45] bg-[#073f2b] text-white">
+      <footer className="relative isolate mt-10 overflow-hidden border-t-[3px] border-[#f2cf45] bg-[#073f2b] [background-image:radial-gradient(ellipse_at_78%_0%,rgb(21_146_102/16%),transparent_42%),linear-gradient(115deg,#073f2b_0%,#083f2e_58%,#0a4832_100%)] text-white before:pointer-events-none before:absolute before:-top-[19rem] before:-right-48 before:-z-10 before:aspect-square before:w-[42rem] before:rounded-full before:border before:border-white/[0.07] before:shadow-[0_0_0_2rem_rgb(255_255_255/2%),0_0_0_5rem_rgb(255_255_255/2%)] before:animate-[ring-breathe_16s_ease-in-out_infinite_reverse]">
         <div className="px-5">
           <div className="mx-auto grid max-w-7xl gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_.85fr_1.1fr_1.1fr] lg:gap-8">
           <div data-reveal>
