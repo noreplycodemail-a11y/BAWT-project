@@ -55,7 +55,7 @@ export default function Commitments() {
 
   return (
     <section
-      className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#dfe8e1] bg-white px-5 py-16 md:py-24`}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#dfe8e1] bg-white px-5 py-16 md:py-24`}
       id="commitments"
     >
       {/* Natural-Ratio Botanical Silk Waves (Softly Feathered Top & Bottom) */}
@@ -84,14 +84,14 @@ export default function Commitments() {
               Our <span className="text-[#176f4e]">commitments</span>
             </h2>
           </div>
-          <p
+          {/* <p
             className="max-w-xl text-sm leading-relaxed text-[#596a60] md:justify-self-end md:text-base"
             data-reveal="right"
             style={{ transitionDelay: "90ms" }}
           >
             The principles that guide our work with people, communities, and
             partners—turning shared goals into lasting progress.
-          </p>
+          </p> */}
         </div>
 
         {/* Editorial List Layout */}

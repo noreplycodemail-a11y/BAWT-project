@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import agricultureImg from "../../assets/focus-agriculture.jpg";
 import environmentImg from "../../assets/focus-environment.jpg";
 import empowermentImg from "../../assets/focus-empowerment.jpg";
@@ -7,35 +8,35 @@ import { SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, handleSpotlightMove } from ".
 
 const focusAreas = [
   {
-    icon: "🌿",
+    id: "agriculture",
     firstLine: "Agriculture &",
     secondLine: "Farmer support",
     image: agricultureImg,
     position: "object-[center_20%]",
   },
   {
-    icon: "🌍",
+    id: "environment",
     firstLine: "Environment &",
     secondLine: "Sustainability",
     image: environmentImg,
     position: "object-center",
   },
   {
-    icon: "🤝",
+    id: "empowerment",
     firstLine: "Women & youth",
     secondLine: "Empowerment",
     image: empowermentImg,
     position: "object-[center_20%]",
   },
   {
-    icon: "🎓",
+    id: "education",
     firstLine: "Education &",
     secondLine: "Skill development",
     image: educationImg,
     position: "object-[center_20%]",
   },
   {
-    icon: "🩺",
+    id: "healthcare",
     firstLine: "Healthcare &",
     secondLine: "Social welfare",
     image: healthcareImg,
@@ -45,7 +46,7 @@ const focusAreas = [
 
 export default function FocusAreas() {
   return (
-    <section className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#d8e6da] bg-[#eef5ef] px-5 py-16 md:py-24`} aria-labelledby="focus-title">
+    <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#d8e6da] bg-[#eef5ef] px-5 py-16 md:py-24`} id="focus-title" aria-labelledby="focus-heading">
       {/* Background Accents */}
       <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute top-14 right-0 h-96 w-96 rounded-full bg-[#f2cf45]/14 blur-3xl"></div>
 
@@ -56,7 +57,7 @@ export default function FocusAreas() {
             <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
               <span className="h-px w-8 bg-[#f2cf45]" data-reveal="line"></span> Our focus areas
             </p>
-            <h2 className="text-4xl font-bold tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl" id="focus-title">
+            <h2 className="text-4xl font-bold tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl" id="focus-heading">
               Where we create <span className="text-[#176f4e]">impact</span>
             </h2>
           </div>
@@ -71,19 +72,20 @@ export default function FocusAreas() {
 
         {/* Modern Interactive Bento Grid */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {focusAreas.map(({ icon, firstLine, secondLine, image, position }, index) => {
+          {focusAreas.map(({ id, firstLine, secondLine, image, position }, index) => {
             const isLarge = index === 0;
 
             return (
               <div
-                key={firstLine}
+                key={id}
                 data-reveal="scale"
                 style={{ transitionDelay: `${index * 75}ms` }}
                 className={isLarge ? "col-span-2 sm:col-span-2 lg:col-span-2" : ""}
               >
-                <article
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[165px] flex-col justify-between overflow-hidden rounded-md border border-[#176f4e]/30 bg-[#073f2b] p-4 shadow-sm transition-shadow duration-500 md:min-h-[270px] md:p-6 md:hover:shadow-[0_24px_48px_rgb(7,63,43,0.18)] ${
-                    isLarge ? "md:min-h-[300px]" : ""
+                <Link
+                  to={`/activities/${id}`}
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[175px] cursor-pointer flex-col justify-end overflow-hidden rounded-md border border-[#176f4e]/30 bg-[#073f2b] px-3.5 pt-4 pb-2.5 shadow-sm transition-shadow duration-500 sm:px-6 sm:pt-6 sm:pb-4 md:min-h-[270px] md:px-7 md:pt-7 md:pb-5 md:hover:shadow-[0_24px_48px_rgb(7,63,43,0.18)] ${
+                    isLarge ? "min-h-[170px] md:min-h-[300px]" : ""
                   }`}
                   style={{ "--spotlight-color": "rgb(242 207 69 / 18%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
@@ -110,26 +112,19 @@ export default function FocusAreas() {
                         loading="lazy"
                         className={`h-full w-full object-cover ${position} brightness-105 contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105`}
                       />
-                      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/65 via-black/20 to-transparent"></div>
+                      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
                     </div>
                   </div>
                 </div>
 
                 {/* Architectural Inner Gold Border */}
-                <div className="pointer-events-none absolute inset-3.5 z-10 rounded border border-[#f2cf45]/45 transition-colors duration-500 group-hover:border-[#f2cf45]/95"></div>
-
-                {/* Icon */}
-                <div className="relative z-20 mb-3 md:mb-8">
-                  <span className="inline-grid h-10 w-10 place-items-center rounded-md border border-[#f2cf45]/30 bg-[#176f4e] text-lg text-[#f2cf45] shadow-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:h-14 md:w-14 md:text-2xl md:group-hover:scale-105 md:group-hover:border-[#f2cf45]/70 md:group-hover:bg-[#0b4b33]">
-                    {icon}
-                  </span>
-                </div>
+                <div className="pointer-events-none absolute inset-2 z-10 rounded border border-[#f2cf45]/45 transition-colors duration-500 group-hover:border-[#f2cf45]/95 sm:inset-3.5"></div>
 
                 {/* Text Content */}
                 <div className="relative z-20 mt-auto">
                   <h3
-                    className={`font-bold leading-snug text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] transition-colors duration-300 ${
-                      isLarge ? "text-lg sm:text-4xl" : "text-sm sm:text-2xl"
+                    className={`font-bold leading-[1.18] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] transition-colors duration-300 ${
+                      isLarge ? "text-[15px] sm:text-4xl sm:leading-tight" : "text-[12.5px] sm:text-2xl sm:leading-tight"
                     }`}
                   >
                     {firstLine} <br />
@@ -139,14 +134,14 @@ export default function FocusAreas() {
                   </h3>
 
                   {/* Bottom line indicator */}
-                  <div className="mt-5 flex items-center justify-between">
-                    <div className="h-1 w-10 rounded-full bg-[#f2cf45] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-20"></div>
-                    <span className="pr-1 text-lg text-[#f2cf45]/85 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#f2cf45]">
+                  <div className="mt-1.5 flex items-center justify-between md:mt-3">
+                    <div className="h-[3px] w-6 rounded-full bg-[#f2cf45] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-14 sm:h-1 sm:w-10 sm:group-hover:w-20"></div>
+                    <span className="pr-0.5 text-sm leading-none text-[#f2cf45]/85 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#f2cf45] sm:pr-1 sm:text-lg">
                       ↗
                     </span>
                   </div>
                 </div>
-                </article>
+                </Link>
               </div>
             );
           })}

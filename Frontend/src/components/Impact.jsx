@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import farmerImage from "../../assets/image-4.jpeg";
 import communityImage from "../../assets/image-5.jpeg";
 import workshopImage from "../../assets/image-6.jpeg";
@@ -13,7 +14,6 @@ import {
 import {
   SECTION_SEAM_CLASS,
   handleSpotlightMove,
-  resetSpotlightTilt,
 } from "../utils/motion";
 
 const initiatives = [
@@ -41,10 +41,13 @@ const initiatives = [
 ];
 
 export default function Impact() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
   return (
     <section
       id="impact"
-      className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#dce8de] bg-white px-5 py-16 text-[#12392D] md:py-24`}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#dce8de] bg-white px-5 py-16 text-[#12392D] md:py-24`}
     >
       {/* Background Decorations */}
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#DDEBD7]/40 blur-[100px]" />
@@ -64,9 +67,9 @@ export default function Impact() {
             </div>
 
             {/* Heading */}
-            <h2 className="max-w-[820px] text-4xl font-extrabold leading-[1.12] tracking-[-0.045em] text-[#12392D] sm:text-5xl lg:text-[60px]">
-              Turning ideas into
-              <br className="hidden sm:block" />
+            <h2 className="max-w-[820px] text-[1.75rem] font-extrabold leading-[1.16] tracking-[-0.03em] text-[#12392D] sm:text-5xl sm:leading-[1.12] sm:tracking-[-0.045em] lg:text-[60px]">
+              Turning ideas into{" "}
+              <br />
               <span className="text-[#178052]">
                 meaningful impact.
               </span>
@@ -80,18 +83,18 @@ export default function Impact() {
 
           {/* View All Button */}
           <div data-reveal="right">
-            <a
-              href="#team"
-              className="group inline-flex w-fit items-center gap-4 rounded-full border border-[#176F4E]/25 bg-white px-6 py-4 text-sm font-bold text-[#176F4E] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#176F4E] hover:bg-[#176F4E] hover:text-white hover:shadow-lg"
+            <Link
+              to={isHome ? "/activities" : "/team"}
+              className="group inline-flex w-fit cursor-pointer items-center gap-4 rounded-full border border-[#176F4E]/25 bg-white px-6 py-4 text-sm font-bold text-[#176F4E] shadow-sm transition-all duration-300 hover:border-[#176F4E] hover:bg-[#176F4E] hover:text-white hover:shadow-lg"
             >
-              Explore Our Work
+              {isHome ? "Explore All Activities" : "Meet Our Team"}
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#176F4E]/10 transition-all duration-300 group-hover:bg-white/20">
                 <ArrowUpRight
                   size={17}
                   className="transition-transform duration-300 group-hover:rotate-45"
                 />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -109,12 +112,12 @@ export default function Impact() {
                 data-reveal
                 style={{ transitionDelay: `${index * 95}ms` }}
               >
-                <article
+                <Link
+                  to="/activities"
                   style={{ "--spotlight-color": "rgb(242 207 69 / 12%)" }}
-                  onPointerMove={(e) => handleSpotlightMove(e, 3)}
-                  onPointerLeave={resetSpotlightTilt}
-                  // Sharp Cards (rounded-none) with Yellow Border on Hover
-                  className="group relative h-full overflow-hidden rounded-none border border-[#E5EAE0] bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#f2cf45] hover:shadow-[0_20px_40px_rgba(242,207,69,0.12)]"
+                  onPointerMove={(e) => handleSpotlightMove(e)}
+                  // Sharp Cards (rounded-none) with Yellow Border on Hover (steady on hover)
+                  className="group relative block h-full cursor-pointer overflow-hidden rounded-none border border-[#E5EAE0] bg-white shadow-sm transition-colors duration-500 hover:border-[#f2cf45] hover:shadow-[0_20px_40px_rgba(242,207,69,0.12)]"
                 >
                 {/* Image Section */}
                 <div className="relative h-[240px] overflow-hidden sm:h-[260px]">
@@ -160,7 +163,7 @@ export default function Impact() {
                   </div>
                 </div>
 
-                </article>
+                </Link>
               </div>
             );
           })}
@@ -176,16 +179,16 @@ export default function Impact() {
               Be a part of our journey towards a stronger society.
             </p>
           </div>
-          <a
-            href="#partner"
-            className="group inline-flex shrink-0 items-center gap-2 bg-[#073F2D] px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#176F4E] hover:shadow-lg"
+          <Link
+            to="/partner"
+            className="group inline-flex shrink-0 cursor-pointer items-center gap-2 bg-[#073F2D] px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#176F4E] hover:shadow-lg"
           >
             Get Involved
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
             />
-          </a>
+          </Link>
         </div>
 
       </div>

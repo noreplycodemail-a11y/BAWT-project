@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import workshopImage from "../../assets/image-3.jpeg";
 import womenImage from "../../assets/image-5.jpeg";
@@ -19,7 +20,7 @@ const experts = [
   },
   {
     name: "Aksa Nasir",
-    role: "Young IT Entrepreneur, Software Developer & Growth Specialist",
+    role: "Young IT Entrepreneur, Software Developer & Growth, E-Marketing Specialist for Agri-Businesses",
   },
   {
     name: "Dr. Subhasis Bhattacharjya",
@@ -27,7 +28,7 @@ const experts = [
   },
   {
     name: "J.P. Singh",
-    role: "PG in Agriculture, Senior Agri-Journalist for TV; 25+ years experience",
+    role: "PG in Agriculture, Senior Agri-Journalist for TV Today; 25+ years experience",
   },
 ];
 
@@ -39,7 +40,7 @@ const gallery = [
 
 export default function Team() {
   return (
-    <section className={`${SECTION_SEAM_CLASS} overflow-hidden border-t border-[#dfe9e1] bg-[#f2f7f3] px-5 py-16 md:py-24`} id="team">
+    <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#dfe9e1] bg-[#f2f7f3] px-5 py-16 md:py-24`} id="team">
       <div className="mx-auto max-w-7xl">
         {/* Top Section: Header & Logo */}
         <div className="mb-6 flex flex-col-reverse items-start justify-between gap-3 md:mb-12 md:gap-6 lg:flex-row lg:items-end">
@@ -151,17 +152,27 @@ export default function Team() {
               </h3>
 
               {/* Premium Button Upgrade */}
-              <a
-                href="#partner"
-                className={`${BTN_SHIMMER_CLASS} group relative mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#073f2b] px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#176f4e] hover:shadow-[0_12px_32px_rgb(7,63,43,0.3)]`}
-              >
-                <span className="absolute inset-0 flex h-full w-full -translate-x-full items-center justify-center bg-[#f2cf45] text-[#073f2b] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0">
-                  Let&apos;s Connect ↗
-                </span>
-                <span className="relative flex items-center gap-2 transition-colors duration-300 group-hover:text-transparent">
-                  Partner with us <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-                </span>
-              </a>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/partner"
+                  className={`${BTN_SHIMMER_CLASS} group relative inline-flex cursor-pointer items-center gap-3 overflow-hidden rounded-full bg-[#073f2b] px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#176f4e] hover:shadow-[0_12px_32px_rgb(7,63,43,0.3)]`}
+                >
+                  <span className="absolute inset-0 flex h-full w-full -translate-x-full items-center justify-center bg-[#f2cf45] text-[#073f2b] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0">
+                    Let&apos;s Connect ↗
+                  </span>
+                  <span className="relative flex items-center gap-2 transition-colors duration-300 group-hover:text-transparent">
+                    Partner with us <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                  </span>
+                </Link>
+
+                <Link
+                  to="/team"
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#176f4e]/25 bg-white px-6 py-4 text-sm font-bold text-[#176f4e] shadow-2xs transition-all duration-300 hover:border-[#176f4e] hover:bg-[#176f4e] hover:text-white"
+                >
+                  Meet Full Team
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </Link>
+              </div>
             </div>
           </div>
 

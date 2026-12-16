@@ -1,0 +1,249 @@
+import { useState } from "react";
+import { Mail, MapPin, Globe, Send, CheckCircle2 } from "lucide-react";
+import PageHeader from "../components/PageHeader";
+import headerContactImg from "../../assets/header-contact.jpg";
+import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS } from "../utils/motion";
+
+const inquiryTypes = [
+  "CSR Partnership",
+  "Project Proposal",
+  "Farmer & Rural Skilling",
+  "Women & Youth Empowerment",
+  "Community Volunteering",
+];
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    organisation: "",
+    email: "",
+    phone: "",
+    topic: inquiryTypes[0],
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (submitted) setSubmitted(false);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(`[BAWT Inquiry] ${formData.topic} - ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nOrganisation: ${formData.organisation || "N/A"}\nEmail: ${formData.email}\nPhone: ${formData.phone || "N/A"}\nPartnership Area: ${formData.topic}\n\nMessage:\n${formData.message}`,
+    );
+    window.location.href = `mailto:trust.bawt@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Partner with us"
+        title="Let’s Create Impact"
+        highlight="Together"
+        breadcrumb="Contact"
+        bgImage={headerContactImg}
+        description="Reach out for CSR collaborations, community training workshops, institutional partnerships, or volunteering opportunities."
+      />
+
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-[#f4f8f5] px-5 py-16 md:py-24`}>
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
+          {/* Contact Information (Second on mobile, Left on desktop) */}
+          <div data-reveal="left" className="order-2 lg:order-1">
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
+              <span className="h-0.5 w-7 bg-[#f2cf45]"></span>
+              Get in touch
+            </p>
+            <h2 className="text-3xl font-bold leading-tight text-[#12392d] sm:text-4xl">
+              Connect with Brothers &amp; Associates Welfare Trust
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#596a60] sm:text-base">
+              We collaborate with corporate CSR teams, academic specialists, and local community institutions to build scalable, locally owned welfare initiatives.
+            </p>
+
+            <div className="mt-8 space-y-4">
+              <div className="flex items-start gap-4 rounded-md border border-[#dce8de] bg-white p-4 shadow-xs transition-colors hover:border-[#176f4e]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#073f2b] text-[#f2cf45]">
+                  <Mail size={18} />
+                </span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#176f4e]">Email</p>
+                  <a href="mailto:trust.bawt@gmail.com" className="mt-0.5 block text-sm font-semibold text-[#12392d] hover:text-[#176f4e]">
+                    trust.bawt@gmail.com
+                  </a>
+                  <a href="mailto:trust.bawt@outlook.com" className="mt-0.5 block text-sm font-semibold text-[#12392d] hover:text-[#176f4e]">
+                    trust.bawt@outlook.com
+                  </a>
+                </div>
+              </div>
+
+              <a
+                href="https://www.brothersandassociates.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-4 rounded-md border border-[#dce8de] bg-white p-4 shadow-xs transition-colors hover:border-[#176f4e]"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#073f2b] text-[#f2cf45]">
+                  <Globe size={18} />
+                </span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#176f4e]">Website</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#12392d]">brothersandassociates.in</p>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-4 rounded-md border border-[#dce8de] bg-white p-4 shadow-xs">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#073f2b] text-[#f2cf45]">
+                  <MapPin size={18} />
+                </span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#176f4e]">Registered Office</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-[#40564b]">
+                    23 Mahfooz Nagar, Near SBI Bhitauli Sitapur Rd, Lucknow, Uttar Pradesh 226013
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 rounded-md border border-[#d6e4d9] bg-white/80 p-4 text-xs text-[#596a60]">
+              <strong className="text-[#12392d]">Credentials:</strong> Section 8 Non-Profit · CSR-1 Registered · Reg. No. 136/2023 · NGO Darpan ID: UP/2025/0623357
+            </div>
+          </div>
+
+          {/* Inquiry Form (First on mobile, Right on desktop) */}
+          <div data-reveal="right" className="order-1 lg:order-2">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-md border border-[#dce8de] bg-white p-6 shadow-md sm:p-8"
+            >
+              <h3 className="text-xl font-bold text-[#12392d] sm:text-2xl">
+                Send a partnership inquiry
+              </h3>
+              <p className="mt-1 text-xs text-[#596a60] sm:text-sm">
+                Fill in your details and your email client will open pre-addressed to our trust desk.
+              </p>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                    Your Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Full name"
+                    className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-org" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                    Organisation / Institution
+                  </label>
+                  <input
+                    id="contact-org"
+                    name="organisation"
+                    type="text"
+                    value={formData.organisation}
+                    onChange={handleChange}
+                    placeholder="Company or NGO name"
+                    className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                    Email Address *
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                    Phone Number
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 ..."
+                    className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <label htmlFor="contact-topic" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                  Area of Interest
+                </label>
+                <select
+                  id="contact-topic"
+                  name="topic"
+                  value={formData.topic}
+                  onChange={handleChange}
+                  className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                >
+                  {inquiryTypes.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mt-4">
+                <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold text-[#12392d]">
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  required
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell us about your CSR initiative, partnership idea, or community program..."
+                  className="w-full rounded-md border border-[#d6e4d9] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#12392d] outline-none transition-colors focus:border-[#176f4e] focus:bg-white"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className={`${BTN_SHIMMER_CLASS} mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#073f2b] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-colors duration-300 hover:bg-[#176f4e]`}
+              >
+                <Send size={16} />
+                Send Message
+              </button>
+
+              {submitted && (
+                <p className="mt-4 flex items-center gap-2 rounded-md border border-[#cfe2d2] bg-[#f2f7f3] px-3.5 py-2.5 text-xs font-medium text-[#176f4e]">
+                  <CheckCircle2 size={16} className="shrink-0" />
+                  Email draft prepared for trust.bawt@gmail.com.
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

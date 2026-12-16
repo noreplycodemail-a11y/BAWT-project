@@ -4,7 +4,16 @@
   --font-sans: "Poppins", sans-serif;
 }
 
+@layer base {
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @layer components {
+
   /* Scroll Reveal States (toggled by IntersectionObserver in App.jsx) */
   [data-reveal] {
     transition:
@@ -95,6 +104,7 @@
     transform: translate3d(0, 26px, 0);
     clip-path: inset(0 0 100% 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -107,6 +117,7 @@
     opacity: 0;
     transform: translate3d(48px, 0, 0) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -118,6 +129,7 @@
     transform: scaleX(0);
     opacity: 0;
   }
+
   to {
     transform: scaleX(1);
     opacity: 1;
@@ -125,37 +137,79 @@
 }
 
 @keyframes gradient-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes gentle-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -8px, 0); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
 }
 
 @keyframes orb-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(18px, -14px, 0) scale(1.06); }
-  66% { transform: translate3d(-14px, 12px, 0) scale(0.96); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+
+  66% {
+    transform: translate3d(-14px, 12px, 0) scale(0.96);
+  }
 }
 
 @keyframes slide-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes brush-draw {
-  from { stroke-dashoffset: 420; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 420;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes ring-breathe {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.04) rotate(8deg); }
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.04) rotate(8deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

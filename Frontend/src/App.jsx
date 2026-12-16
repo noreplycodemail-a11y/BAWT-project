@@ -1,17 +1,27 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import CoreImpact from "./components/CoreImpact";
-import Commitments from "./components/Commitments";
-import FocusAreas from "./components/FocusAreas";
-import Impact from "./components/Impact";
-import Team from "./components/Team";
 import Footer from "./components/Footer";
+import AppRoutes from "./AppRoutes";
 
 export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace("#", "");
+      window.requestAnimationFrame(() => {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     if (
@@ -42,6 +52,7 @@ export default function App() {
     const initiallyVisible = [];
     document.documentElement.classList.add("reveal-ready");
     revealElements.forEach((element) => {
+      element.classList.remove("is-visible");
       const bounds = element.getBoundingClientRect();
       if (bounds.top < window.innerHeight && bounds.bottom > 0) {
         initiallyVisible.push(element);
@@ -68,7 +79,7 @@ export default function App() {
       observer.disconnect();
       document.documentElement.classList.remove("reveal-ready");
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -87,7 +98,7 @@ export default function App() {
     window.addEventListener("scroll", updateScrollState, { passive: true });
 
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
+  }, [pathname]);
 
   const scrollToTop = () => {
     const startY = window.scrollY;
@@ -128,13 +139,7 @@ export default function App() {
       </div>
       <Navbar />
       <main id="top">
-        <Hero />
-        <About />
-        <CoreImpact />
-        <Commitments />
-        <FocusAreas />
-        <Impact />
-        <Team />
+        <AppRoutes />
       </main>
       <Footer />
       <button

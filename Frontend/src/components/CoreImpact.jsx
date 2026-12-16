@@ -25,7 +25,7 @@ export default function CoreImpact() {
 
   return (
     <section
-      className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24`}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24`}
       id="core-impact"
     >
       <div className="mx-auto max-w-7xl">

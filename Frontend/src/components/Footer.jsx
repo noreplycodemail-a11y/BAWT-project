@@ -1,38 +1,50 @@
+import { Link, useLocation } from "react-router-dom";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import codeCrafterLogo from "../../assets/code-crafter-logo.png";
 import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, handleSpotlightMove } from "../utils/motion";
 
 export default function Footer() {
-  return (
-    <section className={`${SECTION_SEAM_CLASS} border-t border-[#e7dfca] bg-[#faf8f0] pt-16 text-[#12392d]`} id="partner">
-      <div className="px-5">
-        <div className="mx-auto max-w-7xl">
-          <div
-          className={`${SPOTLIGHT_CARD_CLASS} relative isolate flex min-h-[280px] flex-col items-start justify-center gap-6 overflow-hidden rounded-lg bg-[#073f2b] [background-image:radial-gradient(ellipse_at_86%_18%,rgb(242_207_69/18%),transparent_34%),linear-gradient(115deg,#073f2b_0%,#0b4933_58%,#126344_100%)] px-6 py-12 text-white shadow-2xl before:pointer-events-none before:absolute before:-top-44 before:-right-28 before:z-0 before:aspect-square before:w-[30rem] before:rounded-full before:border before:border-[#f2cf45]/30 before:shadow-[0_0_0_1.5rem_rgb(242_207_69/6%),0_0_0_3rem_rgb(242_207_69/4%),0_0_0_6rem_rgb(242_207_69/2%)] before:animate-[ring-breathe_12s_ease-in-out_infinite] sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-14`}
-          data-reveal="scale"
-          style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
-          onPointerMove={(e) => handleSpotlightMove(e)}
-        >
-          <div className="relative z-10">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#d0e6d6]">
-              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span> Partner with us
-            </p>
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Let’s create change<br />that communities can own.
-            </h2>
-          </div>
-          <a
-            className={`${BTN_SHIMMER_CLASS} group relative z-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f2cf45] px-6 text-sm font-bold text-[#12392d] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9bd2d] hover:shadow-[0_14px_30px_rgb(242,207,69,0.35)]`}
-            href="mailto:trust.bawt@gmail.com"
-          >
-            Start a conversation{" "}
-            <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
-          </a>
-        </div>
-        </div>
-      </div>
+  const { pathname } = useLocation();
+  const showPartnerBanner = pathname !== "/partner";
 
-      <footer className="relative isolate mt-10 overflow-hidden border-t-[3px] border-[#f2cf45] bg-[#073f2b] [background-image:radial-gradient(ellipse_at_78%_0%,rgb(21_146_102/16%),transparent_42%),linear-gradient(115deg,#073f2b_0%,#083f2e_58%,#0a4832_100%)] text-white before:pointer-events-none before:absolute before:-top-[19rem] before:-right-48 before:-z-10 before:aspect-square before:w-[42rem] before:rounded-full before:border before:border-white/[0.07] before:shadow-[0_0_0_2rem_rgb(255_255_255/2%),0_0_0_5rem_rgb(255_255_255/2%)] before:animate-[ring-breathe_16s_ease-in-out_infinite_reverse]">
+  return (
+    <section
+      className={`${showPartnerBanner ? `${SECTION_SEAM_CLASS} border-t border-[#e7dfca] bg-[#faf8f0] pt-16` : ""} scroll-mt-20 text-[#12392d]`}
+      id="partner"
+    >
+      {showPartnerBanner && (
+        <div className="px-5">
+          <div className="mx-auto max-w-7xl">
+            <div
+            className={`${SPOTLIGHT_CARD_CLASS} relative isolate flex flex-col items-start justify-center gap-5 overflow-hidden rounded-lg bg-[#073f2b] [background-image:radial-gradient(ellipse_at_86%_18%,rgb(242_207_69/18%),transparent_34%),linear-gradient(115deg,#073f2b_0%,#0b4933_58%,#126344_100%)] px-5 py-8 text-white shadow-2xl before:pointer-events-none before:absolute before:-top-44 before:-right-28 before:z-0 before:aspect-square before:w-[30rem] before:rounded-full before:border before:border-[#f2cf45]/30 before:shadow-[0_0_0_1.5rem_rgb(242_207_69/6%),0_0_0_3rem_rgb(242_207_69/4%),0_0_0_6rem_rgb(242_207_69/2%)] before:animate-[ring-breathe_12s_ease-in-out_infinite] sm:min-h-[280px] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-10 sm:py-12 md:px-14`}
+            data-reveal="scale"
+            style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
+            onPointerMove={(e) => handleSpotlightMove(e)}
+          >
+            <div className="relative z-10 max-w-2xl">
+              <p className="mb-2.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#d0e6d6] sm:mb-3 sm:text-xs">
+                <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span> Partner with us
+              </p>
+              <h2 className="text-[1.6rem] font-bold leading-[1.18] tracking-tight sm:text-5xl sm:leading-tight">
+                Let’s create change<br />that communities can own.
+              </h2>
+              <p className="mt-2.5 text-[13px] leading-relaxed text-slate-300 sm:mt-3 sm:text-base">
+                We welcome collaborations with institutions, corporates, government bodies, experts and grassroots organizations committed to sustainable, inclusive development.
+              </p>
+            </div>
+            <Link
+              className={`${BTN_SHIMMER_CLASS} group relative z-10 inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-full bg-[#f2cf45] px-5 text-xs font-bold text-[#12392d] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9bd2d] hover:shadow-[0_14px_30px_rgb(242,207,69,0.35)] sm:min-h-12 sm:gap-3 sm:px-6 sm:text-sm`}
+              to="/partner"
+            >
+             Partner with us{" "}
+              <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
+            </Link>
+          </div>
+          </div>
+        </div>
+      )}
+
+      <footer className={`relative isolate ${showPartnerBanner ? "mt-10" : ""} overflow-hidden border-t-[3px] border-[#f2cf45] bg-[#073f2b] [background-image:radial-gradient(ellipse_at_78%_0%,rgb(21_146_102/16%),transparent_42%),linear-gradient(115deg,#073f2b_0%,#083f2e_58%,#0a4832_100%)] text-white before:pointer-events-none before:absolute before:-top-[19rem] before:-right-48 before:-z-10 before:aspect-square before:w-[42rem] before:rounded-full before:border before:border-white/[0.07] before:shadow-[0_0_0_2rem_rgb(255_255_255/2%),0_0_0_5rem_rgb(255_255_255/2%)] before:animate-[ring-breathe_16s_ease-in-out_infinite_reverse]`}>
         <div className="px-5">
           <div className="mx-auto grid max-w-7xl gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_.85fr_1.1fr_1.1fr] lg:gap-8">
           <div data-reveal>
@@ -56,33 +68,36 @@ export default function Footer() {
           <div data-reveal style={{ transitionDelay: "70ms" }}>
             <h3 className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#f2cf45]">Quick links</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#top"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Home</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#about"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>About us</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Focus areas</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#impact"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Our initiatives</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#team"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Our team</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#partner"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Partner with us</a></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Home</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/about"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>About us</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Our initiatives</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/team"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Our team</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/partner"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Partner with us</Link></li>
             </ul>
           </div>
 
           <div data-reveal style={{ transitionDelay: "140ms" }}>
             <h3 className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#f2cf45]">Our focus</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Agriculture & farmer support</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Environment & sustainability</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Women & youth empowerment</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Education & skill development</a></li>
-              <li><a className="group inline-flex items-center gap-2 transition-colors hover:text-white" href="#focus-title"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Healthcare & social welfare</a></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities/agriculture"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Agriculture & farmer support</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities/environment"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Environment & sustainability</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities/empowerment"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Women & youth empowerment</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities/education"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Education & skill development</Link></li>
+              <li><Link className="group inline-flex items-center gap-2 transition-colors hover:text-white" to="/activities/healthcare"><span className="text-[#f2cf45] transition-transform duration-300 group-hover:translate-x-1">›</span>Healthcare & social welfare</Link></li>
             </ul>
           </div>
 
           <div data-reveal style={{ transitionDelay: "210ms" }}>
             <h3 className="mb-5 text-xs font-bold uppercase tracking-[.18em] text-[#f2cf45]">Contact us</h3>
             <div className="space-y-4 text-sm">
-              <a className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-white" href="mailto:trust.bawt@gmail.com">
+              <div className="group flex items-start gap-3 text-slate-300">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#0d5037] text-[#f2cf45] transition-transform duration-300 group-hover:scale-110" aria-hidden="true">@</span>
-                <span><span className="mb-1 block text-xs text-slate-400">Email support</span>trust.bawt@gmail.com</span>
-              </a>
+                <div>
+                  <span className="mb-1 block text-xs text-slate-400">Email support</span>
+                  <a className="block transition-colors hover:text-white" href="mailto:trust.bawt@gmail.com">trust.bawt@gmail.com</a>
+                  <a className="mt-0.5 block transition-colors hover:text-white" href="mailto:trust.bawt@outlook.com">trust.bawt@outlook.com</a>
+                </div>
+              </div>
               <a className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-white" href="https://www.brothersandassociates.in">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#0d5037] text-[#f2cf45] transition-transform duration-300 group-hover:scale-110" aria-hidden="true">↗</span>
                 <span><span className="mb-1 block text-xs text-slate-400">Website</span>brothersandassociates.in</span>
