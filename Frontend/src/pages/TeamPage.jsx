@@ -115,7 +115,7 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
   if (image) {
     return (
       <div
-        className={`relative shrink-0 overflow-hidden rounded-md border-2 border-[#f2cf45]/60 bg-[#0b4933] shadow-md ${
+        className={`relative shrink-0 overflow-hidden rounded-md border-2 border-[#f2cf45]/60 bg-[#1a2b4c] shadow-md ${
           isChief ? "h-56 w-full sm:h-64 sm:w-56" : "h-24 w-24 sm:h-28 sm:w-28"
         }`}
       >
@@ -132,14 +132,14 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
     <div
       className={`relative flex shrink-0 flex-col items-center justify-center overflow-hidden rounded-md border border-dashed ${
         isChief
-          ? "h-52 w-full border-[#f2cf45]/45 bg-[#0b4933]/80 text-[#f2cf45] sm:h-64 sm:w-56"
-          : "h-24 w-24 border-[#176f4e]/30 bg-gradient-to-br from-[#eef5ef] to-[#e1eee3] text-[#176f4e] sm:h-28 sm:w-28"
+          ? "h-52 w-full border-[#f2cf45]/45 bg-[#1a2b4c]/80 text-[#f2cf45] sm:h-64 sm:w-56"
+          : "h-24 w-24 border-[#ca8a04]/30 bg-gradient-to-br from-[#f1f5f9] to-[#fef9c3]/50 text-[#ca8a04] sm:h-28 sm:w-28"
       }`}
       aria-label={`${name} portrait placeholder`}
     >
       <span
         className={`font-extrabold tracking-tight ${
-          isChief ? "text-4xl text-[#f2cf45]" : "text-2xl text-[#073f2b]"
+          isChief ? "text-4xl text-[#f2cf45]" : "text-2xl text-[#111c33]"
         }`}
       >
         {initials}
@@ -148,7 +148,7 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
         className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
           isChief
             ? "bg-white/10 text-slate-200"
-            : "bg-white/80 text-[#596a60]"
+            : "bg-white/80 text-[#475569]"
         }`}
       >
         <UserRound size={10} />
@@ -177,23 +177,23 @@ export default function TeamPage() {
       <section className="bg-white px-5 py-16 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8" data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+              <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
               Trust leadership
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-[#12392d] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               Guiding vision &amp; stewardship
             </h2>
           </div>
 
           <div
-            className={`${SPOTLIGHT_CARD_CLASS} relative overflow-hidden rounded-lg bg-[#073f2b] p-6 text-white shadow-2xl sm:p-10`}
+            className={`${SPOTLIGHT_CARD_CLASS} relative overflow-hidden rounded-lg bg-[#111c33] p-6 text-white shadow-2xl sm:p-10`}
             data-reveal="scale"
             style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
             onPointerMove={(e) => handleSpotlightMove(e)}
           >
-            <div className="animate-[orb-drift_14s_ease-in-out_infinite] pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#f2cf45]/12 blur-3xl"></div>
-            <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute -left-12 -bottom-12 h-48 w-48 rounded-full bg-[#176f4e]/55 blur-2xl"></div>
+            <div className="animate-[orb-drift_14s_ease-in-out_infinite] pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#f2cf45]/14 blur-3xl"></div>
+            <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute -left-12 -bottom-12 h-48 w-48 rounded-full bg-[#f2cf45]/25 blur-2xl"></div>
 
             <div className="relative z-10 flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-10">
               <MemberPortrait
@@ -204,10 +204,10 @@ export default function TeamPage() {
               />
 
               <div className="flex-1">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#f2cf45] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#073f2b]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#f2cf45] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#0b1324] shadow-sm">
                   <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#073f2b] opacity-75"></span>
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#073f2b]"></span>
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0b1324] opacity-75"></span>
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0b1324]"></span>
                   </span>
                   {chiefTrustee.designation}
                 </div>
@@ -241,20 +241,20 @@ export default function TeamPage() {
       {/* =========================================
           2. DETAILED EXPERT PROFILES (With Photo Slots)
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-                <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
                 Domain specialists
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#12392d] sm:text-4xl lg:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
                 A Team of Experts with{" "}
-                <span className="text-[#176f4e]">Proven Experience</span>
+                <span className="text-[#ca8a04]">Proven Experience</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#596a60] md:text-base" data-reveal="right">
+            <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
               Multidisciplinary mentors driving training, workshops, digital enablement, and community capacity building.
             </p>
           </div>
@@ -267,8 +267,8 @@ export default function TeamPage() {
                 style={{ transitionDelay: `${index * 70}ms` }}
               >
                 <article
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full flex-col justify-between rounded-md border border-[#d6e4d9] bg-white p-6 shadow-xs transition-colors duration-300 hover:border-[#176f4e]/45 hover:shadow-md sm:p-7`}
-                  style={{ "--spotlight-color": "rgb(23 111 78 / 9%)" }}
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full flex-col justify-between rounded-md border border-[#e2e8f0] bg-white p-6 shadow-xs transition-colors duration-300 hover:border-[#ca8a04]/45 hover:shadow-md sm:p-7`}
+                  style={{ "--spotlight-color": "rgb(242 207 69 / 10%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
                 >
                   <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start">
@@ -280,35 +280,35 @@ export default function TeamPage() {
 
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#176f4e]">
+                        <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#ca8a04]">
                           {expert.domain}
                         </span>
-                        <span className="text-xl font-black text-[#176f4e]/15">
+                        <span className="text-xl font-black text-[#ca8a04]/20">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
 
-                      <h3 className="mt-1 text-xl font-bold text-[#12392d] transition-colors group-hover:text-[#176f4e] sm:text-2xl">
+                      <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors group-hover:text-[#ca8a04] sm:text-2xl">
                         {expert.name}
                       </h3>
-                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#4f6257] sm:text-sm">
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#475569] sm:text-sm">
                         {expert.role}
                       </p>
-                      <div className="mt-3 h-0.5 w-10 rounded-full bg-[#f2cf45] transition-all duration-300 group-hover:w-20" />
+                      <div className="mt-3 h-0.5 w-10 rounded-full bg-[#ca8a04] transition-all duration-300 group-hover:w-20" />
                     </div>
                   </div>
 
-                  <p className="relative z-10 mt-5 text-sm leading-relaxed text-[#596a60]">
+                  <p className="relative z-10 mt-5 text-sm leading-relaxed text-[#475569]">
                     {expert.summary}
                   </p>
 
-                  <div className="relative z-10 mt-5 flex flex-wrap gap-2 border-t border-[#e8eee9] pt-4">
+                  <div className="relative z-10 mt-5 flex flex-wrap gap-2 border-t border-[#e2e8f0] pt-4">
                     {expert.highlights.map((item) => (
                       <span
                         key={item}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#f2f7f3] px-3 py-1 text-xs font-medium text-[#12392d]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#0f172a]"
                       >
-                        <CheckCircle2 size={12} className="text-[#176f4e]" />
+                        <CheckCircle2 size={12} className="text-[#ca8a04]" />
                         {item}
                       </span>
                     ))}
@@ -323,7 +323,7 @@ export default function TeamPage() {
       {/* =========================================
           3. ADVISORY CONSORTIUM MODEL (PDF Page 4)
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#0f4d36] bg-[#073f2b] px-5 py-16 text-white md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#1e335a] bg-[#111c33] px-5 py-16 text-white md:py-24`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div data-reveal="left">
@@ -366,21 +366,21 @@ export default function TeamPage() {
       {/* =========================================
           4. FIELD MOMENTS GALLERY + MENTOR CTA
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-white px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-                <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
                 Experts in action
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#12392d] sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 Workshops &amp; field mentorship
               </h2>
             </div>
             <Link
               to="/partner"
-              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#073f2b] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#176f4e]`}
+              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#f2cf45] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0b1324] transition-colors hover:bg-[#fde047]`}
               data-reveal="right"
             >
               Join as a Mentor or Partner
@@ -394,16 +394,16 @@ export default function TeamPage() {
                 key={item.label}
                 data-reveal="image"
                 style={{ transitionDelay: `${index * 90}ms` }}
-                className="group relative overflow-hidden rounded-md border border-[#e0ebe2] shadow-md"
+                className="group relative overflow-hidden rounded-md border border-[#e2e8f0] shadow-md"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073f2b]/75 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111c33]/75 via-transparent to-transparent" />
                 <div className={OSCAR_BORDER_CLASS} />
-                <span className="absolute bottom-4 left-4 z-10 rounded-full bg-[#f2cf45] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#073f2b]">
+                <span className="absolute bottom-4 left-4 z-10 rounded-full bg-[#f2cf45] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0b1324] shadow-xs">
                   {item.label}
                 </span>
               </div>

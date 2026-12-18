@@ -11,7 +11,7 @@ export default function PageHeader({
   bgPosition = "object-center",
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#073f2b] px-5 py-16 text-white md:py-24">
+    <section className="relative overflow-hidden bg-[#111c33] px-5 py-16 text-white md:py-24">
       {/* Background Image + Emerald Readability Gradient */}
       {bgImage ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -20,12 +20,12 @@ export default function PageHeader({
             alt=""
             className={`h-full w-full object-cover ${bgPosition} scale-[1.03] opacity-90`}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#042419]/88 via-[#073f2b]/68 to-[#073f2b]/28"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#042419]/50 via-transparent to-[#042419]/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a]/88 via-[#111c33]/68 to-[#111c33]/28"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/50 via-transparent to-[#0f172a]/20"></div>
         </div>
       ) : (
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#073f2b] via-[#0b4933] to-[#126344]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#111c33] via-[#1a2b4c] to-[#233b66]"
           aria-hidden="true"
         ></div>
       )}
@@ -33,7 +33,7 @@ export default function PageHeader({
       {/* Subtle Ambient Orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="animate-[orb-drift_14s_ease-in-out_infinite] absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#f2cf45]/12 blur-3xl"></div>
-        <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] absolute -left-20 -bottom-24 h-72 w-72 rounded-full bg-[#176f4e]/35 blur-3xl"></div>
+        <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] absolute -left-20 -bottom-24 h-72 w-72 rounded-full bg-[#f2cf45]/20 blur-3xl"></div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -55,7 +55,11 @@ export default function PageHeader({
         </nav>
 
         <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#f2cf45]">
-          <span className="h-0.5 w-7 bg-[#f2cf45]"></span>
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f2cf45] opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f2cf45]"></span>
+          </span>
+          <span className="h-0.5 w-6 bg-[#f2cf45]"></span>
           {eyebrow}
         </p>
 

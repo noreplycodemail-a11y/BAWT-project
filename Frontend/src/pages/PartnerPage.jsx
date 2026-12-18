@@ -129,19 +129,19 @@ export default function PartnerPage() {
       />
 
       {/* Who Can Partner */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-white px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-                <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
                 Collaboration ecosystem
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#12392d] sm:text-4xl lg:text-5xl">
-                Who we <span className="text-[#176f4e]">partner with</span>
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
+                Who we <span className="text-[#ca8a04]">partner with</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#596a60] md:text-base" data-reveal="right">
+            <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
               Synergistic inter-organizational partnerships that scale community impact across people, planet, and opportunity.
             </p>
           </div>
@@ -156,18 +156,18 @@ export default function PartnerPage() {
                   style={{ transitionDelay: `${index * 65}ms` }}
                 >
                   <article
-                    className={`${SPOTLIGHT_CARD_CLASS} group flex h-full flex-col justify-between rounded-md border border-[#e0ebe2] bg-[#f8fbf8] p-6 shadow-xs transition-colors duration-300 hover:border-[#176f4e]/40 hover:bg-white hover:shadow-md`}
-                    style={{ "--spotlight-color": "rgb(23 111 78 / 9%)" }}
+                    className={`${SPOTLIGHT_CARD_CLASS} group flex h-full flex-col justify-between rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-6 shadow-xs transition-colors duration-300 hover:border-[#ca8a04]/45 hover:bg-white hover:shadow-md`}
+                    style={{ "--spotlight-color": "rgb(242 207 69 / 10%)" }}
                     onPointerMove={(e) => handleSpotlightMove(e)}
                   >
                     <div className="relative z-10">
-                      <span className="inline-grid h-11 w-11 place-items-center rounded-md bg-[#073f2b] text-[#f2cf45] transition-transform duration-300 group-hover:scale-105">
+                      <span className="inline-grid h-11 w-11 place-items-center rounded-md bg-[#111c33] text-[#f2cf45] transition-transform duration-300 group-hover:scale-105">
                         <Icon size={20} />
                       </span>
-                      <h3 className="mt-5 text-lg font-bold text-[#12392d] transition-colors group-hover:text-[#176f4e]">
+                      <h3 className="mt-5 text-lg font-bold text-[#0f172a] transition-colors group-hover:text-[#ca8a04]">
                         {group.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#596a60]">
+                      <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                         {group.description}
                       </p>
                     </div>
@@ -180,14 +180,14 @@ export default function PartnerPage() {
       </section>
 
       {/* Partnership Model (From Expertise to Action) */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#dce8de] bg-[#f2f7f3] px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl" data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+              <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
               From expertise to action
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-[#12392d] sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
               How our partnerships work
             </h2>
           </div>
@@ -199,12 +199,20 @@ export default function PartnerPage() {
                 data-reveal
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
-                <div className="h-full rounded-md border border-[#d6e4d9] bg-white p-6 shadow-xs">
-                  <span className="inline-block rounded bg-[#f2cf45]/30 px-2.5 py-1 text-xs font-extrabold tracking-wider text-[#073f2b]">
+                <div className="h-full rounded-md border border-[#e2e8f0] bg-white p-6 shadow-xs">
+                  <span
+                    className={`inline-block rounded px-2.5 py-1 text-xs font-extrabold tracking-wider ${
+                      index === 1
+                        ? "bg-[#e8f3fe] text-[#0073e5]"
+                        : index === 2
+                          ? "bg-[#e8f3fe] text-[#0073e5]"
+                          : "bg-[#eef2f7] text-[#ca8a04]"
+                    }`}
+                  >
                     {item.step}
                   </span>
-                  <h3 className="mt-4 text-xl font-bold text-[#12392d]">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#596a60]">
+                  <h3 className="mt-4 text-xl font-bold text-[#0f172a]">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                     {item.description}
                   </p>
                 </div>
@@ -213,10 +221,10 @@ export default function PartnerPage() {
           </div>
 
           {/* Credentials Strip */}
-          <div className="mt-10 grid gap-4 rounded-lg bg-[#073f2b] p-6 text-white shadow-xl sm:grid-cols-2 lg:grid-cols-4 lg:p-8" data-reveal="scale">
-            {credentials.map((item) => (
-              <div key={item.label} className="border-l-2 border-[#f2cf45]/50 pl-4">
-                <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f2cf45]">
+          <div className="mt-10 grid gap-4 rounded-lg bg-[#111c33] p-6 text-white shadow-xl sm:grid-cols-2 lg:grid-cols-4 lg:p-8" data-reveal="scale">
+            {credentials.map((item, idx) => (
+              <div key={item.label} className={`border-l-2 pl-4 ${idx % 2 === 1 ? "border-[#0073e5]/70" : "border-[#f2cf45]/70"}`}>
+                <p className={`text-[11px] font-bold uppercase tracking-[.14em] ${idx % 2 === 1 ? "text-[#66b2ff]" : "text-[#f2cf45]"}`}>
                   {item.label}
                 </p>
                 <p className="mt-1 text-base font-bold text-white">{item.value}</p>

@@ -1,159 +1,141 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ArrowUpRight,
+  GraduationCap,
+  HeartHandshake,
+  HeartPulse,
+  Leaf,
+  Sprout,
+  Users,
+} from "lucide-react";
 import commitmentsBg from "../../assets/commitments-bg.jpg";
-import { SECTION_SEAM_CLASS } from "../utils/motion";
+import {
+  SECTION_SEAM_CLASS,
+  SPOTLIGHT_CARD_CLASS,
+  handleSpotlightMove,
+} from "../utils/motion";
 
 const commitments = [
   {
     title: "Environmental stewardship",
-    category: "Environment",
-    description:
-      "We protect the environment through afforestation, biodiversity conservation, responsible waste and water management, pollution control, and climate action. We encourage communities to help create a cleaner, greener, healthier future.",
+    line: "Afforestation & climate care.",
+    icon: Leaf,
   },
   {
-    title: "Sustainable community programs",
-    category: "Long-term ownership",
-    description:
-      "We design welfare programs with a clear path to local ownership. By training community leaders, working with FPOs and SHGs, and using practical digital tools, we help communities build the skills and systems to sustain progress.",
+    title: "Local ownership",
+    line: "Self-sustaining FPOs & SHGs.",
+    icon: Users,
   },
   {
-    title: "Inclusive social welfare",
-    category: "Social welfare",
-    description:
-      "We work alongside underserved communities to strengthen access to essential support, protect dignity, and foster inclusion. Local initiatives and partnerships help individuals and families build resilience.",
+    title: "Inclusive welfare",
+    line: "Dignified support for every family.",
+    icon: HeartHandshake,
   },
   {
-    title: "Education and innovation",
-    category: "Learning",
-    description:
-      "We support future-ready learning, practical skills, and thoughtful innovation—helping learners build confidence, adapt to change, and find solutions to the challenges around them.",
+    title: "Education & skills",
+    line: "Practical, future-ready learning.",
+    icon: GraduationCap,
   },
   {
-    title: "Empowering women, youth, and farmers",
-    category: "Opportunity",
-    description:
-      "We connect people with opportunities, resources, and education that help them realise their potential, overcome barriers, and build more independent livelihoods.",
+    title: "Livelihood growth",
+    line: "Independent incomes for rural youth.",
+    icon: Sprout,
   },
   {
-    title: "Health and well-being",
-    category: "Community health",
-    description:
-      "We value the well-being of individuals and communities. Our work supports better access to healthcare, mental health awareness, and practical knowledge that can improve everyday well-being.",
+    title: "Community health",
+    line: "Accessible care & wellness.",
+    icon: HeartPulse,
   },
 ];
 
 export default function Commitments() {
-  const [showAll, setShowAll] = useState(false);
-  const rowsRef = useRef(null);
-
-  useEffect(() => {
-    if (!showAll || !rowsRef.current) return;
-    rowsRef.current.querySelectorAll("[data-reveal]").forEach((el) => {
-      el.classList.add("is-visible");
-    });
-  }, [showAll]);
-
   return (
     <section
-      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#dfe8e1] bg-white px-5 py-16 md:py-24`}
       id="commitments"
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t-2 border-[#e2e8f0] bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24`}
     >
-      {/* Natural-Ratio Botanical Silk Waves (Softly Feathered Top & Bottom) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Subtle Background */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <img
           src={commitmentsBg}
           alt=""
-          className="absolute inset-x-0 top-0 h-auto w-full opacity-75 [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_72%,transparent_100%)]"
-        />
-        <img
-          src={commitmentsBg}
-          alt=""
-          className="absolute inset-x-0 bottom-0 h-auto w-full rotate-180 opacity-60 [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_72%,transparent_100%)]"
+          className="absolute inset-x-0 top-0 h-auto w-full opacity-15 grayscale [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_75%,transparent_100%)]"
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl">
-        {/* Header */}
-        <div className="mb-10 grid gap-4 md:mb-16 md:grid-cols-[1fr_.8fr] md:items-end lg:mb-20">
-          <div data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
-              How we work
-            </p>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl">
-              Our <span className="text-[#176f4e]">commitments</span>
-            </h2>
-          </div>
-          {/* <p
-            className="max-w-xl text-sm leading-relaxed text-[#596a60] md:justify-self-end md:text-base"
-            data-reveal="right"
-            style={{ transitionDelay: "90ms" }}
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.85fr_1.4fr] lg:items-start lg:gap-14">
+        {/* Left Sticky Header */}
+        <div className="lg:sticky lg:top-28" data-reveal="left">
+          <p className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#ca8a04] sm:mb-3 sm:text-xs">
+            <span className="h-0.5 w-6 bg-[#ca8a04] sm:w-7" data-reveal="line" />
+            How we work
+          </p>
+
+          <h2 className="text-2xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-5xl">
+            Our <span className="text-[#ca8a04]">commitments</span>
+          </h2>
+
+          <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-[#475569] sm:mt-4 sm:text-base">
+            Six simple principles guiding sustainable, community-led change.
+          </p>
+
+          <Link
+            to="/activities"
+            className="group mt-4 inline-flex items-center gap-2 rounded-full bg-[#f2cf45] px-4 py-2 text-xs font-bold text-[#0b1324] transition-all duration-300 hover:bg-[#fde047] hover:shadow-md sm:mt-7 sm:gap-2.5 sm:px-5 sm:py-3 sm:text-sm"
           >
-            The principles that guide our work with people, communities, and
-            partners—turning shared goals into lasting progress.
-          </p> */}
+            Explore our work
+            <ArrowUpRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4"
+            />
+          </Link>
         </div>
 
-        {/* Editorial List Layout */}
-        <div ref={rowsRef} className="border-t border-[#dfe9e1]">
-          {commitments.map((commitment, index) => (
-            <div
-              key={commitment.title}
-              data-reveal
-              style={{ transitionDelay: `${index * 60}ms` }}
-              className={index >= 4 && !showAll ? "hidden md:block" : "block"}
-            >
-              <div
-                className="group relative isolate grid gap-3 overflow-hidden border-b border-[#dfe9e1] py-5 transition-colors duration-500 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:origin-left before:scale-x-0 before:bg-[linear-gradient(115deg,#e5f1e6,#f3f7e8)] before:transition-transform before:duration-[450ms] before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:scale-x-100 focus-within:before:scale-x-100 [&>:not([data-commitment-bar])]:relative [&>:not([data-commitment-bar])]:z-[1] md:grid-cols-[120px_1fr_1.2fr] md:items-center md:gap-10 md:py-8"
-              >
-              {/* Left Yellow Bar on Hover */}
-              <div
-                data-commitment-bar="true"
-                className="pointer-events-none absolute left-0 top-0 z-10 h-full w-1 origin-top scale-y-0 bg-[#f2cf45] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
-              ></div>
+        {/* Right 2x3 Minimal Card Grid */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          {commitments.map((item, index) => {
+            const Icon = item.icon;
 
-              {/* Column 1: Number & Category */}
-              <div className="flex flex-row items-center justify-between gap-3 pl-4 md:flex-col md:items-start md:justify-start md:gap-2 md:pl-6">
-                <span className="text-2xl font-black text-[#12392d]/5 transition-all duration-500 group-hover:text-[#176f4e]/20 md:text-5xl">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="flex items-center gap-2 md:mt-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#f2cf45] scale-0 transition-transform duration-300 group-hover:scale-100"></span>
-                  <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#176f4e]">
-                    {commitment.category}
-                  </span>
+            return (
+              <div
+                key={item.title}
+                data-reveal="scale"
+                style={{ transitionDelay: `${index * 60}ms` }}
+              >
+                <div
+                  onPointerMove={(e) => handleSpotlightMove(e)}
+                  style={{ "--spotlight-color": "rgb(242 207 69 / 12%)" }}
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative h-full rounded-lg border border-[#e2e8f0] bg-white/95 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ca8a04]/45 hover:shadow-[0_16px_36px_rgba(15,23,42,0.07)] sm:rounded-xl sm:p-6`}
+                >
+                  {/* Top Hover Accent Bar */}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#f2cf45] to-[#0073e5] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+
+                  {/* Icon + Number */}
+                  <div className="mb-2.5 flex items-center justify-between sm:mb-5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f8fafc] text-[#ca8a04] ring-1 ring-[#e2e8f0] transition-colors duration-300 group-hover:bg-[#f2cf45] group-hover:text-[#0b1324] group-hover:ring-[#f2cf45] sm:h-10 sm:w-10">
+                      <Icon size={16} strokeWidth={1.9} className="sm:h-[19px] sm:w-[19px]" />
+                    </span>
+
+                    <span className="text-xs font-bold tracking-wider text-[#94a3b8] transition-colors duration-300 group-hover:text-[#ca8a04] sm:text-sm">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  {/* Minimal Title + 1 Line */}
+                  <h3 className="text-[13px] font-bold leading-snug tracking-tight text-[#0f172a] transition-colors duration-300 group-hover:text-[#ca8a04] sm:text-lg">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#64748b] sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
+                    {item.line}
+                  </p>
                 </div>
               </div>
-
-              {/* Column 2: Title */}
-              <div className="pl-4 md:pl-0">
-                <h3 className="text-xl font-bold leading-snug text-[#12392d] transition-colors duration-300 group-hover:text-[#176f4e] md:text-2xl lg:text-3xl">
-                  {commitment.title}
-                </h3>
-              </div>
-
-              {/* Column 3: Description */}
-              <div className="pl-4 md:pl-0">
-                <p className="line-clamp-2 text-sm leading-relaxed text-[#596a60] transition-colors duration-300 group-hover:text-[#2a4236] md:line-clamp-none md:text-base">
-                  {commitment.description}
-                </p>
-              </div>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-
-        <button
-          type="button"
-          className="mt-6 w-full rounded-full border border-[#176f4e]/25 py-3.5 text-sm font-bold text-[#176f4e] transition-all duration-300 hover:bg-[#176f4e] hover:text-white md:hidden"
-          onClick={() => setShowAll((current) => !current)}
-          aria-expanded={showAll}
-        >
-          {showAll ? "Show less" : "View all commitments"}
-        </button>
-
-        {/* Bottom Callout Box - Premium Glass & Glow */}
-      
       </div>
     </section>
   );

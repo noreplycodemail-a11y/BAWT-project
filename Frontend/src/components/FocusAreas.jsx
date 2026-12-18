@@ -46,23 +46,23 @@ const focusAreas = [
 
 export default function FocusAreas() {
   return (
-    <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#d8e6da] bg-[#eef5ef] px-5 py-16 md:py-24`} id="focus-title" aria-labelledby="focus-heading">
+    <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`} id="focus-title" aria-labelledby="focus-heading">
       {/* Background Accents */}
-      <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute top-14 right-0 h-96 w-96 rounded-full bg-[#f2cf45]/14 blur-3xl"></div>
+      <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute top-14 right-0 h-96 w-96 rounded-full bg-[#0073e5]/6 blur-3xl"></div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between md:mb-16">
           <div data-reveal="left" className="max-w-2xl">
-            <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#176f4e]">
-              <span className="h-px w-8 bg-[#f2cf45]" data-reveal="line"></span> Our focus areas
+            <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+              <span className="h-px w-8 bg-[#ca8a04]" data-reveal="line"></span> Our focus areas
             </p>
-            <h2 className="text-4xl font-bold tracking-tight text-[#12392d] sm:text-5xl lg:text-6xl" id="focus-heading">
-              Where we create <span className="text-[#176f4e]">impact</span>
+            <h2 className="text-4xl font-bold tracking-tight text-[#0f172a] sm:text-5xl lg:text-6xl" id="focus-heading">
+              Where we create <span className="text-[#ca8a04]">impact</span>
             </h2>
           </div>
           <p
-            className="max-w-md text-sm leading-relaxed text-[#596a60] md:text-base"
+            className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base"
             data-reveal="right"
             style={{ transitionDelay: "90ms" }}
           >
@@ -84,7 +84,7 @@ export default function FocusAreas() {
               >
                 <Link
                   to={`/activities/${id}`}
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[175px] cursor-pointer flex-col justify-end overflow-hidden rounded-md border border-[#176f4e]/30 bg-[#073f2b] px-3.5 pt-4 pb-2.5 shadow-sm transition-shadow duration-500 sm:px-6 sm:pt-6 sm:pb-4 md:min-h-[270px] md:px-7 md:pt-7 md:pb-5 md:hover:shadow-[0_24px_48px_rgb(7,63,43,0.18)] ${
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[175px] cursor-pointer flex-col justify-end overflow-hidden rounded-md border border-[#f2cf45]/35 bg-[#111c33] px-3.5 pt-4 pb-2.5 shadow-sm transition-shadow duration-500 sm:px-6 sm:pt-6 sm:pb-4 md:min-h-[270px] md:px-7 md:pt-7 md:pb-5 md:hover:shadow-[0_24px_48px_rgb(15,23,42,0.18)] ${
                     isLarge ? "min-h-[170px] md:min-h-[300px]" : ""
                   }`}
                   style={{ "--spotlight-color": "rgb(242 207 69 / 18%)" }}
@@ -93,7 +93,7 @@ export default function FocusAreas() {
                 {/* 3D Flipping Background Image Stage (Outer card stays steady while inner image flips cleanly) */}
                 <div className="perspective-[1400px] pointer-events-none absolute inset-0 z-0" aria-hidden="true">
                   <div className="transform-3d relative h-full w-full transition-transform duration-[780ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-y-180 group-focus-within:rotate-y-180">
-                    {/* Front Face: Dark Rich Emerald Default State */}
+                    {/* Front Face: Bright Clear Photo with Bottom Readability Scrim */}
                     <div className="backface-hidden absolute inset-0 overflow-hidden">
                       <img
                         src={image}
@@ -101,7 +101,7 @@ export default function FocusAreas() {
                         loading="lazy"
                         className={`h-full w-full object-cover ${position}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#031f15]/95 via-[#052e20]/88 to-[#063827]/78"></div>
+                      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
                     </div>
 
                     {/* Back Face (Flips 180deg into view on hover): Crystal-clear Full-Color Photo */}
@@ -117,8 +117,8 @@ export default function FocusAreas() {
                   </div>
                 </div>
 
-                {/* Architectural Inner Gold Border */}
-                <div className="pointer-events-none absolute inset-2 z-10 rounded border border-[#f2cf45]/45 transition-colors duration-500 group-hover:border-[#f2cf45]/95 sm:inset-3.5"></div>
+                {/* Architectural Inner Accent Border */}
+                <div className="pointer-events-none absolute inset-2 z-10 rounded border border-[#f2cf45]/55 transition-colors duration-500 group-hover:border-[#f2cf45] sm:inset-3.5"></div>
 
                 {/* Text Content */}
                 <div className="relative z-20 mt-auto">
@@ -136,7 +136,7 @@ export default function FocusAreas() {
                   {/* Bottom line indicator */}
                   <div className="mt-1.5 flex items-center justify-between md:mt-3">
                     <div className="h-[3px] w-6 rounded-full bg-[#f2cf45] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-14 sm:h-1 sm:w-10 sm:group-hover:w-20"></div>
-                    <span className="pr-0.5 text-sm leading-none text-[#f2cf45]/85 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#f2cf45] sm:pr-1 sm:text-lg">
+                    <span className="pr-0.5 text-sm leading-none text-[#f2cf45]/90 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#f2cf45] sm:pr-1 sm:text-lg">
                       ↗
                     </span>
                   </div>

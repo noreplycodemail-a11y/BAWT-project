@@ -5,6 +5,7 @@ import ActivitiesPage from "./pages/ActivitiesPage";
 import FocusDetailPage from "./pages/FocusDetailPage";
 import TeamPage from "./pages/TeamPage";
 import PartnerPage from "./pages/PartnerPage";
+import DonatePage from "./pages/DonatePage";
 import ContactPage from "./pages/ContactPage";
 
 export default function AppRoutes() {
@@ -16,6 +17,7 @@ export default function AppRoutes() {
       <Route path="/activities/:slug" element={<FocusDetailPage />} />
       <Route path="/team" element={<TeamPage />} />
       <Route path="/partner" element={<PartnerPage />} />
+      <Route path="/donate" element={<DonatePage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

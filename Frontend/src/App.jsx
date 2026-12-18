@@ -133,7 +133,7 @@ export default function App() {
         aria-hidden="true"
       >
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#073f2b] via-[#176f4e] to-[#f2cf45] transition-transform duration-150"
+          className="h-full origin-left bg-gradient-to-r from-[#fde047] via-[#f2cf45] to-[#ca8a04] transition-transform duration-150"
           style={{ transform: `scaleX(${scrollProgress / 100})` }}
         />
       </div>
@@ -154,10 +154,10 @@ export default function App() {
         tabIndex={showBackToTop ? 0 : -1}
         onClick={scrollToTop}
         style={{
-          background: `conic-gradient(#176f4e ${scrollProgress}%, #dfe9e1 ${scrollProgress}% 100%)`,
+          background: `conic-gradient(#f2cf45 ${scrollProgress}%, #e2e8f0 ${scrollProgress}% 100%)`,
         }}
       >
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-[#073f2b] text-center text-white">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-[#111c33] text-center text-white">
           <span className="text-sm font-bold leading-none text-[#f2cf45]">↑</span>
         </span>
       </button>
