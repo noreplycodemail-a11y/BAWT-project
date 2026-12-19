@@ -40,7 +40,7 @@ export default function About() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20">
         {/* Left Zone: Minimal Corporate Narrative */}
-        <div>
+        <div className="min-w-0">
           <p
             className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155] shadow-2xs"
             data-reveal="left"
@@ -103,18 +103,18 @@ export default function About() {
 
         {/* Right Zone: Clean Institutional Architecture Card (No Busy Photo Clutter) */}
         <div
-          className="relative"
+          className="relative min-w-0"
           data-reveal="right"
           style={{ transitionDelay: "120ms" }}
         >
           <div
-            className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} relative overflow-hidden rounded-[26px] border border-[#e2e8f0]/90 bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:rounded-[34px] sm:p-6`}
+            className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} relative overflow-hidden rounded-xl border border-[#e2e8f0]/90 bg-white p-3.5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-6`}
             style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
             onPointerMove={(e) => handleSpotlightMove(e, 3)}
             onPointerLeave={resetSpotlightTilt}
           >
             {/* Dark Executive Mandate Card */}
-            <div className="relative overflow-hidden rounded-2xl bg-[#0f172a] p-5 text-white sm:rounded-[24px] sm:p-7">
+            <div className="relative overflow-hidden rounded-lg bg-[#0f172a] p-4 text-white sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#d6be8a] sm:text-[11px]">
                   <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
@@ -140,15 +140,15 @@ export default function About() {
                     data-reveal="scale"
                     style={{ transitionDelay: `${160 + idx * 70}ms` }}
                   >
-                    <div className="group flex items-center gap-3.5 rounded-2xl border border-[#e2e8f0]/80 bg-[#f6f5f1] px-4 py-3.5 transition-all duration-300 hover:border-[#cbd5e1] hover:bg-white hover:shadow-[0_10px_24px_rgba(15,23,42,0.05)] sm:px-5 sm:py-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:h-11 sm:w-11">
+                    <div className="group flex items-center gap-3 rounded-lg border border-[#e2e8f0]/80 bg-[#f6f5f1] px-3 py-3 transition-all duration-300 hover:border-[#cbd5e1] hover:bg-white hover:shadow-[0_10px_24px_rgba(15,23,42,0.05)] sm:gap-3.5 sm:px-5 sm:py-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:h-11 sm:w-11">
                         <Icon size={18} strokeWidth={1.8} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-[#0f172a] sm:text-sm">{item.title}</p>
-                        <p className="mt-0.5 truncate text-[11px] text-[#64748b] sm:text-xs">{item.detail}</p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-[#64748b] sm:text-xs">{item.detail}</p>
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#94a3b8] transition-colors duration-300 group-hover:text-[#8f7239]">
+                      <span className="shrink-0 text-xs font-bold tracking-wider text-[#94a3b8] transition-colors duration-300 group-hover:text-[#8f7239]">
                         {item.step}
                       </span>
                     </div>

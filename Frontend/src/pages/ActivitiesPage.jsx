@@ -235,16 +235,15 @@ export default function ActivitiesPage() {
             key={activeTrack.id}
             className="grid items-stretch overflow-hidden rounded-md border border-[#e2e8f0] bg-[#f8fafc] shadow-sm lg:grid-cols-[1fr_1.05fr] animate-[hero-mask-up_380ms_cubic-bezier(0.22,1,0.36,1)_both]"
           >
-            <div className="group relative min-h-[260px] overflow-hidden bg-[#111c33] lg:min-h-[380px]">
+            <div className="group relative min-h-[260px] overflow-hidden bg-white lg:min-h-[380px]">
               <img
                 src={activeTrack.image}
                 alt={activeTrack.title}
                 className={`h-full w-full object-cover ${activeTrack.position} transition-transform duration-700 ease-out group-hover:scale-105`}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/75 via-transparent to-transparent" />
               <div className={OSCAR_BORDER_CLASS} />
               <div className="absolute bottom-5 left-5 right-5 z-10">
-                <span className="inline-block rounded-full bg-[#0f172a]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#e5d3a7] shadow-xs backdrop-blur-sm">
+                <span className="inline-block rounded-full border border-[#e2e8f0] bg-white/92 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
                   {activeTrack.audience}
                 </span>
               </div>
@@ -411,29 +410,28 @@ export default function ActivitiesPage() {
                     );
                   })}
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-[#0f172a]/20 to-transparent" />
                   <div className={OSCAR_BORDER_CLASS} />
 
                   {/* Top Stage Counter Pill */}
-                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0f172a]/85 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#d6be8a]" />
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/92 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
+                    <span className="h-2 w-2 rounded-full bg-[#8f7239]" />
                     Stage {activeStep.step} of 04
                   </div>
 
-                  {/* Bottom Active Stage Info */}
-                  <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#d6be8a]">
+                  {/* Bottom Active Stage Info (Frosted Light Card - Zero Dark Overlay) */}
+                  <div className="absolute inset-x-3 bottom-3 z-10 rounded-lg border border-white/80 bg-white/92 p-4 shadow-sm backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:p-5">
+                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
                       {activeStep.tag}
                     </p>
-                    <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+                    <h3 className="mt-1 text-lg font-bold text-[#0f172a] sm:text-2xl">
                       {activeStep.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-200 sm:text-sm">
+                    <p className="mt-1 text-xs text-[#475569] sm:text-sm">
                       {activeStep.highlight}
                     </p>
 
                     {/* Stage Selector Progress Pills */}
-                    <div className="mt-4 flex items-center gap-2">
+                    <div className="mt-3.5 flex items-center gap-2">
                       {deliveryModel.map((stepItem, dotIdx) => (
                         <button
                           key={stepItem.step}
@@ -442,8 +440,8 @@ export default function ActivitiesPage() {
                           onClick={() => setActiveStepIndex(dotIdx)}
                           className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                             dotIdx === activeStepIndex
-                              ? "w-10 bg-[#d6be8a]"
-                              : "w-4 bg-white/35 hover:bg-white/65"
+                              ? "w-10 bg-[#8f7239]"
+                              : "w-4 bg-[#cbd5e1] hover:bg-[#94a3b8]"
                           }`}
                         />
                       ))}

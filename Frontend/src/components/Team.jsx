@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight, Award, Briefcase, GraduationCap, Landmark, Users } from "lucide-react";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
-import workshopImage from "../../assets/image-3.jpeg";
-import womenImage from "../../assets/image-5.jpeg";
-import meetingImage from "../../assets/image-6.jpeg";
+import consortiumPhoto from "../../assets/header-team.jpg";
 import {
   BTN_SHIMMER_CLASS,
   SECTION_SEAM_CLASS,
@@ -32,38 +30,44 @@ const experts = [
   },
 ];
 
-const gallery = [
-  { src: workshopImage, alt: "Community members attending a training programme", label: "Community Training" },
-  { src: womenImage, alt: "Women participating in a welfare programme", label: "Women Empowerment" },
-  { src: meetingImage, alt: "Trust members discussing programme plans", label: "Strategy & Mentorship" },
+const consortiumDisciplines = [
+  { title: "Academic Institutions", sub: "Research & curricula", icon: GraduationCap },
+  { title: "Corporate Leadership", sub: "Digital & agri growth", icon: Briefcase },
+  { title: "Government Bodies", sub: "Public welfare alignment", icon: Landmark },
+  { title: "Seasoned Veterans", sub: "Banking & field advisory", icon: Award },
 ];
 
 export default function Team() {
   return (
     <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-12 sm:px-6 sm:py-18 md:py-24`} id="team">
       <div className="mx-auto max-w-7xl">
-        {/* Top Section: Header & Logo */}
-        <div className="mb-6 flex flex-col-reverse items-start justify-between gap-3 md:mb-12 md:gap-6 lg:flex-row lg:items-end">
+        {/* Top Section: Badge Above, Heading & Logo Side-by-Side */}
+        <div className="mb-6 md:mb-12">
           <div data-reveal="left">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
               <Users size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
               <span>Leadership &amp; Expertise</span>
             </p>
-            <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#0f172a] sm:text-5xl">
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-3 sm:mt-4 md:gap-6 lg:items-end">
+            <h2
+              className="text-[1.45rem] font-extrabold leading-tight tracking-[-0.025em] text-[#0f172a] sm:text-5xl"
+              data-reveal="left"
+            >
               Meet the <span className="text-[#8f7239]">Visionaries.</span>
             </h2>
+            <img
+              className="h-11 w-auto shrink-0 object-contain opacity-90 mix-blend-multiply transition-transform duration-500 hover:scale-105 sm:h-16 md:h-24 lg:h-28"
+              src={bawtLogo}
+              alt="Brothers and Associates Welfare Trust"
+              data-reveal="scale"
+            />
           </div>
-          <img
-            className="h-12 w-auto object-contain opacity-85 mix-blend-multiply transition-transform duration-500 hover:scale-105 sm:h-16 md:h-24 lg:h-28"
-            src={bawtLogo}
-            alt="Brothers and Associates Welfare Trust"
-            data-reveal="scale"
-          />
         </div>
 
-        {/* Chief Trustee Highlight (Floating Rounded Slate Showcase Card) */}
+        {/* Chief Trustee Highlight (Floating Slate Showcase Card) */}
         <div
-          className={`${SPOTLIGHT_CARD_CLASS} relative mb-7 overflow-hidden rounded-[22px] border border-white/10 bg-[#0f172a] p-5 shadow-[0_22px_50px_rgba(15,23,42,0.12)] sm:rounded-[30px] md:mb-14 md:p-10`}
+          className={`${SPOTLIGHT_CARD_CLASS} relative mb-7 overflow-hidden rounded-xl border border-white/10 bg-[#0f172a] p-5 shadow-[0_22px_50px_rgba(15,23,42,0.12)] md:mb-14 md:p-10`}
           data-reveal="scale"
           style={{ "--spotlight-color": "rgb(200 173 114 / 10%)" }}
           onPointerMove={(e) => handleSpotlightMove(e)}
@@ -95,7 +99,7 @@ export default function Team() {
                 style={{ transitionDelay: `${index * 80}ms` }}
               >
                 <article
-                  className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} group relative h-full overflow-hidden rounded-2xl border border-[#e2e8f0]/90 bg-white p-4 shadow-[0_6px_18px_rgba(15,23,42,0.03)] transition-all duration-300 sm:rounded-3xl sm:p-5 md:p-7 md:hover:-translate-y-1 md:hover:border-[#cbd5e1] md:hover:shadow-[0_18px_38px_rgba(15,23,42,0.07)]`}
+                  className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} group relative h-full overflow-hidden rounded-lg border border-[#e2e8f0]/90 bg-white p-4 shadow-[0_6px_18px_rgba(15,23,42,0.03)] transition-all duration-300 sm:p-5 md:p-7 md:hover:-translate-y-1 md:hover:border-[#cbd5e1] md:hover:shadow-[0_18px_38px_rgba(15,23,42,0.07)]`}
                   style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e, 4)}
                   onPointerLeave={resetSpotlightTilt}
@@ -122,11 +126,12 @@ export default function Team() {
           </div>
         </div>
 
-        {/* Paragraph & Rounded Gallery Bento Section */}
-        <div className="grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-12">
+        {/* Specialist Consortium Editorial Feature + 2x2 Hairline Advisory Grid */}
+        <div className="grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
           {/* Left Text Content */}
-          <div data-reveal="left" className="flex flex-col justify-center">
+          <div data-reveal="left" className="flex min-w-0 flex-col justify-center">
             <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
+              <Briefcase size={13} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
               <span>Specialist Consortium</span>
             </p>
             <h3 className="mt-3 text-xl font-bold leading-snug text-[#0f172a] sm:mt-4 sm:text-3xl">
@@ -148,61 +153,40 @@ export default function Team() {
             </div>
           </div>
 
-          {/* Right Framed Rounded Gallery */}
-          <div className="grid h-[240px] grid-cols-2 grid-rows-2 gap-3 sm:h-[460px] sm:gap-4">
-            {/* Big Image Top Left */}
+          {/* Right Editorial Photo + Consortium Hairline Matrix */}
+          <div data-reveal="right" className="min-w-0" style={{ transitionDelay: "100ms" }}>
             <div
-              className="group relative row-span-2 overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white p-1.5 shadow-[0_12px_28px_rgba(15,23,42,0.06)] sm:rounded-[26px]"
-              data-reveal="image"
+              onPointerMove={(e) => handleSpotlightMove(e)}
+              style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
+              className={`${SPOTLIGHT_CARD_CLASS} group overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-3 shadow-[0_14px_36px_rgba(15,23,42,0.06)] sm:p-4`}
             >
-              <div className="relative h-full w-full overflow-hidden rounded-xl sm:rounded-[20px]">
+              <div className="overflow-hidden rounded-md">
                 <img
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  src={gallery[0].src}
-                  alt={gallery[0].alt}
+                  src={consortiumPhoto}
+                  alt="Trust domain mentors and community participants reviewing agronomy plans together"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-                <span className="pointer-events-none absolute bottom-3 left-3 z-10 translate-y-2 rounded-full bg-[#0f172a]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {gallery[0].label}
-                </span>
               </div>
-            </div>
 
-            {/* Top Right Image */}
-            <div
-              className="group relative overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white p-1.5 shadow-[0_12px_28px_rgba(15,23,42,0.06)] sm:rounded-[26px]"
-              data-reveal="image"
-              style={{ transitionDelay: "110ms" }}
-            >
-              <div className="relative h-full w-full overflow-hidden rounded-xl sm:rounded-[20px]">
-                <img
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  src={gallery[1].src}
-                  alt={gallery[1].alt}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-                <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 translate-y-2 rounded-full bg-[#0f172a]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {gallery[1].label}
-                </span>
-              </div>
-            </div>
-
-            {/* Bottom Right Image */}
-            <div
-              className="group relative overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white p-1.5 shadow-[0_12px_28px_rgba(15,23,42,0.06)] sm:rounded-[26px]"
-              data-reveal="image"
-              style={{ transitionDelay: "200ms" }}
-            >
-              <div className="relative h-full w-full overflow-hidden rounded-xl sm:rounded-[20px]">
-                <img
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  src={gallery[2].src}
-                  alt={gallery[2].alt}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100"></div>
-                <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 translate-y-2 rounded-full bg-[#0f172a]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {gallery[2].label}
-                </span>
+              <div className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-[#e2e8f0] bg-[#e2e8f0] sm:grid-cols-2">
+                {consortiumDisciplines.map(({ title, sub, icon: Icon }) => (
+                  <div
+                    key={title}
+                    className="flex min-w-0 items-center gap-2.5 bg-[#fafaf9] px-3 py-2.5 transition-colors duration-200 hover:bg-white sm:gap-3 sm:px-4 sm:py-3"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#e2e8f0] bg-white text-[#8f7239]">
+                      <Icon size={15} strokeWidth={1.8} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-[11.5px] font-bold text-[#0f172a] sm:text-xs">
+                        {title}
+                      </p>
+                      <p className="truncate text-[10px] text-[#64748b] sm:text-[11px]">
+                        {sub}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

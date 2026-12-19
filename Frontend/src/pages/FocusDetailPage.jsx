@@ -120,9 +120,8 @@ export default function FocusDetailPage() {
                   alt={track.fieldCaption}
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/80 via-transparent to-transparent" />
                 <div className={OSCAR_BORDER_CLASS} />
-                <p className="absolute inset-x-0 bottom-0 p-4 text-xs font-medium text-white sm:p-5 sm:text-sm">
+                <p className="absolute inset-x-3 bottom-3 rounded-md border border-white/80 bg-white/92 px-3.5 py-2 text-xs font-medium text-[#0f172a] shadow-sm backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2.5 sm:text-sm">
                   {track.fieldCaption}
                 </p>
               </div>

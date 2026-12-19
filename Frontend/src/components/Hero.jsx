@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import heroCenterImg from "../../assets/hero-mewly-center.jpg";
+import heroCenterImg from "../../assets/hero-farmer.png";
 import agriThumb from "../../assets/focus-agriculture.jpg";
 import empowerThumb from "../../assets/focus-empowerment.jpg";
 import envThumb from "../../assets/focus-environment.jpg";
@@ -94,13 +94,19 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#fafaf9] [background-image:radial-gradient(ellipse_at_52%_60%,rgba(200,173,114,0.12),transparent_62%)] px-4 pt-5 pb-0 sm:px-6 sm:pt-12 sm:pb-0 lg:flex lg:min-h-[calc(100svh-84px)] lg:items-center"
+      className="relative overflow-hidden bg-[#fafaf9] px-4 pt-5 pb-0 sm:px-6 sm:pt-10 sm:pb-0 lg:flex lg:min-h-[min(calc(100svh-84px),650px)] lg:items-end"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-3 sm:gap-6 lg:grid-cols-[1.02fr_1.05fr_0.75fr] lg:gap-8">
+      {/* Full-Width Diffused Warm Champagne Ambient Background (Spread Evenly Across Hero) */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 [background:radial-gradient(ellipse_95%_85%_at_50%_45%,rgba(226,204,154,0.22)_0%,rgba(241,228,195,0.14)_48%,transparent_85%),radial-gradient(ellipse_60%_70%_at_12%_25%,rgba(214,190,138,0.12)_0%,transparent_72%),radial-gradient(ellipse_60%_70%_at_88%_70%,rgba(214,190,138,0.12)_0%,transparent_72%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-3 sm:gap-6 lg:grid-cols-[1.02fr_1.05fr_0.75fr] lg:items-stretch lg:gap-8">
         {/* Left Zone: Executive Minimal Typography */}
         <div
           ref={copyRef}
-          className="relative z-20 mx-auto max-w-lg text-center will-change-[transform,opacity] sm:mx-0 sm:text-left lg:pb-12"
+          className="relative z-20 mx-auto max-w-lg self-center text-center will-change-[transform,opacity] sm:mx-0 sm:text-left lg:pb-10"
         >
           {/* Corporate Credential Pill */}
           <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3 py-1 text-[10.5px] font-semibold tracking-wide text-[#334155] shadow-2xs sm:px-3.5 sm:py-1.5 sm:text-[11px] animate-[hero-enter-right_620ms_150ms_cubic-bezier(0.22,1,0.36,1)_both]">
@@ -146,22 +152,44 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Center Zone: Seamless Neutral Portrait (Zero Loud Floating Orbs) */}
+        {/* Center Zone: Seamless Transparent PNG Portrait + Diffused Animated Color Aura Behind */}
         <div
           ref={centerRef}
           className="relative flex items-end justify-center self-end will-change-[transform,opacity] animate-[hero-mask-up_820ms_150ms_cubic-bezier(0.22,1,0.36,1)_both]"
         >
+          {/* Diffused Animated Multi-Tone Color Aura & Subtle Halo Rings */}
+          <div
+            className="pointer-events-none absolute inset-x-[-24%] bottom-[6%] top-[4%] z-0 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            {/* Warm Champagne Amber Drift */}
+            <div className="absolute h-[210px] w-[210px] -translate-x-10 -translate-y-6 rounded-full bg-[#e2c68d]/45 blur-[52px] animate-[orb-drift_11s_ease-in-out_infinite] sm:h-[310px] sm:w-[310px] sm:blur-[74px]" />
+            {/* Muted Botanical Sage Drift (Sapling & Logo Harmony) */}
+            <div className="absolute h-[200px] w-[200px] translate-x-12 translate-y-4 rounded-full bg-[#9ebb95]/38 blur-[56px] animate-[aura-drift-alt_13s_ease-in-out_infinite] sm:h-[290px] sm:w-[290px] sm:blur-[78px]" />
+            {/* Cool Pearl-Slate Depth Mist */}
+            <div className="absolute h-[190px] w-[190px] -translate-y-10 translate-x-4 rounded-full bg-[#b8cce0]/38 blur-[54px] animate-[orb-drift_15s_ease-in-out_infinite_reverse] sm:h-[270px] sm:w-[270px] sm:blur-[74px]" />
+
+            {/* Outer Concentric Orbital Ring */}
+            <div className="relative flex h-[230px] w-[230px] items-center justify-center rounded-full border border-dashed border-[#8f7239]/25 animate-[slow-spin_42s_linear_infinite] sm:h-[345px] sm:w-[345px] lg:h-[400px] lg:w-[400px]">
+              <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#8f7239]/55" />
+              <span className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#7c9473]/60" />
+            </div>
+
+            {/* Inner Subtle Hairline Ring */}
+            <div className="absolute h-[185px] w-[185px] rounded-full border border-[#cbd5e1]/50 animate-[ring-breathe_9s_ease-in-out_infinite] sm:h-[275px] sm:w-[275px] lg:h-[320px] lg:w-[320px]" />
+          </div>
+
           <img
             src={heroCenterImg}
             alt="Rural community farmer holding a healthy green sapling"
-            className="relative z-10 max-h-[260px] w-auto object-contain mix-blend-multiply [mask-image:radial-gradient(ellipse_at_center,black_48%,transparent_75%)] sm:max-h-[440px] lg:max-h-[540px]"
+            className="relative z-10 max-h-[245px] w-auto object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] sm:max-h-[400px] lg:max-h-[505px]"
           />
         </div>
 
         {/* Right Zone: Interactive Editorial Photo Deck (Fanned Spread on Hover, No Links) */}
         <div
           ref={stackRef}
-          className="relative hidden items-center justify-center will-change-[transform,opacity] lg:flex animate-[hero-enter-right_820ms_320ms_cubic-bezier(0.22,1,0.36,1)_both]"
+          className="relative hidden items-center justify-center self-center will-change-[transform,opacity] lg:flex lg:pb-4 animate-[hero-enter-right_820ms_320ms_cubic-bezier(0.22,1,0.36,1)_both]"
         >
           <div
             onMouseLeave={() => {
@@ -227,7 +255,7 @@ export default function Hero() {
                     opacity,
                     transition: `transform 680ms cubic-bezier(0.22, 1.12, 0.36, 1) ${delay}ms, opacity 460ms ease ${delay}ms, border-color 300ms ease, box-shadow 420ms ease`,
                   }}
-                  className={`absolute w-[232px] cursor-default select-none overflow-hidden rounded-xl border bg-white p-1 ${
+                  className={`absolute w-[232px] cursor-default select-none overflow-hidden rounded-lg border bg-white p-1 ${
                     isCardHovered
                       ? "border-[#8f7239] shadow-[0_24px_48px_rgba(15,23,42,0.18)]"
                       : isSpread || slot === 0
@@ -235,7 +263,7 @@ export default function Hero() {
                         : "border-[#e2e8f0] shadow-[0_10px_24px_rgba(15,23,42,0.08)]"
                   }`}
                 >
-                  <div className="relative overflow-hidden rounded-lg">
+                  <div className="relative overflow-hidden rounded-md">
                     <img
                       src={card.src}
                       alt={card.alt}
@@ -245,11 +273,11 @@ export default function Hero() {
                       }`}
                     />
                     <div
-                      className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f172a]/75 via-[#0f172a]/25 to-transparent px-3 py-2 transition-opacity duration-400 ${
+                      className={`pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-white/90 px-3 py-1.5 backdrop-blur-sm transition-opacity duration-400 ${
                         isSpread ? "opacity-100" : "opacity-0"
                       }`}
                     >
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/95">
+                      <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#0f172a]">
                         {card.label}
                       </span>
                     </div>
@@ -277,7 +305,7 @@ export default function Hero() {
                   draggable={false}
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 py-1 text-[9.5px] font-semibold text-white">
+                <span className="absolute inset-x-0 bottom-0 border-t border-white/60 bg-white/90 px-2 py-1 text-[9.5px] font-bold text-[#0f172a] backdrop-blur-sm">
                   {card.label}
                 </span>
               </div>

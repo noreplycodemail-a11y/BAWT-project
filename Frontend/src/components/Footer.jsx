@@ -18,13 +18,13 @@ export default function Footer() {
         <div className="relative px-4 sm:px-6">
           {/* Dark Rounded Footer Shoulder Backdrop Overlapping Behind Card Bottom Half */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] rounded-t-[28px] bg-[#0f172a] sm:top-1/2 sm:rounded-t-[44px]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] rounded-t-xl bg-[#0f172a] sm:top-1/2 sm:rounded-t-2xl"
             aria-hidden="true"
           />
 
           <div className="relative z-10 mx-auto max-w-6xl">
             <div
-              className={`${SPOTLIGHT_CARD_CLASS} relative isolate grid items-center gap-6 overflow-hidden rounded-[26px] border border-[#e2e8f0]/90 bg-white px-6 pt-8 shadow-[0_24px_60px_rgba(15,23,42,0.12)] sm:rounded-[34px] sm:px-10 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pt-12`}
+              className={`${SPOTLIGHT_CARD_CLASS} relative isolate grid items-center gap-6 overflow-hidden rounded-xl border border-[#e2e8f0]/90 bg-white px-6 pt-8 shadow-[0_24px_60px_rgba(15,23,42,0.12)] sm:px-10 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pt-12`}
               data-reveal="scale"
               style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
               onPointerMove={(e) => handleSpotlightMove(e)}
@@ -81,7 +81,7 @@ export default function Footer() {
         className={`relative isolate overflow-hidden bg-[#0f172a] text-white ${
           showPartnerBanner
             ? "pt-8 sm:pt-12"
-            : "rounded-t-[28px] pt-6 sm:rounded-t-[44px] sm:pt-10"
+            : "rounded-t-xl pt-6 sm:rounded-t-2xl sm:pt-10"
         }`}
       >
         <div className="px-4 sm:px-5">

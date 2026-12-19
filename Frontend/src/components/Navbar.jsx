@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, HeartHandshake, Plus } from "lucide-react";
+import { ChevronDown, HeartHandshake, Plus, X } from "lucide-react";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import { BTN_SHIMMER_CLASS } from "../utils/motion";
 
@@ -17,7 +17,6 @@ const initiativeSubLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [initiativesOpen, setInitiativesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
   const closeMenu = () => {
@@ -33,11 +32,30 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setInitiativesOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const drawerItemStyle = (idx) => ({
+    transitionDelay: menuOpen ? `${70 + idx * 50}ms` : "0ms",
+  });
+
+  const drawerItemClass = `transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+    menuOpen ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+  }`;
 
   const linkClass = ({ isActive }) =>
     `relative py-1 text-[16px] font-semibold transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-center after:rounded-full after:bg-[#8f7239] after:transition-transform after:duration-300 lg:text-[17px] ${
@@ -50,54 +68,30 @@ export default function Navbar() {
     pathname.startsWith("/activities") || pathname === "/partner";
 
   return (
-    <header
-      className={`pointer-events-none sticky top-0 z-50 w-full transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled ? "px-3 pt-2.5 sm:px-5 sm:pt-3.5" : "px-0 pt-0"
-      }`}
-    >
-      <div
-        className={`pointer-events-auto relative mx-auto transition-[max-width,border-radius,background-color,box-shadow,padding,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
-            ? "max-w-[82rem] rounded-full border border-[#e2e8f0] bg-white/95 px-5 py-3 shadow-[0_14px_38px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-8 sm:py-3.5"
-            : "max-w-[120rem] rounded-none border-b border-[#e2e8f0]/75 bg-[#fafaf9] px-4 py-4 shadow-none sm:px-6 sm:py-4.5"
-        }`}
-      >
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-[#e2e8f0]/80 bg-[#fafaf9]/95 backdrop-blur-md">
+      <div className="relative mx-auto px-4 py-4 sm:px-6 sm:py-4.5">
         <nav
           className="relative mx-auto flex max-w-7xl items-center justify-between gap-4"
           aria-label="Main navigation"
         >
-          {/* Left: Brand Logo & Name + Subtle Scrolled Vertical Divider */}
-          <div className="flex shrink-0 items-center gap-4">
+          {/* Left: Brand Logo & Name */}
+          <div className="flex shrink-0 items-center">
             <Link
               className="group flex shrink-0 items-center gap-3"
               to="/"
               onClick={handleHomeClick}
             >
               <img
-                className={`w-auto shrink-0 object-contain transition-all duration-300 group-hover:scale-105 ${
-                  scrolled ? "h-10 sm:h-12 md:h-[52px]" : "h-11 sm:h-12 md:h-[54px]"
-                }`}
+                className="h-11 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12 md:h-[54px]"
                 src={bawtLogo}
                 alt="Brothers & Associates Welfare Trust"
               />
-              <span
-                className={`font-extrabold leading-[1.12] tracking-tight text-[#0f172a] transition-all duration-300 ${
-                  scrolled
-                    ? "text-[15px] sm:text-[17px] md:text-[18.5px]"
-                    : "text-[15.5px] sm:text-[17.5px] md:text-[19px]"
-                }`}
-              >
+              <span className="text-[15.5px] font-extrabold leading-[1.12] tracking-tight text-[#0f172a] sm:text-[17.5px] md:text-[19px]">
                 Brothers &amp; Associates<br />
                 <span className="font-bold text-[#8f7239]">Welfare Trust</span>
               </span>
             </Link>
-
-            <span
-              className={`hidden h-7 w-px bg-[#e2e8f0] transition-opacity duration-500 lg:block ${
-                scrolled ? "opacity-100" : "opacity-0"
-              }`}
-              aria-hidden="true"
-            />
           </div>
 
           {/* Center: Minimal 5-Item Menu */}
@@ -193,75 +187,159 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
-
-        {/* Mobile Drawer */}
-        <div
-          className={`absolute left-0 right-0 top-full flex flex-col gap-3.5 overflow-hidden border-[#e2e8f0] bg-white px-6 shadow-xl transition-all duration-300 ease-out md:hidden ${
-            scrolled ? "mt-2 rounded-2xl border" : "border-b bg-[#fafaf9]"
-          } ${
-            menuOpen
-              ? "pointer-events-auto max-h-[36rem] translate-y-0 py-6 opacity-100"
-              : "pointer-events-none max-h-0 -translate-y-2 border-0 py-0 opacity-0"
-          }`}
-        >
-          <NavLink to="/" end onClick={handleHomeClick} className={({ isActive }) => `text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`}>
-            Home
-          </NavLink>
-          <NavLink to="/about" onClick={closeMenu} className={({ isActive }) => `text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`}>
-            About
-          </NavLink>
-
-          <div>
-            <button
-              type="button"
-              onClick={() => setInitiativesOpen((prev) => !prev)}
-              className="flex w-full items-center justify-between text-[16.5px] font-bold text-[#0f172a]"
-            >
-              <span>Initiatives</span>
-              <ChevronDown size={17} className={`transition-transform duration-200 ${initiativesOpen ? "rotate-180" : ""}`} />
-            </button>
-            {initiativesOpen && (
-              <div className="mt-2 flex flex-col gap-2 border-l-2 border-[#8f7239]/50 pl-3.5">
-                {initiativeSubLinks.map((sub) => (
-                  <Link
-                    key={sub.to}
-                    to={sub.to}
-                    onClick={closeMenu}
-                    className="text-[14px] font-medium text-[#475569] hover:text-[#0f172a]"
-                  >
-                    {sub.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <NavLink to="/team" onClick={closeMenu} className={({ isActive }) => `text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`}>
-            Our team
-          </NavLink>
-          <NavLink to="/contact" onClick={closeMenu} className={({ isActive }) => `text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`}>
-            Contact
-          </NavLink>
-
-          <div className="mt-2 flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
-            <Link
-              to="/donate"
-              onClick={closeMenu}
-              className={`${BTN_SHIMMER_CLASS} inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-center text-[14px] font-semibold text-white shadow-sm`}
-            >
-              <HeartHandshake size={17} strokeWidth={2} className="text-[#d6be8a]" aria-hidden="true" />
-              Donate Now →
-            </Link>
-            <Link
-              to="/partner"
-              onClick={closeMenu}
-              className="w-full rounded-full border border-[#cbd5e1] bg-white px-6 py-2.5 text-center text-[13.5px] font-semibold text-[#0f172a]"
-            >
-              Partner with us
-            </Link>
-          </div>
-        </div>
       </div>
     </header>
+
+      {/* Mobile Side Slide-In Navigation Drawer */}
+      <div
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
+          menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        {/* Dimmed Backdrop */}
+        <div
+          onClick={closeMenu}
+          className="absolute inset-0 bg-[#0f172a]/35 backdrop-blur-[2px]"
+        />
+
+        {/* Slide-In Panel from Right Side */}
+        <aside
+          aria-label="Mobile navigation"
+          className={`absolute inset-y-0 right-0 flex w-[84%] max-w-[340px] flex-col overflow-y-auto border-l border-[#e2e8f0] bg-[#fafaf9] shadow-2xl transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between border-b border-[#e2e8f0] px-5 py-4">
+            <Link
+              to="/"
+              onClick={handleHomeClick}
+              className="flex items-center gap-2.5"
+            >
+              <img
+                src={bawtLogo}
+                alt="Brothers & Associates Welfare Trust"
+                className="h-9 w-auto object-contain"
+              />
+              <span className="text-[13.5px] font-extrabold leading-[1.15] text-[#0f172a]">
+                Brothers &amp; Associates<br />
+                <span className="font-bold text-[#8f7239]">Welfare Trust</span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close navigation menu"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors hover:border-[#0f172a]"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Staggered Side-Animating Menu Links */}
+          <div className="flex flex-1 flex-col gap-3.5 px-6 py-6">
+            <div style={drawerItemStyle(0)} className={drawerItemClass}>
+              <NavLink
+                to="/"
+                end
+                onClick={handleHomeClick}
+                className={({ isActive }) =>
+                  `block py-1 text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`
+                }
+              >
+                Home
+              </NavLink>
+            </div>
+
+            <div style={drawerItemStyle(1)} className={drawerItemClass}>
+              <NavLink
+                to="/about"
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `block py-1 text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`
+                }
+              >
+                About
+              </NavLink>
+            </div>
+
+            <div style={drawerItemStyle(2)} className={drawerItemClass}>
+              <button
+                type="button"
+                onClick={() => setInitiativesOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between py-1 text-[16.5px] font-bold text-[#0f172a]"
+              >
+                <span>Initiatives</span>
+                <ChevronDown
+                  size={17}
+                  className={`transition-transform duration-200 ${initiativesOpen ? "rotate-180 text-[#8f7239]" : ""}`}
+                />
+              </button>
+              {initiativesOpen && (
+                <div className="mt-2 flex flex-col gap-2 border-l-2 border-[#8f7239]/50 pl-3.5">
+                  {initiativeSubLinks.map((sub, subIdx) => (
+                    <Link
+                      key={sub.to}
+                      to={sub.to}
+                      onClick={closeMenu}
+                      style={{ animationDelay: `${subIdx * 35}ms` }}
+                      className="text-[14px] font-medium text-[#475569] transition-colors hover:text-[#0f172a] animate-[hero-enter-right_280ms_cubic-bezier(0.22,1,0.36,1)_both]"
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div style={drawerItemStyle(3)} className={drawerItemClass}>
+              <NavLink
+                to="/team"
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `block py-1 text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`
+                }
+              >
+                Our team
+              </NavLink>
+            </div>
+
+            <div style={drawerItemStyle(4)} className={drawerItemClass}>
+              <NavLink
+                to="/contact"
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `block py-1 text-[16.5px] font-bold ${isActive ? "text-[#8f7239]" : "text-[#0f172a]"}`
+                }
+              >
+                Contact
+              </NavLink>
+            </div>
+
+            <div
+              style={drawerItemStyle(5)}
+              className={`${drawerItemClass} mt-3 flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-5`}
+            >
+              <Link
+                to="/donate"
+                onClick={closeMenu}
+                className={`${BTN_SHIMMER_CLASS} inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-center text-[14px] font-semibold text-white shadow-sm`}
+              >
+                <HeartHandshake size={17} strokeWidth={2} className="text-[#d6be8a]" aria-hidden="true" />
+                Donate Now →
+              </Link>
+              <Link
+                to="/partner"
+                onClick={closeMenu}
+                className="w-full rounded-full border border-[#cbd5e1] bg-white px-6 py-2.5 text-center text-[13.5px] font-semibold text-[#0f172a]"
+              >
+                Partner with us
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }

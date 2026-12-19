@@ -394,9 +394,8 @@ export default function TeamPage() {
                   alt={item.alt}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/75 via-transparent to-transparent" />
                 <div className={OSCAR_BORDER_CLASS} />
-                <span className="absolute bottom-4 left-4 z-10 rounded bg-[#0f172a]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-xs">
+                <span className="absolute bottom-4 left-4 z-10 rounded-md border border-[#e2e8f0] bg-white/92 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
                   {item.label}
                 </span>
               </div>

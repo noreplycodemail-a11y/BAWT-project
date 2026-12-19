@@ -83,43 +83,44 @@ export default function FocusAreas() {
               >
                 <Link
                   to={`/activities/${id}`}
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[180px] cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border border-[#e2e8f0] bg-[#0f172a] px-4 pt-4 pb-3.5 shadow-[0_10px_28px_rgba(15,23,42,0.06)] transition-all duration-500 sm:rounded-[26px] sm:px-6 sm:pt-6 sm:pb-5 md:min-h-[275px] md:px-7 md:pt-7 md:pb-6 md:hover:-translate-y-1 md:hover:border-[#8f7239]/55 md:hover:shadow-[0_24px_48px_rgba(15,23,42,0.14)] ${
-                    isLarge ? "min-h-[175px] md:min-h-[305px]" : ""
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full min-h-[185px] cursor-pointer flex-col justify-end overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-2.5 shadow-[0_10px_28px_rgba(15,23,42,0.06)] transition-all duration-500 sm:p-3.5 md:min-h-[280px] md:hover:-translate-y-1 md:hover:border-[#8f7239]/55 md:hover:shadow-[0_24px_48px_rgba(15,23,42,0.14)] ${
+                    isLarge ? "min-h-[185px] md:min-h-[310px]" : ""
                   }`}
-                  style={{ "--spotlight-color": "rgb(200 173 114 / 12%)" }}
+                  style={{ "--spotlight-color": "rgb(143 114 57 / 10%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
                 >
-                {/* Restrained Smooth Photo Zoom (No Mirror Flip) */}
-                <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-                  <img
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    className={`h-full w-full object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-105`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/25 to-transparent" />
+                {/* Full-Bright 3D Flip Photo Layer (Zero Darkness Overlay) */}
+                <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden [perspective:1200px]" aria-hidden="true">
+                  <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:rotateY(0deg)] group-hover:[transform:rotateY(180deg)]">
+                    <img
+                      src={image}
+                      alt=""
+                      loading="lazy"
+                      className={`h-full w-full object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-105`}
+                    />
+                  </div>
                 </div>
 
                 {/* Hover-Only Hairline Frame */}
-                <div className="pointer-events-none absolute inset-3 z-10 rounded-xl border border-white/40 opacity-0 transition-all duration-500 group-hover:opacity-100 sm:inset-3.5 sm:rounded-[20px]"></div>
+                <div className="pointer-events-none absolute inset-2.5 z-10 rounded-md border border-white/55 opacity-0 transition-all duration-500 group-hover:opacity-100 sm:inset-3"></div>
 
-                {/* Clean Text Content */}
-                <div className="relative z-20 mt-auto">
+                {/* Crisp Frosted Light Caption Strip at Bottom of Image */}
+                <div className="relative z-20 mt-auto rounded-md border border-white/80 bg-white/92 px-3 py-2 shadow-[0_8px_20px_rgba(15,23,42,0.10)] backdrop-blur-md transition-colors duration-300 group-hover:bg-white sm:px-4 sm:py-2.5">
                   <h3
-                    className={`font-bold leading-[1.18] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] ${
-                      isLarge ? "text-[15.5px] sm:text-4xl sm:leading-tight" : "text-[13px] sm:text-2xl sm:leading-tight"
+                    className={`font-bold leading-[1.16] text-[#0f172a] ${
+                      isLarge ? "text-[14px] sm:text-2xl lg:text-[1.65rem]" : "text-[12px] sm:text-lg lg:text-[1.15rem]"
                     }`}
                   >
-                    {firstLine} <br />
-                    <span className="text-[#e5d3a7]">
+                    {firstLine}{" "}
+                    <span className="text-[#8f7239]">
                       {secondLine}
                     </span>
                   </h3>
 
                   {/* Restrained Bottom Line Indicator */}
-                  <div className="mt-2 flex items-center justify-between md:mt-3">
-                    <div className="h-[2px] w-7 rounded-full bg-[#d6be8a] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-16 sm:w-10 sm:group-hover:w-20"></div>
-                    <span className="pr-0.5 text-sm leading-none text-[#e5d3a7] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 sm:pr-1 sm:text-lg">
+                  <div className="mt-1.5 flex items-center justify-between md:mt-2">
+                    <div className="h-[2px] w-7 rounded-full bg-[#8f7239] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-16 sm:w-10 sm:group-hover:w-20"></div>
+                    <span className="pr-0.5 text-sm leading-none text-[#0f172a] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 sm:pr-1 sm:text-base">
                       ↗
                     </span>
                   </div>

@@ -57,7 +57,7 @@ export default function Commitments() {
     >
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.9fr_1.3fr] lg:gap-14">
         {/* Left Zone: Executive Header + Live Principle Preview + CTA */}
-        <div data-reveal="left">
+        <div className="min-w-0" data-reveal="left">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155] shadow-2xs">
             <CheckCircle2 size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
             <span>How We Work</span>
@@ -72,9 +72,9 @@ export default function Commitments() {
           </p>
 
           {/* Clean Light Active Principle Card (Syncs with Right List) */}
-          <div className="mt-6 rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-[0_14px_34px_rgba(15,23,42,0.05)] sm:rounded-[24px] sm:p-6">
+          <div className="mt-6 rounded-lg border border-[#e2e8f0] bg-white p-5 shadow-[0_14px_34px_rgba(15,23,42,0.05)] sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#e2e8f0] bg-[#fafaf9] text-[#8f7239]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e2e8f0] bg-[#fafaf9] text-[#8f7239]">
                 <ActiveIcon size={19} strokeWidth={1.8} />
               </span>
               <span className="rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8f7239]">
@@ -103,7 +103,7 @@ export default function Commitments() {
 
         {/* Right Zone: Single Unified Rounded White Ledger Container */}
         <div
-          className="rounded-[26px] border border-[#e2e8f0]/90 bg-white p-2.5 shadow-[0_22px_54px_rgba(15,23,42,0.06)] sm:rounded-[34px] sm:p-4"
+          className="min-w-0 rounded-xl border border-[#e2e8f0]/90 bg-white p-2.5 shadow-[0_22px_54px_rgba(15,23,42,0.06)] sm:p-4"
           data-reveal="right"
           style={{ transitionDelay: "90ms" }}
         >
@@ -121,14 +121,14 @@ export default function Commitments() {
                   style={{ transitionDelay: `${index * 55}ms` }}
                 >
                   <div
-                    className={`group flex cursor-pointer items-center gap-3.5 rounded-2xl border px-3.5 py-3.5 transition-all duration-300 sm:gap-4 sm:rounded-[20px] sm:px-5 sm:py-4 ${
+                    className={`group flex cursor-pointer items-center gap-3.5 rounded-lg border px-3.5 py-3.5 transition-all duration-300 sm:gap-4 sm:px-5 sm:py-4 ${
                       isActive
                         ? "border-[#e2e8f0] bg-[#fafaf9] shadow-2xs"
                         : "border-transparent bg-white hover:border-[#e2e8f0]/80 hover:bg-[#fafaf9]/70"
                     }`}
                   >
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 sm:h-11 sm:w-11 ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 sm:h-11 sm:w-11 ${
                         isActive
                           ? "border-[#0f172a] bg-[#0f172a] text-[#d6be8a]"
                           : "border-[#e2e8f0] bg-[#fafaf9] text-[#0f172a]"

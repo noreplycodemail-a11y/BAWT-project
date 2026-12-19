@@ -45,7 +45,7 @@ function StatItem({ target, suffix = "", label, sublabel, icon: Icon }) {
   return (
     <div
       ref={ref}
-      className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-5 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c8ad72]/40 hover:bg-white/[0.07] sm:px-5 sm:py-6"
+      className="group relative flex flex-col items-center overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] px-3 py-5 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c8ad72]/40 hover:bg-white/[0.07] sm:px-5 sm:py-6"
     >
       <span className="mb-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-[#d6be8a] ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 sm:mb-3 sm:h-11 sm:w-11">
         <Icon size={18} strokeWidth={1.8} />
@@ -97,9 +97,9 @@ export default function TrustOverview() {
                   to={pillar.to}
                   style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full cursor-pointer flex-col items-center overflow-hidden rounded-2xl border border-[#e2e8f0] bg-[#f5f4f0] px-3.5 py-6 text-center shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd5e1] hover:bg-white hover:shadow-[0_20px_42px_rgba(15,23,42,0.08)] sm:rounded-3xl sm:px-6 sm:py-8`}
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full cursor-pointer flex-col items-center overflow-hidden rounded-lg border border-[#e2e8f0] bg-[#f5f4f0] px-3.5 py-6 text-center shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd5e1] hover:bg-white hover:shadow-[0_20px_42px_rgba(15,23,42,0.08)] sm:px-6 sm:py-8`}
                 >
-                  <span className="mb-3.5 grid h-12 w-12 place-items-center rounded-2xl border border-[#e2e8f0] bg-white text-[#0f172a] shadow-2xs transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:mb-5 sm:h-14 sm:w-14">
+                  <span className="mb-3.5 grid h-12 w-12 place-items-center rounded-lg border border-[#e2e8f0] bg-white text-[#0f172a] shadow-2xs transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:mb-5 sm:h-14 sm:w-14">
                     <Icon size={20} strokeWidth={1.8} className="sm:h-[22px] sm:w-[22px]" />
                   </span>
 
@@ -122,7 +122,7 @@ export default function TrustOverview() {
 
         {/* Contained Rounded Dark Executive Figures Showcase Card */}
         <div
-          className="relative mt-8 overflow-hidden rounded-[24px] bg-[#0f172a] px-4 py-7 text-white shadow-[0_24px_60px_rgba(15,23,42,0.14)] sm:mt-12 sm:rounded-[34px] sm:px-8 sm:py-10 lg:px-10"
+          className="relative mt-8 overflow-hidden rounded-xl bg-[#0f172a] px-4 py-7 text-white shadow-[0_24px_60px_rgba(15,23,42,0.14)] sm:mt-12 sm:px-8 sm:py-10 lg:px-10"
           data-reveal="scale"
           style={{ transitionDelay: "120ms" }}
         >
