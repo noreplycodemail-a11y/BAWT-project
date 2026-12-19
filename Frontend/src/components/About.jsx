@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, Building2, Download, HeartHandshake, ShieldCheck, Users } from "lucide-react";
 import {
@@ -8,6 +9,7 @@ import {
   handleSpotlightMove,
   resetSpotlightTilt,
 } from "../utils/motion";
+import { useHomeGsapSection } from "../utils/gsapHome";
 
 const coreValues = ["Empathy", "Integrity", "Collaboration"];
 
@@ -33,44 +35,38 @@ const trustCredentials = [
 ];
 
 export default function About() {
+  const sectionRef = useRef(null);
+  useHomeGsapSection(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       className={`${SECTION_SEAM_CLASS} relative scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-12 sm:px-6 sm:py-18 md:py-24`}
       id="about"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20">
         {/* Left Zone: Minimal Corporate Narrative */}
         <div className="min-w-0">
-          <p
-            className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155] shadow-2xs"
-            data-reveal="left"
-          >
-            <HeartHandshake size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
-            <span>About Our Trust</span>
-          </p>
-          <h2
-            className="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#0f172a] sm:mt-5 sm:text-5xl lg:text-[3.15rem]"
-            data-reveal="left"
-            style={{ transitionDelay: "70ms" }}
-          >
-            A better future,<br />
-            <span className="text-[#8f7239]">built together.</span>
-          </h2>
-          <p
-            className="mt-3 max-w-xl text-xs leading-relaxed text-[#475569] sm:mt-5 sm:text-[17px]"
-            data-reveal="left"
-            style={{ transitionDelay: "130ms" }}
-          >
-            Uniting compassion, expertise, and local partnerships for community-shaped social impact.
-          </p>
+          <div data-gsap="left">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155] shadow-2xs">
+              <HeartHandshake size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
+              <span>About Our Trust</span>
+            </p>
+            <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#0f172a] sm:mt-5 sm:text-5xl lg:text-[3.15rem]">
+              A better future,<br />
+              <span className="text-[#8f7239]">built together.</span>
+            </h2>
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-[#475569] sm:mt-5 sm:text-[17px]">
+              Uniting compassion, expertise, and local partnerships for community-shaped social impact.
+            </p>
+          </div>
 
-          <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[#334155] sm:mt-7 sm:gap-2.5 sm:text-sm">
-            {coreValues.map((value, index) => (
-              <div
-                key={value}
-                data-reveal="scale"
-                style={{ transitionDelay: `${180 + index * 70}ms` }}
-              >
+          <div
+            className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[#334155] sm:mt-7 sm:gap-2.5 sm:text-sm"
+            data-gsap-group
+          >
+            {coreValues.map((value) => (
+              <div key={value} data-gsap-item>
                 <span className="inline-block cursor-default rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1.5 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0f172a] hover:bg-[#f8fafc] sm:px-4 sm:py-2">
                   {value}
                 </span>
@@ -78,11 +74,7 @@ export default function About() {
             ))}
           </div>
 
-          <div
-            className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8"
-            data-reveal
-            style={{ transitionDelay: "260ms" }}
-          >
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8" data-gsap="up">
             <Link
               to="/about"
               className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold text-white shadow-[0_10px_24px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e293b] sm:px-7 sm:py-3.5 sm:text-sm`}
@@ -102,11 +94,7 @@ export default function About() {
         </div>
 
         {/* Right Zone: Clean Institutional Architecture Card (No Busy Photo Clutter) */}
-        <div
-          className="relative min-w-0"
-          data-reveal="right"
-          style={{ transitionDelay: "120ms" }}
-        >
+        <div className="relative min-w-0" data-gsap="right">
           <div
             className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} relative overflow-hidden rounded-xl border border-[#e2e8f0]/90 bg-white p-3.5 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-6`}
             style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
@@ -131,15 +119,11 @@ export default function About() {
             </div>
 
             {/* Clean Credential Steps */}
-            <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
-              {trustCredentials.map((item, idx) => {
+            <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3" data-gsap-rows>
+              {trustCredentials.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.step}
-                    data-reveal="scale"
-                    style={{ transitionDelay: `${160 + idx * 70}ms` }}
-                  >
+                  <div key={item.step} data-gsap-row>
                     <div className="group flex items-center gap-3 rounded-lg border border-[#e2e8f0]/80 bg-[#f6f5f1] px-3 py-3 transition-all duration-300 hover:border-[#cbd5e1] hover:bg-white hover:shadow-[0_10px_24px_rgba(15,23,42,0.05)] sm:gap-3.5 sm:px-5 sm:py-4">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:h-11 sm:w-11">
                         <Icon size={18} strokeWidth={1.8} />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import heroCenterImg from "../../assets/hero-farmer.png";
@@ -6,6 +6,7 @@ import agriThumb from "../../assets/focus-agriculture.jpg";
 import empowerThumb from "../../assets/focus-empowerment.jpg";
 import envThumb from "../../assets/focus-environment.jpg";
 import { BTN_SHIMMER_CLASS } from "../utils/motion";
+import { gsap } from "../utils/gsapHome";
 
 const stackPhotos = [
   {
@@ -49,46 +50,89 @@ export default function Hero() {
     return () => window.clearInterval(timer);
   }, [isSpread]);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let frameId = 0;
+    const ctx = gsap.context(() => {
+      // Synchronized Hero Intro Timeline
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".hero-stagger", {
+        y: 26,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.1,
+        clearProps: "transform",
+      })
+        .from(
+          centerRef.current,
+          {
+            y: 34,
+            scale: 0.97,
+            opacity: 0,
+            duration: 0.86,
+            clearProps: "transform",
+          },
+          "-=0.55",
+        )
+        .from(
+          stackRef.current,
+          {
+            x: 40,
+            opacity: 0,
+            duration: 0.82,
+            clearProps: "transform",
+          },
+          "-=0.65",
+        );
 
-    const applyParallax = () => {
-      frameId = 0;
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const span = Math.max(section.offsetHeight * 0.9, 380);
-      const progress = Math.min(1, Math.max(0, window.scrollY / span));
-
+      // Multi-Plane ScrollTrigger Scrub Parallax
       if (copyRef.current) {
-        copyRef.current.style.transform = `translate3d(0, ${(-progress * 30).toFixed(1)}px, 0)`;
-        copyRef.current.style.opacity = `${(1 - progress * 0.6).toFixed(3)}`;
+        gsap.to(copyRef.current, {
+          y: -38,
+          opacity: 0.4,
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        });
       }
       if (centerRef.current) {
-        centerRef.current.style.transform = `translate3d(0, ${(-progress * 16).toFixed(1)}px, 0)`;
-        centerRef.current.style.opacity = `${(1 - progress * 0.3).toFixed(3)}`;
+        gsap.to(centerRef.current, {
+          y: -20,
+          opacity: 0.78,
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        });
       }
       if (stackRef.current) {
-        stackRef.current.style.transform = `translate3d(0, ${(-progress * 36).toFixed(1)}px, 0)`;
-        stackRef.current.style.opacity = `${(1 - progress * 0.5).toFixed(3)}`;
+        gsap.to(stackRef.current, {
+          y: -48,
+          opacity: 0.55,
+          ease: "none",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        });
       }
-    };
+    }, section);
 
-    const handleScroll = () => {
-      if (!frameId) {
-        frameId = window.requestAnimationFrame(applyParallax);
-      }
-    };
-
-    applyParallax();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (frameId) window.cancelAnimationFrame(frameId);
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -109,13 +153,13 @@ export default function Hero() {
           className="relative z-20 mx-auto max-w-lg self-center text-center will-change-[transform,opacity] sm:mx-0 sm:text-left lg:pb-10"
         >
           {/* Corporate Credential Pill */}
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3 py-1 text-[10.5px] font-semibold tracking-wide text-[#334155] shadow-2xs sm:px-3.5 sm:py-1.5 sm:text-[11px] animate-[hero-enter-right_620ms_150ms_cubic-bezier(0.22,1,0.36,1)_both]">
+          <p className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3 py-1 text-[10.5px] font-semibold tracking-wide text-[#334155] shadow-2xs sm:px-3.5 sm:py-1.5 sm:text-[11px]">
             <ShieldCheck size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
             <span>Registered Welfare Trust · Est. 2023</span>
           </p>
 
           {/* Clean Crisp Display Headline (Minimal 3-Line Mobile Lockup) */}
-          <h1 className="mt-3.5 text-[1.78rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:mt-5 sm:text-5xl sm:leading-[1.09] lg:text-[3.3rem] animate-[hero-enter-left_700ms_240ms_cubic-bezier(0.22,1,0.36,1)_both]">
+          <h1 className="hero-stagger mt-3.5 text-[1.78rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0f172a] sm:mt-5 sm:text-5xl sm:leading-[1.09] lg:text-[3.3rem]">
             Because Every{" "}
             <br className="hidden sm:inline" />
             Community Deserves
@@ -124,15 +168,15 @@ export default function Hero() {
           </h1>
 
           {/* Concise Mobile Tagline & Full Desktop Executive Subtitle */}
-          <p className="mx-auto mt-2.5 max-w-[30ch] text-[13px] leading-snug text-[#475569] sm:hidden animate-[hero-enter-right_700ms_340ms_cubic-bezier(0.22,1,0.36,1)_both]">
+          <p className="hero-stagger mx-auto mt-2.5 max-w-[30ch] text-[13px] leading-snug text-[#475569] sm:hidden">
             Advancing rural farming, youth skills &amp; community wellbeing.
           </p>
-          <p className="mt-5 hidden max-w-md text-[15.5px] leading-relaxed text-[#475569] sm:block animate-[hero-enter-right_700ms_340ms_cubic-bezier(0.22,1,0.36,1)_both]">
+          <p className="hero-stagger mt-5 hidden max-w-md text-[15.5px] leading-relaxed text-[#475569] sm:block">
             Structured grassroots programs advancing farmer resilience, ecological stewardship, youth skilling, and family wellbeing.
           </p>
 
           {/* Clean Corporate Action Row (Single Pill + Subtle Link on Phone) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:mt-8 sm:justify-start sm:gap-3.5 animate-[hero-enter-left_700ms_440ms_cubic-bezier(0.22,1,0.36,1)_both]">
+          <div className="hero-stagger mt-4 flex flex-wrap items-center justify-center gap-4 sm:mt-8 sm:justify-start sm:gap-3.5">
             <Link
               to="/activities"
               className={`${BTN_SHIMMER_CLASS} group inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e293b] sm:px-6 sm:py-3 sm:text-[13.5px]`}
@@ -155,7 +199,7 @@ export default function Hero() {
         {/* Center Zone: Seamless Transparent PNG Portrait + Diffused Animated Color Aura Behind */}
         <div
           ref={centerRef}
-          className="relative flex items-end justify-center self-end will-change-[transform,opacity] animate-[hero-mask-up_820ms_150ms_cubic-bezier(0.22,1,0.36,1)_both]"
+          className="relative flex items-end justify-center self-end will-change-[transform,opacity]"
         >
           {/* Diffused Animated Multi-Tone Color Aura & Subtle Halo Rings */}
           <div
@@ -189,7 +233,7 @@ export default function Hero() {
         {/* Right Zone: Interactive Editorial Photo Deck (Fanned Spread on Hover, No Links) */}
         <div
           ref={stackRef}
-          className="relative hidden items-center justify-center self-center will-change-[transform,opacity] lg:flex lg:pb-4 animate-[hero-enter-right_820ms_320ms_cubic-bezier(0.22,1,0.36,1)_both]"
+          className="relative hidden items-center justify-center self-center will-change-[transform,opacity] lg:flex lg:pb-4"
         >
           <div
             onMouseLeave={() => {

@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, GraduationCap, Landmark, Users } from "lucide-react";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
@@ -10,6 +11,7 @@ import {
   handleSpotlightMove,
   resetSpotlightTilt,
 } from "../utils/motion";
+import { useHomeGsapSection } from "../utils/gsapHome";
 
 const experts = [
   {
@@ -38,12 +40,19 @@ const consortiumDisciplines = [
 ];
 
 export default function Team() {
+  const sectionRef = useRef(null);
+  useHomeGsapSection(sectionRef);
+
   return (
-    <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-12 sm:px-6 sm:py-18 md:py-24`} id="team">
+    <section
+      ref={sectionRef}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-12 sm:px-6 sm:py-18 md:py-24`}
+      id="team"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Top Section: Badge Above, Heading & Logo Side-by-Side */}
         <div className="mb-6 md:mb-12">
-          <div data-reveal="left">
+          <div data-gsap="left">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
               <Users size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
               <span>Leadership &amp; Expertise</span>
@@ -52,7 +61,7 @@ export default function Team() {
           <div className="mt-3 flex items-center justify-between gap-3 sm:mt-4 md:gap-6 lg:items-end">
             <h2
               className="text-[1.45rem] font-extrabold leading-tight tracking-[-0.025em] text-[#0f172a] sm:text-5xl"
-              data-reveal="left"
+              data-gsap="left"
             >
               Meet the <span className="text-[#8f7239]">Visionaries.</span>
             </h2>
@@ -60,7 +69,7 @@ export default function Team() {
               className="h-11 w-auto shrink-0 object-contain opacity-90 mix-blend-multiply transition-transform duration-500 hover:scale-105 sm:h-16 md:h-24 lg:h-28"
               src={bawtLogo}
               alt="Brothers and Associates Welfare Trust"
-              data-reveal="scale"
+              data-gsap="scale"
             />
           </div>
         </div>
@@ -68,7 +77,7 @@ export default function Team() {
         {/* Chief Trustee Highlight (Floating Slate Showcase Card) */}
         <div
           className={`${SPOTLIGHT_CARD_CLASS} relative mb-7 overflow-hidden rounded-xl border border-white/10 bg-[#0f172a] p-5 shadow-[0_22px_50px_rgba(15,23,42,0.12)] md:mb-14 md:p-10`}
-          data-reveal="scale"
+          data-gsap="scale"
           style={{ "--spotlight-color": "rgb(200 173 114 / 10%)" }}
           onPointerMove={(e) => handleSpotlightMove(e)}
         >
@@ -88,16 +97,12 @@ export default function Team() {
 
         {/* Team Grid */}
         <div className="mb-8 md:mb-14">
-          <h3 className="mb-4 text-lg font-bold tracking-tight text-[#0f172a] md:mb-7 md:text-2xl" data-reveal="left">
+          <h3 className="mb-4 text-lg font-bold tracking-tight text-[#0f172a] md:mb-7 md:text-2xl" data-gsap="left">
             A Team of Experts with Proven Experience
           </h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-5" data-gsap-group>
             {experts.map((expert, index) => (
-              <div
-                key={expert.name}
-                data-reveal="scale"
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
+              <div key={expert.name} data-gsap-item>
                 <article
                   className={`${SPOTLIGHT_CARD_CLASS} ${TILT_CARD_CLASS} group relative h-full overflow-hidden rounded-lg border border-[#e2e8f0]/90 bg-white p-4 shadow-[0_6px_18px_rgba(15,23,42,0.03)] transition-all duration-300 sm:p-5 md:p-7 md:hover:-translate-y-1 md:hover:border-[#cbd5e1] md:hover:shadow-[0_18px_38px_rgba(15,23,42,0.07)]`}
                   style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
@@ -129,7 +134,7 @@ export default function Team() {
         {/* Specialist Consortium Editorial Feature + 2x2 Hairline Advisory Grid */}
         <div className="grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
           {/* Left Text Content */}
-          <div data-reveal="left" className="flex min-w-0 flex-col justify-center">
+          <div data-gsap="left" className="flex min-w-0 flex-col justify-center">
             <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
               <Briefcase size={13} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
               <span>Specialist Consortium</span>
@@ -154,7 +159,7 @@ export default function Team() {
           </div>
 
           {/* Right Editorial Photo + Consortium Hairline Matrix */}
-          <div data-reveal="right" className="min-w-0" style={{ transitionDelay: "100ms" }}>
+          <div data-gsap="right" className="min-w-0">
             <div
               onPointerMove={(e) => handleSpotlightMove(e)}
               style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
@@ -164,7 +169,8 @@ export default function Team() {
                 <img
                   src={consortiumPhoto}
                   alt="Trust domain mentors and community participants reviewing agronomy plans together"
-                  className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  data-gsap="scrub-zoom"
+                  className="aspect-[16/9] w-full object-cover"
                 />
               </div>
 

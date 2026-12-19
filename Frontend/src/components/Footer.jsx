@@ -3,7 +3,7 @@ import { ArrowRight, Handshake } from "lucide-react";
 import bawtLogo from "../../assets/bawt-navbar-logo.png";
 import codeCrafterLogo from "../../assets/code-crafter-logo.png";
 import ctaSaplingImg from "../../assets/cta-partner-sapling.jpg";
-import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, handleSpotlightMove } from "../utils/motion";
+import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS } from "../utils/motion";
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -16,30 +16,28 @@ export default function Footer() {
     >
       {showPartnerBanner && (
         <div className="relative px-4 sm:px-6">
-          {/* Dark Rounded Footer Shoulder Backdrop Overlapping Behind Card Bottom Half */}
+          {/* Dark Rounded Footer Shoulder Backdrop Rising Behind Card Lower Third (Mewly Style) */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] rounded-t-xl bg-[#0f172a] sm:top-1/2 sm:rounded-t-2xl"
+            className="pointer-events-none absolute inset-x-0 bottom-0 top-[62%] rounded-t-[30px] bg-[#0f172a] sm:top-[64%] sm:rounded-t-[44px]"
             aria-hidden="true"
           />
 
           <div className="relative z-10 mx-auto max-w-6xl">
             <div
-              className={`${SPOTLIGHT_CARD_CLASS} relative isolate grid items-center gap-6 overflow-hidden rounded-xl border border-[#e2e8f0]/90 bg-white px-6 pt-8 shadow-[0_24px_60px_rgba(15,23,42,0.12)] sm:px-10 sm:pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:pt-12`}
+              className="relative isolate grid items-center gap-6 overflow-hidden rounded-[28px] border border-[#e2e8f0]/80 bg-white px-6 pt-8 shadow-[0_24px_60px_rgba(15,23,42,0.10)] sm:rounded-[38px] sm:px-12 sm:pt-12 lg:grid-cols-[1.22fr_0.78fr] lg:px-16 lg:pt-14"
               data-reveal="scale"
-              style={{ "--spotlight-color": "rgb(143 114 57 / 7%)" }}
-              onPointerMove={(e) => handleSpotlightMove(e)}
             >
               {/* Left Copy */}
-              <div className="relative z-10 max-w-xl pb-2 sm:pb-12">
-                <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-[#fafaf9] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
+              <div className="relative z-10 max-w-xl pb-2 sm:pb-12 lg:pb-14">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
                   <Handshake size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
                   <span>Partner With Us</span>
                 </p>
 
                 <h2 className="mt-4 text-2xl font-extrabold leading-[1.13] tracking-[-0.025em] text-[#0f172a] sm:text-4xl lg:text-[2.65rem]">
-                  Let’s build change
+                  Let’s build change that
                   <br />
-                  that communities <span className="text-[#8f7239]">can own.</span>
+                  communities <span className="text-[#8f7239]">can own.</span>
                 </h2>
 
                 <p className="mt-3 max-w-md text-xs leading-relaxed text-[#475569] sm:mt-4 sm:text-[15.5px]">
@@ -62,14 +60,14 @@ export default function Footer() {
 
               {/* Right Cutout Image Anchored Cleanly to Bottom Edge of White Card */}
               <div
-                className="relative z-10 flex items-end justify-center self-end lg:justify-end"
+                className="relative z-10 flex items-end justify-center self-end lg:justify-center"
                 data-reveal="right"
                 style={{ transitionDelay: "120ms" }}
               >
                 <img
                   src={ctaSaplingImg}
                   alt="Hands cradling a thriving young green sapling in a woven jute pot"
-                  className="max-h-[200px] w-auto object-contain object-bottom mix-blend-multiply sm:max-h-[260px] lg:max-h-[300px]"
+                  className="max-h-[230px] w-auto object-contain object-bottom mix-blend-multiply sm:max-h-[300px] lg:max-h-[345px]"
                 />
               </div>
             </div>
@@ -81,7 +79,7 @@ export default function Footer() {
         className={`relative isolate overflow-hidden bg-[#0f172a] text-white ${
           showPartnerBanner
             ? "pt-8 sm:pt-12"
-            : "rounded-t-xl pt-6 sm:rounded-t-2xl sm:pt-10"
+            : "rounded-t-[30px] pt-6 sm:rounded-t-[44px] sm:pt-10"
         }`}
       >
         <div className="px-4 sm:px-5">

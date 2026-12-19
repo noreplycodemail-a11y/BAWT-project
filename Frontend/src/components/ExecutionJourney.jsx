@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Award, Compass, Search, Sprout, Target } from "lucide-react";
 import { SECTION_SEAM_CLASS } from "../utils/motion";
+import { useHomeGsapSection } from "../utils/gsapHome";
 
 const stages = [
   {
     step: "01",
+    shortTitle: "Need",
     title: "Need Assessment",
     brief: "Listening to farmers and families on the ground.",
     detail:
@@ -15,6 +17,7 @@ const stages = [
   },
   {
     step: "02",
+    shortTitle: "Co-Design",
     title: "Co-Design",
     brief: "Planning alongside FPOs and women's groups.",
     detail:
@@ -24,6 +27,7 @@ const stages = [
   },
   {
     step: "03",
+    shortTitle: "Training",
     title: "Field Training",
     brief: "Workshops, crop advisory, and practical skills.",
     detail:
@@ -33,6 +37,7 @@ const stages = [
   },
   {
     step: "04",
+    shortTitle: "Ownership",
     title: "Local Ownership",
     brief: "Helping communities sustain progress themselves.",
     detail:
@@ -44,6 +49,9 @@ const stages = [
 
 export default function ExecutionJourney() {
   const [active, setActive] = useState(0);
+  const sectionRef = useRef(null);
+  useHomeGsapSection(sectionRef);
+
   const current = stages[active];
 
   const handlePrev = () => setActive((prev) => (prev === 0 ? stages.length - 1 : prev - 1));
@@ -51,6 +59,7 @@ export default function ExecutionJourney() {
 
   return (
     <section
+      ref={sectionRef}
       id="execution-journey"
       className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-white px-4 py-12 sm:px-6 sm:py-18 md:py-24`}
     >
@@ -58,7 +67,7 @@ export default function ExecutionJourney() {
         {/* Clean Editorial Header */}
         <div
           className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
-          data-reveal="left"
+          data-gsap="left"
         >
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-[#fafaf9] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
@@ -74,9 +83,20 @@ export default function ExecutionJourney() {
           </p>
         </div>
 
-        {/* Open 4-Step Connected Horizontal Flow (Zero Box-in-Box Nesting) */}
-        <div className="relative mt-10 sm:mt-14" data-reveal>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
+        {/* Open 4-Step Connected Horizontal Flow (One Line on Both Phone & Desktop) */}
+        <div className="relative mt-8 sm:mt-14" data-gsap-group>
+          {/* Mobile Continuous Horizontal Track Across All 4 Centers */}
+          <div
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-5 h-px bg-[#e2e8f0] md:hidden"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full bg-[#8f7239] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${(active / (stages.length - 1)) * 100}%` }}
+            />
+          </div>
+
+          <div className="grid grid-cols-4 gap-2 md:gap-6">
             {stages.map((stage, idx) => {
               const Icon = stage.icon;
               const isActive = idx === active;
@@ -88,9 +108,10 @@ export default function ExecutionJourney() {
                   type="button"
                   onClick={() => setActive(idx)}
                   onMouseEnter={() => setActive(idx)}
-                  className="group relative flex flex-col items-start text-left focus:outline-none"
+                  data-gsap-item
+                  className="group relative flex flex-col items-center text-center focus:outline-none md:items-start md:text-left"
                 >
-                  {/* Inter-Step Connector Line (Between Columns Only) */}
+                  {/* Desktop Inter-Step Connector Line */}
                   {idx < stages.length - 1 && (
                     <span
                       className="pointer-events-none absolute left-[56px] -right-4 top-[22px] hidden h-px overflow-hidden bg-[#e2e8f0] md:block"
@@ -104,9 +125,9 @@ export default function ExecutionJourney() {
                     </span>
                   )}
 
-                  <div className="relative z-10 flex items-center gap-3 bg-white pr-2">
+                  <div className="relative z-10 flex flex-col items-center gap-1.5 bg-white px-1 md:flex-row md:gap-3 md:px-0 md:pr-2">
                     <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-all duration-300 ${
+                      className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-all duration-300 md:h-11 md:w-11 ${
                         isActive
                           ? "border-[#0f172a] bg-[#0f172a] text-[#d6be8a] shadow-sm"
                           : isCompleted
@@ -114,10 +135,10 @@ export default function ExecutionJourney() {
                             : "border-[#e2e8f0] bg-white text-[#64748b] group-hover:border-[#8f7239] group-hover:text-[#0f172a]"
                       }`}
                     >
-                      <Icon size={18} strokeWidth={1.8} />
+                      <Icon size={17} strokeWidth={1.8} className="md:h-[18px] md:w-[18px]" />
                     </span>
                     <span
-                      className={`text-xs font-bold tracking-wider transition-colors duration-200 ${
+                      className={`text-[10px] font-bold tracking-wider transition-colors duration-200 md:text-xs ${
                         isActive || isCompleted ? "text-[#8f7239]" : "text-[#94a3b8]"
                       }`}
                     >
@@ -125,14 +146,24 @@ export default function ExecutionJourney() {
                     </span>
                   </div>
 
+                  {/* Mobile Compact 1-Word Label */}
+                  <span
+                    className={`mt-1 text-[11px] font-bold leading-tight tracking-tight md:hidden ${
+                      isActive ? "text-[#0f172a]" : "text-[#64748b]"
+                    }`}
+                  >
+                    {stage.shortTitle}
+                  </span>
+
+                  {/* Desktop Full Title & Brief */}
                   <h3
-                    className={`mt-4 text-base font-bold tracking-tight transition-colors duration-200 ${
+                    className={`mt-4 hidden text-base font-bold tracking-tight transition-colors duration-200 md:block ${
                       isActive ? "text-[#0f172a]" : "text-[#475569] group-hover:text-[#0f172a]"
                     }`}
                   >
                     {stage.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748b]">
+                  <p className="mt-1 hidden text-xs leading-relaxed text-[#64748b] md:block">
                     {stage.brief}
                   </p>
                 </button>

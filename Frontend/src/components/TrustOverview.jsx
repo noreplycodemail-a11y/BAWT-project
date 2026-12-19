@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   Award,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import stripBgImage from "../../assets/image-3.jpeg";
 import { SECTION_SEAM_CLASS, SPOTLIGHT_CARD_CLASS, handleSpotlightMove, useCountUp } from "../utils/motion";
+import { useHomeGsapSection } from "../utils/gsapHome";
 
 const trustPillars = [
   {
@@ -63,14 +65,18 @@ function StatItem({ target, suffix = "", label, sublabel, icon: Icon }) {
 }
 
 export default function TrustOverview() {
+  const sectionRef = useRef(null);
+  useHomeGsapSection(sectionRef);
+
   return (
     <section
+      ref={sectionRef}
       id="trust-overview"
       className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t border-[#e2e8f0] bg-white px-4 py-12 sm:px-6 sm:py-18 md:py-22`}
     >
       <div className="mx-auto max-w-7xl">
         {/* Centered Header with Signature Capsule Pill */}
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
+        <div className="mx-auto max-w-2xl text-center" data-gsap="up">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-[#fafaf9] px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#334155]">
             <Compass size={14} className="shrink-0 text-[#8f7239]" aria-hidden="true" />
             <span>What We Stand For</span>
@@ -84,15 +90,11 @@ export default function TrustOverview() {
         </div>
 
         {/* 4 Rounded Layered Pillar Cards */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
-          {trustPillars.map((pillar, index) => {
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4" data-gsap-group>
+          {trustPillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div
-                key={pillar.title}
-                data-reveal="scale"
-                style={{ transitionDelay: `${index * 70}ms` }}
-              >
+              <div key={pillar.title} data-gsap-item>
                 <Link
                   to={pillar.to}
                   style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
@@ -123,14 +125,14 @@ export default function TrustOverview() {
         {/* Contained Rounded Dark Executive Figures Showcase Card */}
         <div
           className="relative mt-8 overflow-hidden rounded-xl bg-[#0f172a] px-4 py-7 text-white shadow-[0_24px_60px_rgba(15,23,42,0.14)] sm:mt-12 sm:px-8 sm:py-10 lg:px-10"
-          data-reveal="scale"
-          style={{ transitionDelay: "120ms" }}
+          data-gsap="scale"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <img
               src={stripBgImage}
               alt=""
-              className="h-full w-full object-cover object-center opacity-15 grayscale"
+              data-gsap="scrub-y"
+              className="h-[116%] w-full object-cover object-center opacity-15 grayscale"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#111c33]/88 to-[#0f172a]/95" />
           </div>
