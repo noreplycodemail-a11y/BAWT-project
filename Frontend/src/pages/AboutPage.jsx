@@ -109,10 +109,10 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
           <div>
             <p
-              className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]"
+              className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]"
               data-reveal="left"
             >
-              <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
               Our mission &amp; identity
             </p>
             <h2
@@ -121,7 +121,7 @@ export default function AboutPage() {
               style={{ transitionDelay: "70ms" }}
             >
               Channeling resources and compassion into{" "}
-              <span className="text-[#ca8a04]">lasting progress.</span>
+              <span className="text-[#8f7239]">lasting progress.</span>
             </h2>
             <p
               className="mt-5 text-sm leading-relaxed text-[#475569] sm:text-base md:text-lg"
@@ -138,7 +138,7 @@ export default function AboutPage() {
                   key={item.name}
                   data-reveal="left"
                   style={{ transitionDelay: `${160 + index * 65}ms` }}
-                  className="border-l-2 border-[#ca8a04] pl-4"
+                  className="border-l-2 border-[#8f7239] pl-4"
                 >
                   <h3 className="text-base font-bold text-[#0f172a]">{item.name}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#475569] sm:text-sm">
@@ -168,7 +168,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-4 flex items-center justify-between rounded-md border border-[#e2e8f0] bg-[#f1f5f9] px-5 py-3.5 text-xs sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 sm:mt-0 sm:shadow-lg">
-              <span className="font-bold uppercase tracking-[.14em] text-[#ca8a04]">
+              <span className="font-bold uppercase tracking-[.14em] text-[#8f7239]">
                 Inspire · Transform · Empower
               </span>
               <span className="font-semibold text-[#0f172a]">Est. 2023</span>
@@ -198,10 +198,10 @@ export default function AboutPage() {
           {/* Right Approach Copy */}
           <div>
             <p
-              className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#f2cf45]"
+              className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#d6be8a]"
               data-reveal="right"
             >
-              <span className="h-0.5 w-7 bg-[#f2cf45]" data-reveal="line"></span>
+              <span className="h-px w-7 bg-[#d6be8a]" data-reveal="line"></span>
               From expertise to action
             </p>
             <h2
@@ -210,7 +210,7 @@ export default function AboutPage() {
               style={{ transitionDelay: "70ms" }}
             >
               Designed for{" "}
-              <span className="text-[#f2cf45]">self-managed community ownership.</span>
+              <span className="text-[#d6be8a]">self-managed community ownership.</span>
             </h2>
             <p
               className="mt-5 text-sm leading-relaxed text-slate-200 sm:text-base md:text-lg"
@@ -223,19 +223,19 @@ export default function AboutPage() {
             {/* 3 Horizontal Pillars */}
             <div className="mt-8 grid gap-5 border-t border-white/15 pt-7 sm:grid-cols-3" data-reveal style={{ transitionDelay: "180ms" }}>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#f2cf45]">01 · Consortium</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#d6be8a]">01 · Consortium</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
                   Corporate leaders, government scholars, and retired industry veterans.
                 </p>
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#f2cf45]">02 · Collectives</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#d6be8a]">02 · Collectives</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
                   Strengthening FPOs, SHGs, and rural entrepreneurs with digital tools.
                 </p>
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#f2cf45]">03 · Exit Path</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#d6be8a]">03 · Exit Path</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
                   Long-term commercial sustainability owned locally by communities.
                 </p>
@@ -252,12 +252,12 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
                 Global goals, local action
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
-                Advancing the <span className="text-[#ca8a04]">Sustainable Development Goals</span>
+                Advancing the <span className="text-[#8f7239]">Sustainable Development Goals</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
@@ -276,15 +276,15 @@ export default function AboutPage() {
                   className="group p-6 transition-colors duration-300 hover:bg-[#f8fafc]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="rounded bg-[#111c33] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#f2cf45]">
+                    <span className="rounded bg-[#0f172a] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#d6be8a]">
                       {sdg.code}
                     </span>
                     <Icon
                       size={20}
-                      className="text-[#ca8a04] transition-transform duration-300 group-hover:scale-110"
+                      className="text-[#8f7239] transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-[#0f172a] group-hover:text-[#ca8a04]">
+                  <h3 className="mt-4 text-lg font-bold text-[#0f172a] group-hover:text-[#8f7239]">
                     {sdg.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
@@ -312,8 +312,8 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
           {/* Left Typographic Compliance Table */}
           <div data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-              <ShieldCheck size={15} className="text-[#ca8a04]" />
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+              <ShieldCheck size={15} className="text-[#8f7239]" />
               Transparency &amp; statutory compliance
             </p>
             <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
@@ -323,7 +323,7 @@ export default function AboutPage() {
             <dl className="mt-7 divide-y divide-[#e2e8f0] border-y border-[#e2e8f0]">
               {governanceLedger.map((row) => (
                 <div key={row.label} className="grid gap-1 py-3.5 sm:grid-cols-[200px_1fr] sm:gap-4">
-                  <dt className="text-xs font-bold uppercase tracking-wider text-[#ca8a04]">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">
                     {row.label}
                   </dt>
                   <dd className="text-sm font-medium text-[#0f172a]">{row.value}</dd>
@@ -333,8 +333,8 @@ export default function AboutPage() {
           </div>
 
           {/* Right Quick Navigation Panel */}
-          <div data-reveal="right" className="rounded-md border border-[#e2e8f0] bg-[#f1f5f9] p-7 sm:p-9">
-            <p className="text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+          <div data-reveal="right" className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-7 sm:p-9">
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
               Explore further
             </p>
             <h3 className="mt-2 text-2xl font-bold leading-snug text-[#0f172a]">
@@ -347,21 +347,21 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-col gap-3">
               <Link
                 to="/activities"
-                className={`${BTN_SHIMMER_CLASS} group inline-flex items-center justify-between rounded-full bg-[#f2cf45] px-6 py-3.5 text-sm font-bold text-[#0b1324] transition-colors hover:bg-[#fde047]`}
+                className={`${BTN_SHIMMER_CLASS} group inline-flex items-center justify-between rounded-full bg-[#0f172a] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e293b]`}
               >
                 Explore Our Activities
-                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={17} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/team"
-                className="group inline-flex items-center justify-between rounded-full border border-[#0073e5]/30 bg-[#eef6fe] px-6 py-3.5 text-sm font-bold text-[#005bb8] transition-colors hover:border-[#0073e5] hover:bg-[#0073e5] hover:text-white"
+                className="group inline-flex items-center justify-between rounded-full border border-[#cbd5e1] bg-white px-6 py-3.5 text-sm font-semibold text-[#0f172a] transition-colors hover:border-[#0f172a] hover:bg-[#f1f5f9]"
               >
                 Meet Our Experts
                 <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <Link
                 to="/partner"
-                className="group inline-flex items-center justify-between rounded-full bg-[#f2cf45] px-6 py-3.5 text-sm font-bold text-[#0b1324] shadow-sm transition-all hover:bg-[#fde047] hover:shadow-md"
+                className="group inline-flex items-center justify-between rounded-full border border-[#cbd5e1] bg-white px-6 py-3.5 text-sm font-semibold text-[#0f172a] transition-all hover:border-[#0f172a] hover:bg-[#0f172a] hover:text-white"
               >
                 Partner With Us
                 <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

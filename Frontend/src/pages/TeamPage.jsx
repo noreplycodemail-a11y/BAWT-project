@@ -115,7 +115,7 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
   if (image) {
     return (
       <div
-        className={`relative shrink-0 overflow-hidden rounded-md border-2 border-[#f2cf45]/60 bg-[#1a2b4c] shadow-md ${
+        className={`relative shrink-0 overflow-hidden rounded-md border border-[#c8ad72]/45 bg-[#1e293b] shadow-sm ${
           isChief ? "h-56 w-full sm:h-64 sm:w-56" : "h-24 w-24 sm:h-28 sm:w-28"
         }`}
       >
@@ -132,14 +132,14 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
     <div
       className={`relative flex shrink-0 flex-col items-center justify-center overflow-hidden rounded-md border border-dashed ${
         isChief
-          ? "h-52 w-full border-[#f2cf45]/45 bg-[#1a2b4c]/80 text-[#f2cf45] sm:h-64 sm:w-56"
-          : "h-24 w-24 border-[#ca8a04]/30 bg-gradient-to-br from-[#f1f5f9] to-[#fef9c3]/50 text-[#ca8a04] sm:h-28 sm:w-28"
+          ? "h-52 w-full border-[#c8ad72]/40 bg-[#1e293b] text-[#d6be8a] sm:h-64 sm:w-56"
+          : "h-24 w-24 border-[#cbd5e1] bg-[#f8fafc] text-[#0f172a] sm:h-28 sm:w-28"
       }`}
       aria-label={`${name} portrait placeholder`}
     >
       <span
         className={`font-extrabold tracking-tight ${
-          isChief ? "text-4xl text-[#f2cf45]" : "text-2xl text-[#111c33]"
+          isChief ? "text-4xl text-[#d6be8a]" : "text-2xl text-[#0f172a]"
         }`}
       >
         {initials}
@@ -177,8 +177,8 @@ export default function TeamPage() {
       <section className="bg-white px-5 py-16 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8" data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-              <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+              <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
               Trust leadership
             </p>
             <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
@@ -187,14 +187,11 @@ export default function TeamPage() {
           </div>
 
           <div
-            className={`${SPOTLIGHT_CARD_CLASS} relative overflow-hidden rounded-lg bg-[#111c33] p-6 text-white shadow-2xl sm:p-10`}
+            className={`${SPOTLIGHT_CARD_CLASS} relative overflow-hidden rounded-lg border border-white/10 bg-[#0f172a] p-6 text-white shadow-lg sm:p-10`}
             data-reveal="scale"
-            style={{ "--spotlight-color": "rgb(242 207 69 / 14%)" }}
+            style={{ "--spotlight-color": "rgb(200 173 114 / 10%)" }}
             onPointerMove={(e) => handleSpotlightMove(e)}
           >
-            <div className="animate-[orb-drift_14s_ease-in-out_infinite] pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#f2cf45]/14 blur-3xl"></div>
-            <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] pointer-events-none absolute -left-12 -bottom-12 h-48 w-48 rounded-full bg-[#f2cf45]/25 blur-2xl"></div>
-
             <div className="relative z-10 flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-10">
               <MemberPortrait
                 image={chiefTrustee.image}
@@ -204,18 +201,14 @@ export default function TeamPage() {
               />
 
               <div className="flex-1">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#f2cf45] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#0b1324] shadow-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0b1324] opacity-75"></span>
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0b1324]"></span>
-                  </span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#c8ad72]/35 bg-[#c8ad72]/12 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#e5d3a7]">
                   {chiefTrustee.designation}
                 </div>
 
                 <h3 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
                   {chiefTrustee.name}
                 </h3>
-                <p className="mt-1 text-sm font-semibold text-[#f2cf45] sm:text-base">
+                <p className="mt-1 text-sm font-semibold text-[#d6be8a] sm:text-base">
                   {chiefTrustee.headline}
                 </p>
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
@@ -245,13 +238,13 @@ export default function TeamPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
                 Domain specialists
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
                 A Team of Experts with{" "}
-                <span className="text-[#ca8a04]">Proven Experience</span>
+                <span className="text-[#8f7239]">Proven Experience</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
@@ -267,8 +260,8 @@ export default function TeamPage() {
                 style={{ transitionDelay: `${index * 70}ms` }}
               >
                 <article
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full flex-col justify-between rounded-md border border-[#e2e8f0] bg-white p-6 shadow-xs transition-colors duration-300 hover:border-[#ca8a04]/45 hover:shadow-md sm:p-7`}
-                  style={{ "--spotlight-color": "rgb(242 207 69 / 10%)" }}
+                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full flex-col justify-between rounded-md border border-[#e2e8f0] bg-white p-6 shadow-2xs transition-colors duration-300 hover:border-[#94a3b8] hover:shadow-md sm:p-7`}
+                  style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
                 >
                   <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start">
@@ -280,21 +273,21 @@ export default function TeamPage() {
 
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+                        <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
                           {expert.domain}
                         </span>
-                        <span className="text-xl font-black text-[#ca8a04]/20">
+                        <span className="text-xl font-black text-[#0f172a]/10">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
 
-                      <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors group-hover:text-[#ca8a04] sm:text-2xl">
+                      <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors group-hover:text-[#8f7239] sm:text-2xl">
                         {expert.name}
                       </h3>
                       <p className="mt-1 text-xs font-semibold leading-relaxed text-[#475569] sm:text-sm">
                         {expert.role}
                       </p>
-                      <div className="mt-3 h-0.5 w-10 rounded-full bg-[#ca8a04] transition-all duration-300 group-hover:w-20" />
+                      <div className="mt-3 h-0.5 w-10 rounded-full bg-[#8f7239] transition-all duration-300 group-hover:w-20" />
                     </div>
                   </div>
 
@@ -308,7 +301,7 @@ export default function TeamPage() {
                         key={item}
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#0f172a]"
                       >
-                        <CheckCircle2 size={12} className="text-[#ca8a04]" />
+                        <CheckCircle2 size={12} className="text-[#8f7239]" />
                         {item}
                       </span>
                     ))}
@@ -327,13 +320,13 @@ export default function TeamPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#f2cf45]">
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#d6be8a]">
                 <Sprout size={15} />
                 Consortium strength
               </p>
               <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 An elite consortium backing{" "}
-                <span className="text-[#f2cf45]">grassroots execution.</span>
+                <span className="text-[#d6be8a]">grassroots execution.</span>
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-slate-200 sm:text-base" data-reveal="right">
@@ -349,9 +342,9 @@ export default function TeamPage() {
                   key={pillar.title}
                   data-reveal
                   style={{ transitionDelay: `${index * 70}ms` }}
-                  className="border-l-2 border-[#f2cf45]/45 pl-4"
+                  className="border-l-2 border-[#c8ad72]/45 pl-4"
                 >
-                  <Icon size={22} className="text-[#f2cf45]" />
+                  <Icon size={22} className="text-[#d6be8a]" />
                   <h3 className="mt-3 text-lg font-bold text-white">{pillar.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
                     {pillar.detail}
@@ -370,8 +363,8 @@ export default function TeamPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
                 Experts in action
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
@@ -380,11 +373,11 @@ export default function TeamPage() {
             </div>
             <Link
               to="/partner"
-              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#f2cf45] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0b1324] transition-colors hover:bg-[#fde047]`}
+              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b]`}
               data-reveal="right"
             >
               Join as a Mentor or Partner
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={15} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -394,16 +387,16 @@ export default function TeamPage() {
                 key={item.label}
                 data-reveal="image"
                 style={{ transitionDelay: `${index * 90}ms` }}
-                className="group relative overflow-hidden rounded-md border border-[#e2e8f0] shadow-md"
+                className="group relative overflow-hidden rounded-md border border-[#e2e8f0] shadow-sm"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111c33]/75 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/75 via-transparent to-transparent" />
                 <div className={OSCAR_BORDER_CLASS} />
-                <span className="absolute bottom-4 left-4 z-10 rounded-full bg-[#f2cf45] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0b1324] shadow-xs">
+                <span className="absolute bottom-4 left-4 z-10 rounded bg-[#0f172a]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-xs">
                   {item.label}
                 </span>
               </div>

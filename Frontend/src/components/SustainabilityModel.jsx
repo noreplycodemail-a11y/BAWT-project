@@ -45,13 +45,13 @@ export default function SustainabilityModel() {
         <div className="grid gap-12 lg:grid-cols-[.92fr_1.08fr] lg:items-center lg:gap-16">
           {/* Left Column: Editorial Intro + Framed Field Visual + Direct Actions */}
           <div data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-              <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+              <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
               Our Approach
             </p>
 
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-5xl">
-              From local skills to <span className="text-[#ca8a04]">lasting independence.</span>
+              From local skills to <span className="text-[#8f7239]">lasting independence.</span>
             </h2>
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#475569] sm:text-base">
@@ -71,7 +71,7 @@ export default function SustainabilityModel() {
                 <div className={OSCAR_BORDER_CLASS} />
 
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f2cf45]">
+                  <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#d6be8a]">
                     Ground-Level Execution
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-white sm:text-base">
@@ -85,18 +85,18 @@ export default function SustainabilityModel() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to="/partner"
-                className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#f2cf45] px-6 py-3 text-xs font-bold text-[#0b1324] shadow-[0_12px_28px_rgb(242,207,69,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fde047] hover:shadow-[0_16px_34px_rgb(242,207,69,0.34)] sm:text-sm`}
+                className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e293b] sm:text-sm`}
               >
                 Collaborate With Us
-                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight size={15} className="text-[#d6be8a] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               <a
                 href="/BAWT-Company-Profile.pdf"
                 download="BAWT-Company-Profile.pdf"
-                className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0073e5]/30 bg-[#eef6fe] px-5 py-3 text-xs font-bold text-[#005bb8] transition-colors duration-300 hover:border-[#0073e5] hover:bg-[#dcecfc] sm:text-sm"
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-5 py-3 text-xs font-semibold text-[#0f172a] transition-colors duration-300 hover:border-[#0f172a] hover:bg-[#f8fafc] sm:text-sm"
               >
-                <Download size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+                <Download size={15} className="text-[#8f7239] transition-transform duration-300 group-hover:translate-y-0.5" />
                 Trust Profile (PDF)
               </a>
             </div>
@@ -106,9 +106,9 @@ export default function SustainabilityModel() {
           <div data-reveal="right" style={{ transitionDelay: "100ms" }}>
             <div className="relative pl-6 sm:pl-8 before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-px before:bg-[#cbd5e1] sm:before:left-[13px]">
               {journeySteps.map((step, index) => {
-                const dotBorder = index === 1 ? "border-[#0073e5]" : "border-[#ca8a04]";
-                const dotCore = index === 1 ? "bg-[#0073e5]" : "bg-[#ca8a04]";
-                const numTint = index === 1 ? "text-[#0073e5]/25 group-hover:text-[#0073e5]/55" : index === 2 ? "text-[#ca8a04]/25 group-hover:text-[#ca8a04]/55" : "text-[#ca8a04]/25 group-hover:text-[#ca8a04]/55";
+                const dotBorder = index === 1 ? "border-[#475569]" : "border-[#8f7239]";
+                const dotCore = index === 1 ? "bg-[#475569]" : "bg-[#8f7239]";
+                const numTint = "text-[#0f172a]/15 group-hover:text-[#8f7239]/55";
 
                 return (
                   <div
@@ -125,7 +125,7 @@ export default function SustainabilityModel() {
                     </span>
 
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-[.15em] text-[#0073e5]">
+                      <span className="text-[11px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
                         {step.subtitle}
                       </span>
                       <span className={`text-2xl font-black transition-colors duration-300 sm:text-3xl ${numTint}`}>
@@ -133,7 +133,7 @@ export default function SustainabilityModel() {
                       </span>
                     </div>
 
-                    <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors duration-300 group-hover:text-[#ca8a04] sm:text-2xl">
+                    <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors duration-300 group-hover:text-[#8f7239] sm:text-2xl">
                       {step.title}
                     </h3>
 
@@ -147,7 +147,7 @@ export default function SustainabilityModel() {
 
             {/* Minimal Inline Collaborator Strip */}
             <div className="mt-6 border-t border-[#e2e8f0] pt-5">
-              <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#0073e5]">
+              <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#8f7239]">
                 Working Together With
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-[#334155] sm:text-sm">
@@ -155,7 +155,7 @@ export default function SustainabilityModel() {
                   <span key={item} className="inline-flex items-center gap-2">
                     {idx > 0 && (
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 1 ? "bg-[#ca8a04]" : "bg-[#0073e5]"}`}
+                        className={`h-1.5 w-1.5 rounded-full ${idx % 2 === 1 ? "bg-[#8f7239]" : "bg-[#94a3b8]"}`}
                         aria-hidden="true"
                       />
                     )}

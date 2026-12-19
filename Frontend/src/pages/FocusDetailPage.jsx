@@ -37,7 +37,7 @@ export default function FocusDetailPage() {
             <div data-reveal="left">
               <Link
                 to="/activities"
-                className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#ca8a04] transition-colors hover:text-[#111c33]"
+                className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#8f7239] transition-colors hover:text-[#0f172a]"
               >
                 <ArrowLeft size={14} />
                 All Focus Areas
@@ -53,7 +53,7 @@ export default function FocusDetailPage() {
 
               {/* Target Communities */}
               <div className="mt-6 border-t border-[#e2e8f0] pt-4">
-                <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[#0073e5]">
+                <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.14em] text-[#8f7239]">
                   <Users size={13} />
                   Primary Communities Served
                 </p>
@@ -62,7 +62,7 @@ export default function FocusDetailPage() {
 
               {/* Lead Specialists */}
               <div className="mt-4 border-t border-[#e2e8f0] pt-4">
-                <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#0073e5]">
+                <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#8f7239]">
                   Guided By
                 </p>
                 <ul className="mt-1.5 space-y-1 text-sm text-[#334155]">
@@ -76,7 +76,7 @@ export default function FocusDetailPage() {
 
               {/* Aligned SDGs */}
               <div className="mt-4 border-t border-[#e2e8f0] pt-4">
-                <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.14em] text-[#0073e5]">
+                <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.14em] text-[#8f7239]">
                   <Globe2 size={13} />
                   UN SDG Alignment
                 </p>
@@ -84,7 +84,7 @@ export default function FocusDetailPage() {
                   {track.sdgs.map((sdg) => (
                     <span
                       key={sdg}
-                      className="rounded-md border border-[#0073e5]/25 bg-[#eef6fe] px-3 py-1 text-xs font-semibold text-[#0050a3]"
+                      className="rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3 py-1 text-xs font-semibold text-[#334155]"
                     >
                       {sdg}
                     </span>
@@ -95,14 +95,14 @@ export default function FocusDetailPage() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/partner"
-                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f2cf45] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0b1324] shadow-sm transition-all hover:bg-[#fde047] hover:shadow-md`}
+                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all hover:bg-[#1e293b]`}
                 >
                   Partner on {track.tab}
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={15} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0073e5]/30 bg-[#eef6fe] px-5 py-3 text-xs font-bold text-[#005bb8] transition-colors hover:border-[#0073e5] hover:bg-[#dcecfc]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-5 py-3 text-xs font-semibold text-[#0f172a] transition-colors hover:border-[#0f172a]"
                 >
                   Contact Trust Desk
                 </Link>
@@ -130,8 +130,8 @@ export default function FocusDetailPage() {
 
             {/* 2. Key Field Interventions */}
             <div data-reveal>
-              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#ca8a04]">
-                <span className="h-0.5 w-6 bg-[#ca8a04]" data-reveal="line" />
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#8f7239]">
+                <span className="h-px w-6 bg-[#8f7239]" data-reveal="line" />
                 What We Do
               </p>
               <h3 className="text-2xl font-bold tracking-tight text-[#0f172a]">
@@ -145,17 +145,17 @@ export default function FocusDetailPage() {
                     style={{ transitionDelay: `${idx * 65}ms` }}
                     className="flex items-start gap-3 py-4 text-sm leading-relaxed text-[#1e293b] sm:text-[15px]"
                   >
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#ca8a04]" />
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#8f7239]" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* 3. How We Deliver (Connected 3-Step Timeline inside Right Column) */}
+            {/* 3. How We Deliver */}
             <div>
-              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#ca8a04]" data-reveal="left">
-                <span className="h-0.5 w-6 bg-[#ca8a04]" data-reveal="line" />
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#8f7239]" data-reveal="left">
+                <span className="h-px w-6 bg-[#8f7239]" data-reveal="line" />
                 Field Execution
               </p>
               <h3 className="text-2xl font-bold tracking-tight text-[#0f172a]" data-reveal="left">
@@ -172,11 +172,11 @@ export default function FocusDetailPage() {
                       idx !== track.deliverables.length - 1 ? "border-b border-[#e2e8f0]" : ""
                     }`}
                   >
-                    <span className="absolute -left-[22px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#ca8a04] bg-white transition-colors group-hover:bg-[#f2cf45]">
-                      <span className="h-1 w-1 rounded-full bg-[#ca8a04]" />
+                    <span className="absolute -left-[22px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#0f172a] bg-white transition-colors group-hover:bg-[#0f172a]">
+                      <span className="h-1 w-1 rounded-full bg-[#8f7239]" />
                     </span>
 
-                    <span className="text-xs font-black tracking-widest text-[#0073e5]">
+                    <span className="text-xs font-bold tracking-widest text-[#8f7239]">
                       STEP {item.step}
                     </span>
                     <h4 className="mt-1 text-lg font-bold text-[#0f172a]">{item.title}</h4>
@@ -189,15 +189,15 @@ export default function FocusDetailPage() {
             {/* 4. Intended Community Outcomes */}
             <div
               data-reveal="scale"
-              className="rounded-md border border-[#e2e8f0] border-l-4 border-l-[#f2cf45] bg-[#f8fafc] p-6"
+              className="rounded-md border border-[#e2e8f0] border-l-4 border-l-[#0f172a] bg-[#f8fafc] p-6"
             >
-              <h3 className="text-xs font-bold uppercase tracking-[.15em] text-[#0073e5]">
+              <h3 className="text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
                 Intended Community Outcomes
               </h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#1e293b] sm:text-[15px]">
                 {track.outcomes.map((outcome) => (
                   <li key={outcome} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ca8a04]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8f7239]" />
                     <span>{outcome}</span>
                   </li>
                 ))}
@@ -218,7 +218,7 @@ export default function FocusDetailPage() {
             </h2>
             <Link
               to="/activities"
-              className="text-xs font-bold uppercase tracking-[.14em] text-[#ca8a04] transition-colors hover:text-[#111c33]"
+              className="text-xs font-bold uppercase tracking-[.14em] text-[#8f7239] transition-colors hover:text-[#0f172a]"
             >
               View All Activities →
             </Link>
@@ -231,17 +231,17 @@ export default function FocusDetailPage() {
                 <div key={other.id} data-reveal="scale" style={{ transitionDelay: `${idx * 65}ms` }}>
                   <Link
                     to={`/activities/${other.id}`}
-                    className="group flex h-full cursor-pointer items-center justify-between gap-3 rounded-md border border-[#e2e8f0] bg-white px-4 py-4 transition-colors duration-300 hover:border-[#ca8a04]"
+                    className="group flex h-full cursor-pointer items-center justify-between gap-3 rounded-md border border-[#e2e8f0] bg-white px-4 py-4 transition-colors duration-300 hover:border-[#94a3b8]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#f1f5f9] text-[#ca8a04] transition-colors group-hover:bg-[#111c33] group-hover:text-[#f2cf45]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#f8fafc] text-[#0f172a] transition-colors group-hover:bg-[#0f172a] group-hover:text-[#d6be8a]">
                         <OtherIcon size={17} />
                       </span>
-                      <span className="truncate text-sm font-bold text-[#0f172a] group-hover:text-[#ca8a04]">
+                      <span className="truncate text-sm font-bold text-[#0f172a] group-hover:text-[#8f7239]">
                         {other.fullTitle}
                       </span>
                     </div>
-                    <ArrowRight size={15} className="shrink-0 text-[#ca8a04] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight size={15} className="shrink-0 text-[#8f7239] transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
               );

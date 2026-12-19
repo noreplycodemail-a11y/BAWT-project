@@ -32,40 +32,36 @@ export default function PageHeader({
 
       {/* Subtle Ambient Orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="animate-[orb-drift_14s_ease-in-out_infinite] absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#f2cf45]/12 blur-3xl"></div>
-        <div className="animate-[orb-drift_20s_ease-in-out_infinite_reverse] absolute -left-20 -bottom-24 h-72 w-72 rounded-full bg-[#f2cf45]/20 blur-3xl"></div>
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#c8ad72]/8 blur-3xl"></div>
+        <div className="pointer-events-none absolute -left-20 -bottom-24 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl"></div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-white/80">
-          <Link to="/" className="transition-colors hover:text-[#f2cf45]">
+          <Link to="/" className="transition-colors hover:text-[#d6be8a]">
             Home
           </Link>
           {parentCrumb && (
             <>
               <span aria-hidden="true">/</span>
-              <Link to={parentCrumb.to} className="transition-colors hover:text-[#f2cf45]">
+              <Link to={parentCrumb.to} className="transition-colors hover:text-[#d6be8a]">
                 {parentCrumb.label}
               </Link>
             </>
           )}
           <span aria-hidden="true">/</span>
-          <span className="text-[#f2cf45]">{breadcrumb}</span>
+          <span className="text-[#d6be8a]">{breadcrumb}</span>
         </nav>
 
-        <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#f2cf45]">
-          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f2cf45] opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f2cf45]"></span>
-          </span>
-          <span className="h-0.5 w-6 bg-[#f2cf45]"></span>
+        <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#d6be8a]">
+          <span className="h-px w-6 bg-[#d6be8a]"></span>
           {eyebrow}
         </p>
 
         <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-6xl">
           {title}{" "}
-          {highlight && <span className="text-[#f2cf45]">{highlight}</span>}
+          {highlight && <span className="text-[#d6be8a]">{highlight}</span>}
         </h1>
 
         {description && (

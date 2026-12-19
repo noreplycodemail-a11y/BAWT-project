@@ -2,8 +2,8 @@ import Hero from "../components/Hero";
 import TrustOverview from "../components/TrustOverview";
 import About from "../components/About";
 import Commitments from "../components/Commitments";
+import ExecutionJourney from "../components/ExecutionJourney";
 import FocusAreas from "../components/FocusAreas";
-import Impact from "../components/Impact";
 import Team from "../components/Team";
 
 export default function HomePage() {
@@ -14,7 +14,7 @@ export default function HomePage() {
       <About />
       <FocusAreas />
       <Commitments />
-      <Impact />
+      <ExecutionJourney />
       <Team />
     </>
   );

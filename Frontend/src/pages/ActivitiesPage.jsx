@@ -192,12 +192,12 @@ export default function ActivitiesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
                 Program blueprint
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
-                Explore our <span className="text-[#ca8a04]">five core tracks</span>
+                Explore our <span className="text-[#8f7239]">five core tracks</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
@@ -219,8 +219,8 @@ export default function ActivitiesPage() {
                   onClick={() => setActiveTrackId(track.id)}
                   className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 sm:text-sm ${
                     isSelected
-                      ? "border-[#111c33] bg-[#111c33] text-[#f2cf45] shadow-md"
-                      : "border-[#e2e8f0] bg-[#f1f5f9] text-[#0f172a] hover:border-[#ca8a04] hover:bg-white"
+                      ? "border-[#0f172a] bg-[#0f172a] text-[#d6be8a] shadow-sm"
+                      : "border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#94a3b8] hover:bg-white"
                   }`}
                 >
                   <Icon size={16} />
@@ -244,7 +244,7 @@ export default function ActivitiesPage() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/75 via-transparent to-transparent" />
               <div className={OSCAR_BORDER_CLASS} />
               <div className="absolute bottom-5 left-5 right-5 z-10">
-                <span className="inline-block rounded-full bg-[#f2cf45] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0b1324] shadow-xs">
+                <span className="inline-block rounded-full bg-[#0f172a]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#e5d3a7] shadow-xs backdrop-blur-sm">
                   {activeTrack.audience}
                 </span>
               </div>
@@ -259,13 +259,13 @@ export default function ActivitiesPage() {
                   {activeTrack.summary}
                 </p>
 
-                <h4 className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
+                <h4 className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
                   Key Interventions
                 </h4>
                 <ul className="mt-3 space-y-3 border-t border-[#e2e8f0] pt-4">
                   {activeTrack.interventions.map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1e293b]">
-                      <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#ca8a04]" />
+                      <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#8f7239]" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -275,14 +275,14 @@ export default function ActivitiesPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#e2e8f0] pt-6">
                 <Link
                   to={`/activities/${activeTrack.id}`}
-                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f2cf45] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0b1324] transition-colors hover:bg-[#fde047]`}
+                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b]`}
                 >
                   Open Dedicated Page
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={15} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/partner"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#ca8a04]/35 px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#ca8a04] transition-colors hover:border-[#ca8a04] hover:bg-white"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition-colors hover:border-[#0f172a]"
                 >
                   Collaborate
                 </Link>
@@ -300,12 +300,12 @@ export default function ActivitiesPage() {
           {/* Header Row */}
           <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#e2e8f0] pb-8 lg:mb-12 lg:flex-row lg:items-end">
             <div data-reveal="left" className="max-w-2xl">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#ca8a04]">
-                <span className="h-0.5 w-7 bg-[#ca8a04]" data-reveal="line"></span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#8f7239]">
+                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
                 On-ground execution
               </p>
               <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
-                How every initiative <span className="text-[#ca8a04]">reaches the field</span>
+                How every initiative <span className="text-[#8f7239]">reaches the field</span>
               </h2>
             </div>
 
@@ -330,21 +330,21 @@ export default function ActivitiesPage() {
                     onMouseEnter={() => setActiveStepIndex(index)}
                     className={`group relative flex w-full cursor-pointer items-start gap-4 rounded-md border px-4 py-4 text-left transition-all duration-300 ${
                       isActive
-                        ? "border-[#ca8a04]/30 bg-white shadow-sm opacity-100"
-                        : "border-transparent bg-transparent opacity-70 hover:bg-white/60 hover:opacity-100"
+                        ? "border-[#cbd5e1] bg-[#f8fafc] shadow-xs opacity-100"
+                        : "border-transparent bg-transparent opacity-70 hover:bg-[#f8fafc]/70 hover:opacity-100"
                     }`}
                   >
                     {/* Active / Inactive Rail Node */}
                     <span
                       className={`absolute -left-[21px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 transition-all duration-300 sm:-left-[29px] sm:h-5 sm:w-5 ${
                         isActive
-                          ? "scale-110 border-[#ca8a04] bg-[#f2cf45] shadow-sm"
-                          : "border-[#cbd5e1] bg-[#f8fafc] group-hover:border-[#ca8a04]"
+                          ? "scale-110 border-[#0f172a] bg-[#0f172a] shadow-sm"
+                          : "border-[#cbd5e1] bg-[#f8fafc] group-hover:border-[#8f7239]"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          isActive ? "bg-[#111c33]" : "bg-[#ca8a04]/45"
+                          isActive ? "bg-[#d6be8a]" : "bg-[#94a3b8]"
                         }`}
                       />
                     </span>
@@ -353,8 +353,8 @@ export default function ActivitiesPage() {
                     <span
                       className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-all duration-300 ${
                         isActive
-                          ? "border-[#111c33] bg-[#111c33] text-[#f2cf45] shadow-xs"
-                          : "border-[#e2e8f0] bg-white text-[#ca8a04] group-hover:border-[#ca8a04]/45"
+                          ? "border-[#0f172a] bg-[#0f172a] text-[#d6be8a] shadow-xs"
+                          : "border-[#e2e8f0] bg-white text-[#0f172a] group-hover:border-[#94a3b8]"
                       }`}
                     >
                       <Icon size={18} />
@@ -363,15 +363,15 @@ export default function ActivitiesPage() {
                     {/* Stage Content */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-[.15em] text-[#0073e5]">
+                        <span className="text-[11px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
                           Step {item.step} · {item.tag}
                         </span>
                         <ArrowRight
                           size={15}
                           className={`transition-transform duration-300 ${
                             isActive
-                              ? "translate-x-0 text-[#ca8a04]"
-                              : "-translate-x-1 text-[#ca8a04]/50 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                              ? "translate-x-0 text-[#0f172a]"
+                              : "-translate-x-1 text-[#94a3b8] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                           }`}
                         />
                       </div>
@@ -415,14 +415,14 @@ export default function ActivitiesPage() {
                   <div className={OSCAR_BORDER_CLASS} />
 
                   {/* Top Stage Counter Pill */}
-                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#111c33]/85 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#f2cf45]" />
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0f172a]/85 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+                    <span className="h-2 w-2 rounded-full bg-[#d6be8a]" />
                     Stage {activeStep.step} of 04
                   </div>
 
                   {/* Bottom Active Stage Info */}
                   <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#f2cf45]">
+                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#d6be8a]">
                       {activeStep.tag}
                     </p>
                     <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
@@ -442,7 +442,7 @@ export default function ActivitiesPage() {
                           onClick={() => setActiveStepIndex(dotIdx)}
                           className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                             dotIdx === activeStepIndex
-                              ? "w-10 bg-[#f2cf45]"
+                              ? "w-10 bg-[#d6be8a]"
                               : "w-4 bg-white/35 hover:bg-white/65"
                           }`}
                         />

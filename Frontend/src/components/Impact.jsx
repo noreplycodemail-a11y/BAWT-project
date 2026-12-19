@@ -47,7 +47,7 @@ export default function Impact() {
   return (
     <section
       id="impact"
-      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t-2 border-[#e2e8f0] bg-white px-4 py-10 text-[#0f172a] sm:px-5 sm:py-16 md:py-24`}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 overflow-hidden border-t border-[#e2e8f0] bg-white px-4 py-10 text-[#0f172a] sm:px-5 sm:py-16 md:py-24`}
     >
       {/* Background Decorations */}
       <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#e8eef6]/40 blur-[100px]" />
@@ -60,9 +60,9 @@ export default function Impact() {
           <div data-reveal="left">
             {/* Eyebrow */}
             <div className="mb-2.5 flex items-center gap-2.5 sm:mb-5 sm:gap-3">
-              <span className="h-[2px] w-7 bg-[#ca8a04] sm:w-9" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ca8a04] sm:text-[11px] sm:tracking-[0.2em]">
-                Our Initiatives & Impact
+              <span className="h-px w-7 bg-[#8f7239] sm:w-9" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8f7239] sm:text-[11px] sm:tracking-[0.2em]">
+                Our Initiatives &amp; Impact
               </span>
             </div>
 
@@ -70,7 +70,7 @@ export default function Impact() {
             <h2 className="max-w-[820px] text-2xl font-extrabold leading-[1.16] tracking-[-0.03em] text-[#0f172a] sm:text-5xl sm:leading-[1.12] sm:tracking-[-0.045em] lg:text-[60px]">
               Turning ideas into{" "}
               <br />
-              <span className="text-[#ca8a04]">
+              <span className="text-[#8f7239]">
                 meaningful impact.
               </span>
             </h2>
@@ -84,10 +84,10 @@ export default function Impact() {
           <div data-reveal="right">
             <Link
               to={isHome ? "/activities" : "/team"}
-              className="group inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-[#0073e5]/30 bg-white px-4 py-2 text-xs font-bold text-[#005bb8] shadow-sm transition-all duration-300 hover:border-[#0073e5] hover:bg-[#0073e5] hover:text-white hover:shadow-lg sm:gap-4 sm:px-6 sm:py-4 sm:text-sm"
+              className="group inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full border border-[#cbd5e1] bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] shadow-2xs transition-all duration-300 hover:border-[#0f172a] hover:bg-[#0f172a] hover:text-white sm:gap-4 sm:px-6 sm:py-3.5 sm:text-sm"
             >
               {isHome ? "Explore All Activities" : "Meet Our Team"}
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0073e5]/10 transition-all duration-300 group-hover:bg-white/20 sm:h-8 sm:w-8">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f8fafc] transition-all duration-300 group-hover:bg-white/15 sm:h-8 sm:w-8">
                 <ArrowUpRight
                   size={14}
                   className="transition-transform duration-300 group-hover:rotate-45 sm:h-[17px] sm:w-[17px]"
@@ -113,10 +113,9 @@ export default function Impact() {
               >
                 <Link
                   to="/activities"
-                  style={{ "--spotlight-color": "rgb(242 207 69 / 12%)" }}
+                  style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
                   onPointerMove={(e) => handleSpotlightMove(e)}
-                  // Sharp Cards (rounded-none) with Yellow Border on Hover (steady on hover)
-                  className="group relative block h-full cursor-pointer overflow-hidden rounded-none border border-[#e2e8f0] bg-white shadow-sm transition-colors duration-500 hover:border-[#f2cf45] hover:shadow-[0_20px_40px_rgba(242,207,69,0.14)]"
+                  className="group relative block h-full cursor-pointer overflow-hidden rounded-lg border border-[#e2e8f0] bg-white shadow-xs transition-all duration-300 hover:border-[#94a3b8] hover:shadow-[0_18px_36px_rgba(15,23,42,0.08)]"
                 >
                 {/* Image Section */}
                 <div className="relative h-[165px] overflow-hidden sm:h-[260px]">
@@ -124,7 +123,7 @@ export default function Impact() {
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
                   {/* Image Gradient */}
@@ -136,8 +135,8 @@ export default function Impact() {
                   
                   {/* Icon & Title Row */}
                   <div className="mb-2.5 flex items-start gap-2.5 sm:mb-4 sm:gap-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#eef2f7] text-[#ca8a04] transition-colors duration-300 group-hover:bg-[#f2cf45] group-hover:text-[#0b1324] sm:h-10 sm:w-10">
-                      <Icon size={17} strokeWidth={2} className="sm:h-5 sm:w-5" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] transition-colors duration-300 group-hover:border-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:h-10 sm:w-10">
+                      <Icon size={17} strokeWidth={1.9} className="sm:h-5 sm:w-5" />
                     </div>
                     <h3 className="mt-0.5 text-base font-bold leading-snug tracking-tight text-[#0f172a] sm:mt-1 sm:text-lg">
                       {item.title}
@@ -150,10 +149,10 @@ export default function Impact() {
 
                   {/* Bottom Row */}
                   <div className="mt-4 flex items-center justify-between border-t border-[#eef2f7] pt-3 sm:mt-6 sm:pt-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#ca8a04]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8f7239]">
                       Our Work
                     </span>
-                    <span className="flex h-7 w-7 items-center justify-center bg-[#eef2f7] text-[#ca8a04] transition-all duration-300 group-hover:bg-[#f2cf45] group-hover:text-[#0f172a] sm:h-8 sm:w-8">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#f8fafc] text-[#0f172a] transition-all duration-300 group-hover:bg-[#0f172a] group-hover:text-[#d6be8a] sm:h-8 sm:w-8">
                       <ArrowRight
                         size={14}
                         className="transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4"
@@ -181,7 +180,7 @@ export default function Impact() {
             </div>
             <Link
               to="/partner"
-              className="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#f2cf45] px-6 py-3 text-sm font-bold text-[#0b1324] transition-all duration-300 hover:bg-[#fde047] hover:shadow-lg"
+              className="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1e293b] hover:shadow-md"
             >
               Get Involved
               <ArrowUpRight

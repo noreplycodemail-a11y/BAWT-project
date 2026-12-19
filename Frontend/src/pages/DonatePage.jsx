@@ -19,7 +19,7 @@ import {
 const quickAmounts = ["500", "1000", "2500", "5000"];
 
 const inputClass =
-  "w-full rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-all duration-200 placeholder:text-[#94a3b8] focus:border-[#ca8a04] focus:bg-white focus:ring-2 focus:ring-[#f2cf45]/25";
+  "w-full rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-all duration-200 placeholder:text-[#94a3b8] focus:border-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#0f172a]/10";
 
 export default function DonatePage() {
   const [formData, setFormData] = useState({
@@ -69,15 +69,15 @@ export default function DonatePage() {
           >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#eef2f7] pb-4">
               <div>
-                <h2 className="text-xl font-extrabold tracking-tight text-[#ca8a04] sm:text-2xl">
+                <h2 className="text-xl font-extrabold tracking-tight text-[#0f172a] sm:text-2xl">
                   Donation Information
                 </h2>
                 <p className="mt-1 text-xs text-[#64748b] sm:text-sm">
                   Complete your UPI payment using the QR code and submit confirmation details below.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fefce8] px-3 py-1 text-[11px] font-bold text-[#ca8a04] ring-1 ring-[#ca8a04]/25">
-                <HeartHandshake size={14} /> Direct Trust Support
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-3 py-1 text-[11px] font-semibold text-[#334155]">
+                <HeartHandshake size={14} className="text-[#8f7239]" /> Direct Trust Support
               </span>
             </div>
 
@@ -99,8 +99,8 @@ export default function DonatePage() {
                       }}
                       className={`cursor-pointer rounded-md border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 ${
                         active
-                          ? "border-[#f2cf45] bg-[#f2cf45] text-[#0b1324] shadow-sm"
-                          : "border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#ca8a04] hover:text-[#ca8a04]"
+                          ? "border-[#0f172a] bg-[#0f172a] text-white shadow-xs"
+                          : "border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#0f172a] hover:text-[#0f172a]"
                       }`}
                     >
                       ₹{Number(amt).toLocaleString("en-IN")}
@@ -114,7 +114,7 @@ export default function DonatePage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-fullName">
-                    Full Name <span className="text-[#ca8a04]">*</span>
+                    Full Name <span className="text-[#8f7239]">*</span>
                   </label>
                   <input
                     id="donate-fullName"
@@ -130,7 +130,7 @@ export default function DonatePage() {
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-email">
-                    Email Address <span className="text-[#ca8a04]">*</span>
+                    Email Address <span className="text-[#8f7239]">*</span>
                   </label>
                   <input
                     id="donate-email"
@@ -146,7 +146,7 @@ export default function DonatePage() {
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-phone">
-                    Phone Number <span className="text-[#ca8a04]">*</span>
+                    Phone Number <span className="text-[#8f7239]">*</span>
                   </label>
                   <input
                     id="donate-phone"
@@ -162,7 +162,7 @@ export default function DonatePage() {
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-amount">
-                    Donation Amount (INR) <span className="text-[#ca8a04]">*</span>
+                    Donation Amount (INR) <span className="text-[#8f7239]">*</span>
                   </label>
                   <input
                     id="donate-amount"
@@ -179,7 +179,7 @@ export default function DonatePage() {
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-reference">
-                    Reference Number <span className="text-[#ca8a04]">*</span>
+                    Reference Number <span className="text-[#8f7239]">*</span>
                   </label>
                   <input
                     id="donate-reference"
@@ -195,12 +195,12 @@ export default function DonatePage() {
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#0f172a]" htmlFor="donate-screenshot">
-                    Upload Payment Screenshot <span className="text-[#ca8a04]">*</span>
+                    Upload Payment Screenshot <span className="text-[#8f7239]">*</span>
                   </label>
-                  <div className="flex items-center gap-2 rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-2 transition-colors focus-within:border-[#ca8a04] focus-within:bg-white">
+                  <div className="flex items-center gap-2 rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-2 transition-colors focus-within:border-[#0f172a] focus-within:bg-white">
                     <label
                       htmlFor="donate-screenshot"
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] shadow-xs ring-1 ring-[#cbd5e1] transition-colors hover:border-[#ca8a04] hover:text-[#ca8a04]"
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0f172a] shadow-xs ring-1 ring-[#cbd5e1] transition-colors hover:border-[#0f172a]"
                     >
                       <Upload size={13} />
                       Choose File
@@ -232,23 +232,23 @@ export default function DonatePage() {
 
               <button
                 type="submit"
-                className={`${BTN_SHIMMER_CLASS} mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#f2cf45] px-6 py-3.5 text-sm font-bold text-[#0b1324] shadow-[0_10px_24px_rgba(242,207,69,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fde047]`}
+                className={`${BTN_SHIMMER_CLASS} mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#0f172a] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e293b]`}
               >
                 Submit Donation
               </button>
 
               {submitted && (
-                <div className="flex items-start gap-3 rounded-md border border-[#ca8a04]/30 bg-[#fefce8] p-4 text-xs leading-relaxed text-[#0f172a] sm:text-sm">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#ca8a04]" />
+                <div className="flex items-start gap-3 rounded-md border border-[#cbd5e1] bg-[#f8fafc] p-4 text-xs leading-relaxed text-[#0f172a] sm:text-sm">
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#8f7239]" />
                   <div>
-                    <p className="font-bold text-[#ca8a04]">
+                    <p className="font-bold text-[#0f172a]">
                       Thank you, {formData.fullName}! Your donation details have been recorded.
                     </p>
                     <p className="mt-1 text-[#475569]">
                       Amount: <strong>₹{formData.amount}</strong> · Ref:{" "}
                       <strong>{formData.referenceNumber}</strong>
                       {screenshot ? ` · Proof: ${screenshot.name}` : ""}. For official receipt inquiries, email{" "}
-                      <a href="mailto:trust.bawt@gmail.com" className="font-semibold text-[#0073e5] underline">
+                      <a href="mailto:trust.bawt@gmail.com" className="font-semibold text-[#0f172a] underline">
                         trust.bawt@gmail.com
                       </a>
                       .
@@ -263,20 +263,20 @@ export default function DonatePage() {
           <div
             data-reveal="right"
             className={`${SPOTLIGHT_CARD_CLASS} order-1 flex flex-col items-center rounded-lg border border-[#e2e8f0] bg-white p-5 text-center shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:p-8 lg:sticky lg:top-28 lg:order-2`}
-            style={{ "--spotlight-color": "rgb(242 207 69 / 12%)" }}
+            style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
             onPointerMove={(e) => handleSpotlightMove(e)}
           >
-            <h3 className="text-lg font-extrabold text-[#ca8a04] sm:text-xl">
+            <h3 className="text-lg font-extrabold text-[#0f172a] sm:text-xl">
               Scan to Donate
             </h3>
 
             {/* QR Frame — Swap inner placeholder with your Trust QR image when ready */}
-            <div className="mt-4 flex w-full max-w-[260px] flex-col items-center justify-center rounded-lg border-[3px] border-[#f2cf45] bg-gradient-to-b from-[#f8fafc] to-white p-5 shadow-inner">
+            <div className="mt-4 flex w-full max-w-[260px] flex-col items-center justify-center rounded-lg border-2 border-[#cbd5e1] bg-gradient-to-b from-[#f8fafc] to-white p-5 shadow-inner">
               {/* TODO: Replace placeholder div below with:
                   <img src={qrCodeImg} alt="BAWT UPI QR Code" className="h-52 w-52 rounded object-contain" /> */}
               <div className="flex aspect-square w-full max-w-[196px] flex-col items-center justify-center rounded-md border-2 border-dashed border-[#cbd5e1] bg-white p-4 text-center">
-                <QrCode size={84} strokeWidth={1.5} className="text-[#111c33]" />
-                <span className="mt-3 rounded-full bg-[#fef9c3] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#854d0e]">
+                <QrCode size={84} strokeWidth={1.5} className="text-[#0f172a]" />
+                <span className="mt-3 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8f7239]">
                   QR Photo Coming Soon
                 </span>
                 <span className="mt-1.5 text-[11px] leading-snug text-[#64748b]">
@@ -292,7 +292,7 @@ export default function DonatePage() {
             {/* Trust Verification Strip */}
             <div className="mt-5 w-full rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 text-left">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0f172a]">
-                <ShieldCheck size={15} className="shrink-0 text-[#ca8a04]" />
+                <ShieldCheck size={15} className="shrink-0 text-[#8f7239]" />
                 Brothers &amp; Associates Welfare Trust
               </div>
               <p className="mt-1 text-[11px] text-[#64748b]">

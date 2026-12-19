@@ -2,19 +2,19 @@ import { useEffect, useRef, useState } from "react";
 
 /** Reusable pure-Tailwind utility strings for interactive motion effects */
 export const SECTION_SEAM_CLASS =
-  "relative before:pointer-events-none before:absolute before:top-0 before:left-1/2 before:z-20 before:h-[4px] before:w-[min(180px,42%)] before:-translate-x-1/2 before:rounded-b-full before:bg-gradient-to-r before:from-[#fde047] before:via-[#ca8a04] before:to-[#f2cf45]";
+  "relative before:pointer-events-none before:absolute before:top-0 before:left-1/2 before:z-20 before:h-[3px] before:w-12 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-[#8f7239]";
 
 export const BTN_SHIMMER_CLASS =
-  "relative isolate overflow-hidden after:pointer-events-none after:absolute after:-inset-y-[40%] after:-left-[60%] after:w-[45%] after:-skew-x-[22deg] after:-translate-x-[120%] after:bg-gradient-to-r after:from-transparent after:via-white/40 after:to-transparent after:transition-transform after:duration-700 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:translate-x-[380%] focus-visible:after:translate-x-[380%]";
+  "relative isolate overflow-hidden after:pointer-events-none after:absolute after:-inset-y-[40%] after:-left-[60%] after:w-[45%] after:-skew-x-[22deg] after:-translate-x-[120%] after:bg-gradient-to-r after:from-transparent after:via-white/25 after:to-transparent after:transition-transform after:duration-700 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:translate-x-[380%] focus-visible:after:translate-x-[380%]";
 
 export const SPOTLIGHT_CARD_CLASS =
-  "relative overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:opacity-0 after:transition-opacity after:duration-300 after:[background:radial-gradient(340px_circle_at_var(--mx,50%)_var(--my,50%),var(--spotlight-color,rgb(242_207_69/16%)),transparent_65%)] hover:after:opacity-100";
+  "relative overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:opacity-0 after:transition-opacity after:duration-300 after:[background:radial-gradient(340px_circle_at_var(--mx,50%)_var(--my,50%),var(--spotlight-color,rgb(143_114_57/8%)),transparent_65%)] hover:after:opacity-100";
 
 export const TILT_CARD_CLASS =
   "transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:hover:[transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))]";
 
 export const OSCAR_BORDER_CLASS =
-  "pointer-events-none absolute inset-3.5 z-10 scale-[1.06] rounded border-[1.5px] border-[#f2cf45]/75 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100";
+  "pointer-events-none absolute inset-3.5 z-10 scale-[1.04] rounded border border-white/55 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100";
 
 /**
  * Updates CSS custom properties (--mx, --my) and optional 3D micro-tilt (--rx, --ry)

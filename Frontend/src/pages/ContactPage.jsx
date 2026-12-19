@@ -54,8 +54,8 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
           {/* Contact Information (Second on mobile, Left on desktop) */}
           <div data-reveal="left" className="order-2 lg:order-1">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#ca8a04]">
-              <span className="h-0.5 w-7 bg-[#ca8a04]"></span>
+            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+              <span className="h-px w-7 bg-[#8f7239]"></span>
               Get in touch
             </p>
             <h2 className="text-3xl font-bold leading-tight text-[#0f172a] sm:text-4xl">
@@ -66,16 +66,16 @@ export default function ContactPage() {
             </p>
 
             <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-xs transition-colors hover:border-[#ca8a04]">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#111c33] text-[#f2cf45]">
+              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs transition-colors hover:border-[#94a3b8]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a]">
                   <Mail size={18} />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#ca8a04]">Email</p>
-                  <a href="mailto:trust.bawt@gmail.com" className="mt-0.5 block text-sm font-semibold text-[#0f172a] hover:text-[#ca8a04]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">Email</p>
+                  <a href="mailto:trust.bawt@gmail.com" className="mt-0.5 block text-sm font-semibold text-[#0f172a] hover:text-[#8f7239]">
                     trust.bawt@gmail.com
                   </a>
-                  <a href="mailto:trust.bawt@outlook.com" className="mt-0.5 block text-sm font-semibold text-[#0f172a] hover:text-[#ca8a04]">
+                  <a href="mailto:trust.bawt@outlook.com" className="mt-0.5 block text-sm font-semibold text-[#0f172a] hover:text-[#8f7239]">
                     trust.bawt@outlook.com
                   </a>
                 </div>
@@ -85,23 +85,23 @@ export default function ContactPage() {
                 href="https://www.brothersandassociates.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-xs transition-colors hover:border-[#0073e5]"
+                className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs transition-colors hover:border-[#94a3b8]"
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0073e5] text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a]">
                   <Globe size={18} />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#0073e5]">Website</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">Website</p>
                   <p className="mt-0.5 text-sm font-semibold text-[#0f172a]">brothersandassociates.in</p>
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-xs">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#111c33] text-[#f2cf45]">
+              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a]">
                   <MapPin size={18} />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#ca8a04]">Registered Office</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">Registered Office</p>
                   <p className="mt-0.5 text-sm leading-relaxed text-[#334155]">
                     23 Mahfooz Nagar, Near SBI Bhitauli Sitapur Rd, Lucknow, Uttar Pradesh 226013
                   </p>
@@ -109,8 +109,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-md border border-[#0073e5]/25 bg-[#eef6fe] p-4 text-xs text-[#0f172a]">
-              <strong className="text-[#005bb8]">Credentials:</strong> Section 8 Non-Profit · CSR-1 Registered · Reg. No. 136/2023 · NGO Darpan ID: UP/2025/0623357
+            <div className="mt-6 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-4 text-xs text-[#0f172a]">
+              <strong className="text-[#8f7239]">Credentials:</strong> Section 8 Non-Profit · CSR-1 Registered · Reg. No. 136/2023 · NGO Darpan ID: UP/2025/0623357
             </div>
           </div>
 
@@ -140,7 +140,7 @@ export default function ContactPage() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Full name"
-                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                   />
                 </div>
 
@@ -155,7 +155,7 @@ export default function ContactPage() {
                     value={formData.organisation}
                     onChange={handleChange}
                     placeholder="Company or NGO name"
-                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                   />
                 </div>
 
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export default function ContactPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+91 ..."
-                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                    className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function ContactPage() {
                   name="topic"
                   value={formData.topic}
                   onChange={handleChange}
-                  className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                  className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                 >
                   {inquiryTypes.map((type) => (
                     <option key={type} value={type}>
@@ -222,20 +222,20 @@ export default function ContactPage() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your CSR initiative, partnership idea, or community program..."
-                  className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#ca8a04] focus:bg-white"
+                  className="w-full rounded-md border border-[#e2e8f0] bg-[#fbfcfa] px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition-colors focus:border-[#0f172a] focus:bg-white"
                 />
               </div>
 
               <button
                 type="submit"
-                className={`${BTN_SHIMMER_CLASS} mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#f2cf45] px-6 py-3.5 text-sm font-bold text-[#0b1324] shadow-md transition-colors duration-300 hover:bg-[#fde047]`}
+                className={`${BTN_SHIMMER_CLASS} mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0f172a] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-[#1e293b]`}
               >
-                <Send size={16} />
+                <Send size={16} className="text-[#d6be8a]" />
                 Send Message
               </button>
 
               {submitted && (
-                <p className="mt-4 flex items-center gap-2 rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-medium text-[#ca8a04]">
+                <p className="mt-4 flex items-center gap-2 rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-medium text-[#0f172a]">
                   <CheckCircle2 size={16} className="shrink-0" />
                   Email draft prepared for trust.bawt@gmail.com.
                 </p>
