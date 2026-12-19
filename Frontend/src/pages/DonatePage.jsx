@@ -60,23 +60,23 @@ export default function DonatePage() {
         description="Your contribution directly strengthens farmer support, tree plantation, women empowerment, skill development, and community welfare."
       />
 
-      <section className={`${SECTION_SEAM_CLASS} border-t-2 border-[#e2e8f0] bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-20`}>
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.45fr_0.95fr] lg:items-start lg:gap-8">
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-[#fafaf9] px-4 py-8 sm:px-5 sm:py-16 md:py-20`}>
+        <div className="mx-auto grid max-w-6xl gap-5 sm:gap-6 lg:grid-cols-[1.45fr_0.95fr] lg:items-start lg:gap-8">
           {/* Left Card: Donation Information Form */}
           <div
             data-reveal="left"
-            className="order-2 rounded-lg border border-[#e2e8f0] bg-white p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:p-8 lg:order-1"
+            className="min-w-0 order-2 rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-sm sm:p-8 lg:order-1"
           >
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#eef2f7] pb-4">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#eef2f7] pb-4 sm:mb-6">
               <div>
-                <h2 className="text-xl font-extrabold tracking-tight text-[#0f172a] sm:text-2xl">
+                <h2 className="text-lg font-extrabold tracking-tight text-[#0f172a] sm:text-2xl">
                   Donation Information
                 </h2>
                 <p className="mt-1 text-xs text-[#64748b] sm:text-sm">
                   Complete your UPI payment using the QR code and submit confirmation details below.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-3 py-1 text-[11px] font-semibold text-[#334155]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#fafaf9] px-3 py-1 text-[10px] font-semibold text-[#334155] sm:text-[11px]">
                 <HeartHandshake size={14} className="text-[#8f7239]" /> Direct Trust Support
               </span>
             </div>
@@ -86,7 +86,7 @@ export default function DonatePage() {
               <span className="mb-2 block text-xs font-semibold text-[#334155]">
                 Quick Select Amount (INR)
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
                 {quickAmounts.map((amt) => {
                   const active = formData.amount === amt;
                   return (
@@ -97,10 +97,10 @@ export default function DonatePage() {
                         setFormData((prev) => ({ ...prev, amount: amt }));
                         if (submitted) setSubmitted(false);
                       }}
-                      className={`cursor-pointer rounded-md border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 ${
+                      className={`cursor-pointer rounded-lg border px-2 py-2 text-xs font-bold transition-all duration-200 sm:px-3.5 sm:py-1.5 ${
                         active
                           ? "border-[#0f172a] bg-[#0f172a] text-white shadow-xs"
-                          : "border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#0f172a] hover:text-[#0f172a]"
+                          : "border-[#cbd5e1] bg-[#fafaf9] text-[#334155] hover:border-[#0f172a] hover:text-[#0f172a]"
                       }`}
                     >
                       ₹{Number(amt).toLocaleString("en-IN")}
@@ -262,24 +262,24 @@ export default function DonatePage() {
           {/* Right Card: Scan to Donate QR Code Slot */}
           <div
             data-reveal="right"
-            className={`${SPOTLIGHT_CARD_CLASS} order-1 flex flex-col items-center rounded-lg border border-[#e2e8f0] bg-white p-5 text-center shadow-[0_14px_40px_rgba(15,23,42,0.06)] sm:p-8 lg:sticky lg:top-28 lg:order-2`}
+            className={`${SPOTLIGHT_CARD_CLASS} min-w-0 order-1 flex flex-col items-center rounded-xl border border-[#e2e8f0] bg-white p-4 text-center shadow-sm sm:p-8 lg:sticky lg:top-28 lg:order-2`}
             style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
             onPointerMove={(e) => handleSpotlightMove(e)}
           >
-            <h3 className="text-lg font-extrabold text-[#0f172a] sm:text-xl">
+            <h3 className="text-base font-extrabold text-[#0f172a] sm:text-xl">
               Scan to Donate
             </h3>
 
             {/* QR Frame — Swap inner placeholder with your Trust QR image when ready */}
-            <div className="mt-4 flex w-full max-w-[260px] flex-col items-center justify-center rounded-lg border-2 border-[#cbd5e1] bg-gradient-to-b from-[#f8fafc] to-white p-5 shadow-inner">
+            <div className="mt-3 flex w-full max-w-[205px] flex-col items-center justify-center rounded-xl border-2 border-[#cbd5e1] bg-gradient-to-b from-[#fafaf9] to-white p-3.5 shadow-inner sm:mt-4 sm:max-w-[260px] sm:p-5">
               {/* TODO: Replace placeholder div below with:
                   <img src={qrCodeImg} alt="BAWT UPI QR Code" className="h-52 w-52 rounded object-contain" /> */}
-              <div className="flex aspect-square w-full max-w-[196px] flex-col items-center justify-center rounded-md border-2 border-dashed border-[#cbd5e1] bg-white p-4 text-center">
-                <QrCode size={84} strokeWidth={1.5} className="text-[#0f172a]" />
-                <span className="mt-3 rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8f7239]">
+              <div className="flex aspect-square w-full max-w-[168px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#cbd5e1] bg-white p-3 text-center sm:max-w-[196px] sm:p-4">
+                <QrCode size={68} strokeWidth={1.5} className="text-[#0f172a] sm:h-[84px] sm:w-[84px]" />
+                <span className="mt-2.5 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8f7239] sm:mt-3 sm:px-3 sm:py-1 sm:text-[10px]">
                   QR Photo Coming Soon
                 </span>
-                <span className="mt-1.5 text-[11px] leading-snug text-[#64748b]">
+                <span className="mt-1 text-[10px] leading-snug text-[#64748b] sm:mt-1.5 sm:text-[11px]">
                   Trust UPI / Bank QR space
                 </span>
               </div>

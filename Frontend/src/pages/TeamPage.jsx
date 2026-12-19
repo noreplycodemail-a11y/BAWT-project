@@ -1,6 +1,6 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  UserRound,
   Briefcase,
   GraduationCap,
   Landmark,
@@ -11,16 +11,11 @@ import {
 } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import headerTeamImg from "../../assets/header-team.jpg";
-import workshopImage from "../../assets/image-3.jpeg";
-import womenImage from "../../assets/image-5.jpeg";
-import meetingImage from "../../assets/image-6.jpeg";
-import {
-  BTN_SHIMMER_CLASS,
-  OSCAR_BORDER_CLASS,
-  SECTION_SEAM_CLASS,
-  SPOTLIGHT_CARD_CLASS,
-  handleSpotlightMove,
-} from "../utils/motion";
+import focusAgricultureImg from "../../assets/focus-agriculture.jpg";
+import focusEmpowermentImg from "../../assets/focus-empowerment.jpg";
+import focusEducationImg from "../../assets/focus-education.jpg";
+import { BTN_SHIMMER_CLASS, SECTION_SEAM_CLASS } from "../utils/motion";
+import { useHomeGsapSection } from "../utils/gsapHome";
 
 const chiefTrustee = {
   name: "Asif Riaz",
@@ -82,21 +77,25 @@ const experts = [
 
 const consortiumPillars = [
   {
+    num: "01",
     icon: GraduationCap,
     title: "Academic Institutions",
     detail: "Research-backed training curricula in agronomy, horticulture, nutrition, and sustainable development.",
   },
   {
+    num: "02",
     icon: Briefcase,
     title: "Corporate Leadership",
     detail: "Strategic advisory, digital growth frameworks, and structured career readiness mentorship.",
   },
   {
+    num: "03",
     icon: Landmark,
     title: "Government Bodies",
     detail: "Alignment with public rural welfare priorities, institutional convergence, and grassroots mobilization.",
   },
   {
+    num: "04",
     icon: Award,
     title: "Seasoned Veterans",
     detail: "Decades of banking, media, and field execution experience guiding locally owned livelihoods.",
@@ -104,9 +103,24 @@ const consortiumPillars = [
 ];
 
 const gallery = [
-  { src: workshopImage, alt: "Community members attending a training programme", label: "Community Training" },
-  { src: womenImage, alt: "Women participating in a welfare programme", label: "Women Empowerment" },
-  { src: meetingImage, alt: "Trust members discussing programme plans", label: "Strategy & Mentorship" },
+  {
+    src: focusAgricultureImg,
+    alt: "Agronomy specialist consulting farmers in the field",
+    tag: "Field Advisory",
+    label: "Agricultural Extension",
+  },
+  {
+    src: focusEmpowermentImg,
+    alt: "Women self-help group members planning livelihoods",
+    tag: "SHG Collective",
+    label: "Women Empowerment",
+  },
+  {
+    src: focusEducationImg,
+    alt: "Structured youth workshops and skill mentorship",
+    tag: "Youth Readiness",
+    label: "Education & Career Mentorship",
+  },
 ];
 
 function MemberPortrait({ image, name, initials, variant = "expert" }) {
@@ -115,8 +129,8 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
   if (image) {
     return (
       <div
-        className={`relative shrink-0 overflow-hidden rounded-md border border-[#c8ad72]/45 bg-[#1e293b] shadow-sm ${
-          isChief ? "h-56 w-full sm:h-64 sm:w-56" : "h-24 w-24 sm:h-28 sm:w-28"
+        className={`relative shrink-0 overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#fafaf9] shadow-xs ${
+          isChief ? "h-20 w-20 sm:h-60 sm:w-52" : "h-14 w-14 sm:h-24 sm:w-24"
         }`}
       >
         <img
@@ -130,37 +144,34 @@ function MemberPortrait({ image, name, initials, variant = "expert" }) {
 
   return (
     <div
-      className={`relative flex shrink-0 flex-col items-center justify-center overflow-hidden rounded-md border border-dashed ${
-        isChief
-          ? "h-52 w-full border-[#c8ad72]/40 bg-[#1e293b] text-[#d6be8a] sm:h-64 sm:w-56"
-          : "h-24 w-24 border-[#cbd5e1] bg-[#f8fafc] text-[#0f172a] sm:h-28 sm:w-28"
+      className={`relative flex shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border border-[#e2e8f0] bg-white ${
+        isChief ? "h-16 w-16 rounded-full sm:h-60 sm:w-52 sm:rounded-xl shadow-xs" : "h-14 w-14 bg-[#fafaf9] sm:h-24 sm:w-24"
       }`}
-      aria-label={`${name} portrait placeholder`}
+      aria-label={`${name} monogram`}
     >
-      <span
-        className={`font-extrabold tracking-tight ${
-          isChief ? "text-4xl text-[#d6be8a]" : "text-2xl text-[#0f172a]"
+      <div
+        className={`flex items-center justify-center rounded-full border border-[#c8ad72]/35 bg-[#fafaf9] font-extrabold tracking-tight text-[#0f172a] ${
+          isChief ? "h-12 w-12 text-base sm:h-20 sm:w-20 sm:text-2xl" : "h-10 w-10 text-sm sm:h-12 sm:w-12 sm:text-lg"
         }`}
       >
         {initials}
-      </span>
-      <span
-        className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
-          isChief
-            ? "bg-white/10 text-slate-200"
-            : "bg-white/80 text-[#475569]"
-        }`}
-      >
-        <UserRound size={10} />
-        Photo slot
-      </span>
+      </div>
+      {isChief && (
+        <span className="mt-3 hidden text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f7239] sm:inline">
+          Chief Trustee
+        </span>
+      )}
     </div>
   );
 }
 
 export default function TeamPage() {
+  const pageRef = useRef(null);
+  useHomeGsapSection(pageRef);
+
   return (
-    <>
+    <div ref={pageRef} className="overflow-x-clip bg-[#fafaf9]">
+      {/* Original PageHeader Preserved */}
       <PageHeader
         eyebrow="Leadership & expertise"
         title="Meet the"
@@ -172,54 +183,62 @@ export default function TeamPage() {
       />
 
       {/* =========================================
-          1. CHIEF TRUSTEE DETAILED SPOTLIGHT
+          1. CHIEF TRUSTEE SPOTLIGHT (LIGHT CORPORATE CARD)
           ========================================= */}
-      <section className="bg-white px-5 py-16 md:py-24">
+      <section className="bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8" data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-              <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+          <div className="mb-6 sm:mb-8" data-gsap="left">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
               Trust leadership
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
-              Guiding vision &amp; stewardship
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
+              Guiding vision &amp; <span className="text-[#8f7239]">stewardship.</span>
             </h2>
           </div>
 
           <div
-            className={`${SPOTLIGHT_CARD_CLASS} relative overflow-hidden rounded-lg border border-white/10 bg-[#0f172a] p-6 text-white shadow-lg sm:p-10`}
-            data-reveal="scale"
-            style={{ "--spotlight-color": "rgb(200 173 114 / 10%)" }}
-            onPointerMove={(e) => handleSpotlightMove(e)}
+            data-gsap="up"
+            className="rounded-xl border border-[#e2e8f0] bg-[#fafaf9] p-5 shadow-sm sm:p-10"
           >
-            <div className="relative z-10 flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-10">
-              <MemberPortrait
-                image={chiefTrustee.image}
-                name={chiefTrustee.name}
-                initials={chiefTrustee.initials}
-                variant="chief"
-              />
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
+              <div className="flex items-center gap-4 sm:block">
+                <MemberPortrait
+                  image={chiefTrustee.image}
+                  name={chiefTrustee.name}
+                  initials={chiefTrustee.initials}
+                  variant="chief"
+                />
+                <div className="sm:hidden">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#8f7239]">
+                    {chiefTrustee.designation}
+                  </div>
+                  <h3 className="mt-1.5 text-xl font-bold tracking-tight text-[#0f172a]">
+                    {chiefTrustee.name}
+                  </h3>
+                </div>
+              </div>
 
-              <div className="flex-1">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#c8ad72]/35 bg-[#c8ad72]/12 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#e5d3a7]">
+              <div className="min-w-0 flex-1">
+                <div className="hidden items-center gap-2 rounded-full border border-[#e2e8f0] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#8f7239] sm:inline-flex">
                   {chiefTrustee.designation}
                 </div>
 
-                <h3 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+                <h3 className="mt-4 hidden text-3xl font-bold tracking-tight text-[#0f172a] sm:block sm:text-4xl">
                   {chiefTrustee.name}
                 </h3>
-                <p className="mt-1 text-sm font-semibold text-[#d6be8a] sm:text-base">
+                <p className="text-xs font-semibold text-[#8f7239] sm:mt-1.5 sm:text-base">
                   {chiefTrustee.headline}
                 </p>
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#475569] sm:mt-4 sm:line-clamp-none sm:max-w-3xl sm:text-base">
                   {chiefTrustee.bio}
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {chiefTrustee.focusTags.map((tag) => (
+                <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
+                  {chiefTrustee.focusTags.map((tag, tagIdx) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium text-slate-100"
+                      className={`${tagIdx >= 2 ? "hidden sm:inline-flex" : "inline-flex"} rounded-full border border-[#e2e8f0] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#0f172a] sm:px-3.5 sm:py-1 sm:text-xs`}
                     >
                       {tag}
                     </span>
@@ -232,123 +251,123 @@ export default function TeamPage() {
       </section>
 
       {/* =========================================
-          2. DETAILED EXPERT PROFILES (With Photo Slots)
+          2. DOMAIN SPECIALISTS GRID
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-10 sm:px-5 sm:py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-            <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+          <div className="mb-7 flex flex-col gap-3 sm:mb-10 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-4">
+            <div className="min-w-0" data-gsap="left">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] shadow-sm sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
                 Domain specialists
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
-                A Team of Experts with{" "}
-                <span className="text-[#8f7239]">Proven Experience</span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-[2.65rem]">
+                A team of experts with{" "}
+                <span className="text-[#8f7239]">proven experience.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
+
+            <p className="max-w-md text-xs leading-relaxed text-[#475569] sm:text-sm md:text-base" data-gsap="right">
               Multidisciplinary mentors driving training, workshops, digital enablement, and community capacity building.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-2" data-gsap-group>
             {experts.map((expert, index) => (
-              <div
+              <article
                 key={expert.name}
-                data-reveal="scale"
-                style={{ transitionDelay: `${index * 70}ms` }}
+                data-gsap-item
+                className="group flex h-full min-w-0 flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-xs transition-colors duration-300 hover:border-[#cbd5e1] sm:p-7"
               >
-                <article
-                  className={`${SPOTLIGHT_CARD_CLASS} group relative flex h-full flex-col justify-between rounded-md border border-[#e2e8f0] bg-white p-6 shadow-2xs transition-colors duration-300 hover:border-[#94a3b8] hover:shadow-md sm:p-7`}
-                  style={{ "--spotlight-color": "rgb(143 114 57 / 8%)" }}
-                  onPointerMove={(e) => handleSpotlightMove(e)}
-                >
-                  <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div>
+                  <div className="flex flex-row items-start gap-3.5 sm:gap-5">
                     <MemberPortrait
                       image={expert.image}
                       name={expert.name}
                       initials={expert.initials}
                     />
 
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                        <span className="truncate text-[10px] font-bold uppercase tracking-[0.13em] text-[#8f7239] sm:text-[11px]">
                           {expert.domain}
                         </span>
-                        <span className="text-xl font-black text-[#0f172a]/10">
+                        <span className="shrink-0 text-sm font-extrabold text-[#cbd5e1] sm:text-lg">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
 
-                      <h3 className="mt-1 text-xl font-bold text-[#0f172a] transition-colors group-hover:text-[#8f7239] sm:text-2xl">
+                      <h3 className="mt-0.5 text-lg font-bold text-[#0f172a] transition-colors group-hover:text-[#8f7239] sm:mt-1 sm:text-2xl">
                         {expert.name}
                       </h3>
-                      <p className="mt-1 text-xs font-semibold leading-relaxed text-[#475569] sm:text-sm">
+                      <p className="mt-0.5 line-clamp-2 text-xs font-semibold leading-relaxed text-[#475569] sm:mt-1 sm:line-clamp-none sm:text-sm">
                         {expert.role}
                       </p>
-                      <div className="mt-3 h-0.5 w-10 rounded-full bg-[#8f7239] transition-all duration-300 group-hover:w-20" />
+                      <div className="mt-2 h-0.5 w-8 rounded-full bg-[#c8ad72] transition-all duration-300 group-hover:w-16 sm:mt-3 sm:w-10" />
                     </div>
                   </div>
 
-                  <p className="relative z-10 mt-5 text-sm leading-relaxed text-[#475569]">
-                    {expert.summary}
-                  </p>
+                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#475569] sm:mt-5 sm:line-clamp-none sm:text-sm">{expert.summary}</p>
+                </div>
 
-                  <div className="relative z-10 mt-5 flex flex-wrap gap-2 border-t border-[#e2e8f0] pt-4">
-                    {expert.highlights.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#f8fafc] px-3 py-1 text-xs font-medium text-[#0f172a]"
-                      >
-                        <CheckCircle2 size={12} className="text-[#8f7239]" />
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </div>
+                <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-[#e2e8f0] pt-3 sm:mt-5 sm:gap-2 sm:pt-4">
+                  {expert.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-2.5 py-0.5 text-[11px] font-medium text-[#0f172a] sm:gap-1.5 sm:px-3 sm:py-1 sm:text-xs"
+                    >
+                      <CheckCircle2 size={11} className="shrink-0 text-[#8f7239] sm:h-3 sm:w-3" />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* =========================================
-          3. ADVISORY CONSORTIUM MODEL (PDF Page 4)
+          3. ADVISORY CONSORTIUM MODEL (CLEAN LIGHT SURFACE)
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#1e335a] bg-[#111c33] px-5 py-16 text-white md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#d6be8a]">
-                <Sprout size={15} />
+          <div className="mb-7 grid gap-4 sm:mb-12 sm:gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <div className="min-w-0" data-gsap="left">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                <Sprout size={13} className="text-[#8f7239]" />
                 Consortium strength
-              </p>
-              <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              </div>
+              <h2 className="text-2xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-[2.65rem]">
                 An elite consortium backing{" "}
-                <span className="text-[#d6be8a]">grassroots execution.</span>
+                <span className="text-[#8f7239]">grassroots execution.</span>
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-slate-200 sm:text-base" data-reveal="right">
-              Our diverse talent pool is strategically deployed to deliver high-impact training, workshops, and mentorship—equipping farmers, youth, and women with specialized skills for scalable self-employment models.
+
+            <p className="text-xs leading-relaxed text-[#475569] sm:text-base" data-gsap="right">
+              Our diverse talent pool is strategically deployed to deliver high-impact training, workshops, and
+              mentorship — equipping farmers, youth, and women with specialized skills for scalable self-employment
+              models.
             </p>
           </div>
 
-          <div className="grid gap-6 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-            {consortiumPillars.map((pillar, index) => {
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" data-gsap-group>
+            {consortiumPillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.title}
-                  data-reveal
-                  style={{ transitionDelay: `${index * 70}ms` }}
-                  className="border-l-2 border-[#c8ad72]/45 pl-4"
+                  data-gsap-item
+                  className="group min-w-0 rounded-xl border border-[#e2e8f0] bg-[#fafaf9] p-3.5 transition-colors hover:border-[#cbd5e1] hover:bg-white sm:p-6"
                 >
-                  <Icon size={22} className="text-[#d6be8a]" />
-                  <h3 className="mt-3 text-lg font-bold text-white">{pillar.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                    {pillar.detail}
-                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors group-hover:bg-[#0f172a] group-hover:text-white sm:h-10 sm:w-10">
+                      <Icon size={16} className="sm:h-[18px] sm:w-[18px]" />
+                    </span>
+                    <span className="text-[11px] font-bold text-[#94a3b8] sm:text-xs">{pillar.num}</span>
+                  </div>
+                  <h3 className="mt-3 text-sm font-bold text-[#0f172a] sm:mt-4 sm:text-lg">{pillar.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#475569] sm:mt-1.5 sm:line-clamp-none sm:text-sm">{pillar.detail}</p>
                 </div>
               );
             })}
@@ -357,52 +376,59 @@ export default function TeamPage() {
       </section>
 
       {/* =========================================
-          4. FIELD MOMENTS GALLERY + MENTOR CTA
+          4. WORKSHOPS & FIELD MENTORSHIP + CTA
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-10 sm:px-5 sm:py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+          <div className="mb-7 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0" data-gsap="left">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] shadow-sm sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
                 Experts in action
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
                 Workshops &amp; field mentorship
               </h2>
             </div>
+
             <Link
               to="/partner"
-              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b]`}
-              data-reveal="right"
+              data-gsap="right"
+              className={`${BTN_SHIMMER_CLASS} group inline-flex w-fit items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-xs`}
             >
               Join as a Mentor or Partner
-              <ArrowRight size={15} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={14} className="text-[#d6be8a] transition-transform group-hover:translate-x-1 sm:h-[15px] sm:w-[15px]" />
             </Link>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {gallery.map((item, index) => (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3" data-gsap-group>
+            {gallery.map((item, idx) => (
               <div
                 key={item.label}
-                data-reveal="image"
-                style={{ transitionDelay: `${index * 90}ms` }}
-                className="group relative overflow-hidden rounded-md border border-[#e2e8f0] shadow-sm"
+                data-gsap-item
+                className={`group min-w-0 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white p-2 shadow-sm transition-colors hover:border-[#cbd5e1] sm:p-2.5 ${
+                  idx === 0 ? "col-span-2 md:col-span-1" : ""
+                }`}
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className={OSCAR_BORDER_CLASS} />
-                <span className="absolute bottom-4 left-4 z-10 rounded-md border border-[#e2e8f0] bg-white/92 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
-                  {item.label}
-                </span>
+                <div className={`${idx === 0 ? "aspect-[16/9] md:aspect-[4/3]" : "aspect-[4/3]"} overflow-hidden rounded-lg bg-[#e2e8f0]`}>
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="px-1.5 pb-1 pt-2.5 sm:px-2 sm:pb-1.5 sm:pt-3.5">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8f7239] sm:text-[10px]">
+                    {item.tag}
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold text-[#0f172a] sm:text-sm">{item.label}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -25,23 +25,23 @@ export default function CoreImpact() {
 
   return (
     <section
-      className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}
+      className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t border-[#e2e8f0] bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24`}
       id="core-impact"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-5 grid gap-3 md:mb-9 md:grid-cols-[1.05fr_.95fr] md:items-end lg:mb-12">
+        <div className="mb-5 grid gap-2 md:mb-9 md:grid-cols-[1.05fr_.95fr] md:items-end lg:mb-12">
           <div data-reveal="left">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-              <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+            <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.15em] text-[#8f7239] sm:mb-3 sm:text-xs">
+              <span className="h-px w-6 bg-[#8f7239] sm:w-7" data-reveal="line"></span>
               Our purpose
             </p>
-            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-2xl text-2xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
               Brothers &amp; Associates{" "}
               <span className="text-[#8f7239]">Welfare Trust</span>
             </h2>
           </div>
           <p
-            className="max-w-md text-base leading-relaxed text-[#475569] md:justify-self-end md:text-lg"
+            className="max-w-md text-xs leading-relaxed text-[#475569] sm:text-base md:justify-self-end md:text-lg"
             data-reveal="right"
             style={{ transitionDelay: "90ms" }}
           >
@@ -50,7 +50,7 @@ export default function CoreImpact() {
         </div>
 
         <div
-          className="relative overflow-hidden rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-5 shadow-xs sm:p-7 lg:p-10"
+          className="relative overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#fafaf9] p-4 shadow-xs sm:p-7 lg:p-10"
           data-reveal="scale"
         >
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between lg:mb-8">

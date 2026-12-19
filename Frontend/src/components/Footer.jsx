@@ -136,14 +136,32 @@ export default function Footer() {
                   <a className="mt-0.5 block transition-colors hover:text-white" href="mailto:trust.bawt@outlook.com">trust.bawt@outlook.com</a>
                 </div>
               </div>
-              <a className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-white" href="https://www.brothersandassociates.in">
+              <a
+                className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-white"
+                href="https://www.brothersandassociates.in"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/[0.06] text-[#d6be8a] transition-transform duration-300 group-hover:scale-105" aria-hidden="true">↗</span>
                 <span><span className="mb-1 block text-xs text-slate-400">Website</span>brothersandassociates.in</span>
               </a>
-              <div className="group flex items-start gap-3 text-sm text-slate-300">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/[0.06] text-[#d6be8a]" aria-hidden="true">⌖</span>
-                <span><span className="mb-1 block text-xs text-slate-400">Registered office</span>23 Mahfooz Nagar, Near SBI Bhitauli Sitapur Rd, Lucknow, Uttar Pradesh 226013</span>
-              </div>
+              <a
+                className="group flex items-start gap-3 text-xs text-slate-300 transition-colors hover:text-white sm:text-sm"
+                href="https://www.google.com/maps/search/?api=1&query=26.931198076635923,80.93134457544005"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="View location on Google Maps"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/[0.06] text-[#d6be8a] transition-transform duration-300 group-hover:scale-105" aria-hidden="true">⌖</span>
+                <span>
+                  <span className="mb-1 block text-xs text-slate-400">
+                    Registered office <span className="text-[#d6be8a] opacity-80 group-hover:opacity-100">· Map ↗</span>
+                  </span>
+                  <span className="underline-offset-4 group-hover:underline">
+                    23 Mahfooz Nagar, Near SBI Bhitauli Sitapur Rd, Lucknow, Uttar Pradesh 226013
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
         </div>

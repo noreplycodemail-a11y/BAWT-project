@@ -50,23 +50,23 @@ export default function ContactPage() {
         description="Reach out for CSR collaborations, community training workshops, institutional partnerships, or volunteering opportunities."
       />
 
-      <section className={`${SECTION_SEAM_CLASS} border-t-2 border-[#e2e8f0] bg-white px-5 py-16 md:py-24`}>
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
+      <section className={`${SECTION_SEAM_CLASS} border-t border-[#e2e8f0] bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24`}>
+        <div className="mx-auto grid max-w-7xl gap-8 sm:gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
           {/* Contact Information (Second on mobile, Left on desktop) */}
-          <div data-reveal="left" className="order-2 lg:order-1">
-            <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-              <span className="h-px w-7 bg-[#8f7239]"></span>
+          <div data-reveal="left" className="min-w-0 order-2 lg:order-1">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
               Get in touch
-            </p>
-            <h2 className="text-3xl font-bold leading-tight text-[#0f172a] sm:text-4xl">
+            </div>
+            <h2 className="text-2xl font-bold leading-tight text-[#0f172a] sm:text-4xl">
               Connect with Brothers &amp; Associates Welfare Trust
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+            <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#475569] sm:mt-4 sm:line-clamp-none sm:text-base">
               We collaborate with corporate CSR teams, academic specialists, and local community institutions to build scalable, locally owned welfare initiatives.
             </p>
 
-            <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs transition-colors hover:border-[#94a3b8]">
+            <div className="mt-5 space-y-3 sm:mt-8 sm:space-y-4">
+              <div className="flex items-start gap-3 rounded-xl border border-[#e2e8f0] bg-[#fafaf9] p-3.5 shadow-2xs transition-colors hover:border-[#cbd5e1] sm:gap-4 sm:bg-white sm:p-4">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a]">
                   <Mail size={18} />
                 </span>
@@ -96,29 +96,47 @@ export default function ContactPage() {
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a]">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=26.931198076635923,80.93134457544005"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-4 rounded-md border border-[#e2e8f0] bg-white p-4 shadow-2xs transition-colors hover:border-[#94a3b8]"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#0f172a] text-[#d6be8a] transition-transform duration-300 group-hover:scale-105">
                   <MapPin size={18} />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">Registered Office</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-[#334155]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#8f7239]">
+                    Registered Office <span className="font-semibold text-[#64748b] group-hover:text-[#0f172a]">· Open Maps ↗</span>
+                  </p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-[#334155] group-hover:text-[#0f172a]">
                     23 Mahfooz Nagar, Near SBI Bhitauli Sitapur Rd, Lucknow, Uttar Pradesh 226013
                   </p>
                 </div>
-              </div>
+              </a>
             </div>
 
             <div className="mt-6 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-4 text-xs text-[#0f172a]">
               <strong className="text-[#8f7239]">Credentials:</strong> Section 8 Non-Profit · CSR-1 Registered · Reg. No. 136/2023 · NGO Darpan ID: UP/2025/0623357
             </div>
+
+            <div className="mt-5 overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#fafaf9] p-2 shadow-xs sm:mt-6">
+              <iframe
+                title="Brothers & Associates Welfare Trust — Near SBI Bhitoli Khurd, Lucknow"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.126683168164!2d80.93134457544005!3d26.931198076635923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399956f84e41f635%3A0xe9658dcc88adcbd7!2sState%20Bank%20of%20India%2C%20Bhitoli%20Khurd!5e0!3m2!1sen!2sin!4v1797676125925!5m2!1sen!2sin"
+                className="h-48 w-full rounded-lg border-0 sm:h-64"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
 
           {/* Inquiry Form (First on mobile, Right on desktop) */}
-          <div data-reveal="right" className="order-1 lg:order-2">
+          <div data-reveal="right" className="min-w-0 order-1 lg:order-2">
             <form
               onSubmit={handleSubmit}
-              className="rounded-md border border-[#e2e8f0] bg-white p-6 shadow-md sm:p-8"
+              className="rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-md sm:p-8"
             >
               <h3 className="text-xl font-bold text-[#0f172a] sm:text-2xl">
                 Send a partnership inquiry

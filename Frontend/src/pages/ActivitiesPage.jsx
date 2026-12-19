@@ -188,25 +188,29 @@ export default function ActivitiesPage() {
       {/* =========================================
           1. INTERACTIVE 5-PROGRAM DEEP DIVE
           ========================================= */}
-      <section id="focus-title" className="scroll-mt-20 bg-white px-5 py-16 md:py-24">
+      <section id="focus-title" className="scroll-mt-20 bg-white px-4 py-10 sm:px-5 sm:py-16 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:mb-8 md:mb-12 md:flex-row md:items-end md:justify-between md:gap-4">
             <div data-reveal="left">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
-                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#fafaf9] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
                 Program blueprint
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
                 Explore our <span className="text-[#8f7239]">five core tracks</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#475569] md:text-base" data-reveal="right">
+            <p className="max-w-md text-xs leading-relaxed text-[#475569] sm:text-sm md:text-base" data-reveal="right">
               Select a program area to view specific field interventions and target communities.
             </p>
           </div>
 
-          {/* Interactive Tabs */}
-          <div className="mb-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Program tracks">
+          {/* Interactive Tabs (Horizontal scroll strip on phone) */}
+          <div
+            className="-mx-4 mb-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mb-8 sm:flex-wrap sm:gap-2.5 sm:px-0 sm:pb-0"
+            role="tablist"
+            aria-label="Program tracks"
+          >
             {programTracks.map((track) => {
               const Icon = track.icon;
               const isSelected = track.id === activeTrack.id;
@@ -217,13 +221,13 @@ export default function ActivitiesPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTrackId(track.id)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-bold transition-all duration-300 sm:text-sm ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition-all duration-300 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${
                     isSelected
                       ? "border-[#0f172a] bg-[#0f172a] text-[#d6be8a] shadow-sm"
-                      : "border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#94a3b8] hover:bg-white"
+                      : "border-[#e2e8f0] bg-[#fafaf9] text-[#0f172a] hover:border-[#94a3b8] hover:bg-white"
                   }`}
                 >
-                  <Icon size={16} />
+                  <Icon size={15} className="sm:h-4 sm:w-4" />
                   {track.tab}
                 </button>
               );
@@ -233,55 +237,54 @@ export default function ActivitiesPage() {
           {/* Active Track Detail Panel */}
           <div
             key={activeTrack.id}
-            className="grid items-stretch overflow-hidden rounded-md border border-[#e2e8f0] bg-[#f8fafc] shadow-sm lg:grid-cols-[1fr_1.05fr] animate-[hero-mask-up_380ms_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="grid items-stretch overflow-hidden rounded-xl border border-[#e2e8f0] bg-[#fafaf9] shadow-sm lg:grid-cols-[1fr_1.05fr] animate-[hero-mask-up_380ms_cubic-bezier(0.22,1,0.36,1)_both]"
           >
-            <div className="group relative min-h-[260px] overflow-hidden bg-white lg:min-h-[380px]">
+            <div className="group relative aspect-[16/10] overflow-hidden bg-white lg:aspect-auto lg:min-h-[380px]">
               <img
                 src={activeTrack.image}
                 alt={activeTrack.title}
                 className={`h-full w-full object-cover ${activeTrack.position} transition-transform duration-700 ease-out group-hover:scale-105`}
               />
-              <div className={OSCAR_BORDER_CLASS} />
-              <div className="absolute bottom-5 left-5 right-5 z-10">
-                <span className="inline-block rounded-full border border-[#e2e8f0] bg-white/92 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
+              <div className="absolute bottom-3 left-3 right-3 z-10 sm:bottom-5 sm:left-5 sm:right-5">
+                <span className="inline-block rounded-full border border-[#e2e8f0] bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
                   {activeTrack.audience}
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-8 lg:p-10">
               <div>
-                <h3 className="text-2xl font-bold text-[#0f172a] sm:text-3xl">
+                <h3 className="text-xl font-bold text-[#0f172a] sm:text-3xl">
                   {activeTrack.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#475569] sm:mt-3 sm:line-clamp-none sm:text-base">
                   {activeTrack.summary}
                 </p>
 
-                <h4 className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                <h4 className="mt-5 text-[11px] font-bold uppercase tracking-[.15em] text-[#8f7239] sm:mt-6 sm:text-xs">
                   Key Interventions
                 </h4>
-                <ul className="mt-3 space-y-3 border-t border-[#e2e8f0] pt-4">
+                <ul className="mt-2.5 space-y-2.5 border-t border-[#e2e8f0] pt-3 sm:mt-3 sm:space-y-3 sm:pt-4">
                   {activeTrack.interventions.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1e293b]">
-                      <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#8f7239]" />
+                    <li key={point} className="flex items-start gap-2 text-xs leading-relaxed text-[#1e293b] sm:gap-2.5 sm:text-sm">
+                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#8f7239] sm:h-[17px] sm:w-[17px]" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#e2e8f0] pt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#e2e8f0] pt-5 sm:mt-8 sm:gap-3 sm:pt-6">
                 <Link
                   to={`/activities/${activeTrack.id}`}
-                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b]`}
+                  className={`${BTN_SHIMMER_CLASS} group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1e293b] sm:px-6 sm:py-3 sm:text-xs`}
                 >
                   Open Dedicated Page
-                  <ArrowRight size={15} className="text-[#d6be8a] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight size={14} className="text-[#d6be8a] transition-transform group-hover:translate-x-1 sm:h-[15px] sm:w-[15px]" />
                 </Link>
                 <Link
                   to="/partner"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition-colors hover:border-[#0f172a]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#0f172a] transition-colors hover:border-[#0f172a] sm:px-5 sm:py-3 sm:text-xs"
                 >
                   Collaborate
                 </Link>
@@ -294,29 +297,57 @@ export default function ActivitiesPage() {
       {/* =========================================
           2. FIELD DELIVERY METHODOLOGY (Clean Light Feature)
           ========================================= */}
-      <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t-2 border-[#e2e8f0] bg-white px-5 py-16 text-[#0f172a] md:py-24`}>
+      <section className={`${SECTION_SEAM_CLASS} scroll-mt-20 border-t border-[#e2e8f0] bg-[#f3f2ee] px-4 py-10 text-[#0f172a] sm:px-5 sm:py-16 md:py-24`}>
         <div className="mx-auto max-w-7xl">
           {/* Header Row */}
-          <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#e2e8f0] pb-8 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e2e8f0] pb-6 sm:mb-10 sm:gap-6 sm:pb-8 lg:mb-12 lg:flex-row lg:items-end">
             <div data-reveal="left" className="max-w-2xl">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#8f7239]">
-                <span className="h-px w-7 bg-[#8f7239]" data-reveal="line"></span>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] shadow-sm sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239]"></span>
                 On-ground execution
-              </p>
-              <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
+              </div>
+              <h2 className="text-2xl font-bold leading-tight tracking-tight text-[#0f172a] sm:text-4xl lg:text-5xl">
                 How every initiative <span className="text-[#8f7239]">reaches the field</span>
               </h2>
             </div>
 
-            <p className="max-w-md text-sm leading-relaxed text-[#475569] sm:text-base" data-reveal="right">
+            <p className="max-w-md text-xs leading-relaxed text-[#475569] sm:text-base" data-reveal="right">
               Select any stage below to see how our team moves from local listening to long-term community ownership.
             </p>
           </div>
 
+          {/* Mobile Compact 4-Step Pills (Replaces Tall Stack on Phone) */}
+          <div className="mb-4 grid grid-cols-4 gap-1.5 lg:hidden" role="tablist" aria-label="Execution stages">
+            {deliveryModel.map((item, idx) => {
+              const isActive = activeStepIndex === idx;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveStepIndex(idx)}
+                  className={`rounded-lg border px-2 py-2.5 text-center transition-colors ${
+                    isActive
+                      ? "border-[#0f172a] bg-[#0f172a] text-white shadow-xs"
+                      : "border-[#e2e8f0] bg-white text-[#475569]"
+                  }`}
+                >
+                  <span className={`block text-[10px] font-bold ${isActive ? "text-[#d6be8a]" : "text-[#8f7239]"}`}>
+                    {item.step}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] font-semibold">
+                    {item.tag.split(" ")[0]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Interactive Split Layout */}
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-            {/* Left: Interactive Connected 4-Stage Rail */}
-            <div className="relative space-y-2 pl-6 sm:pl-8 before:absolute before:left-[11px] before:top-6 before:bottom-6 before:w-px before:bg-[#cbd5e1] sm:before:left-[13px]">
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+            {/* Desktop Left: Interactive Connected 4-Stage Rail */}
+            <div className="relative hidden space-y-2 pl-8 before:absolute before:left-[13px] before:top-6 before:bottom-6 before:w-px before:bg-[#cbd5e1] lg:block">
               {deliveryModel.map((item, index) => {
                 const Icon = item.icon;
                 const isActive = activeStepIndex === index;
@@ -393,9 +424,9 @@ export default function ActivitiesPage() {
             </div>
 
             {/* Right: Dynamic Field Visual Frame synced with Active Stage */}
-            <div data-reveal="image">
-              <div className="relative overflow-hidden rounded-md border border-[#e2e8f0] bg-white shadow-xl">
-                <div className="relative aspect-[4/3] overflow-hidden">
+            <div data-reveal="image" className="min-w-0">
+              <div className="relative overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm sm:shadow-xl">
+                <div className="relative aspect-[16/11] overflow-hidden sm:aspect-[4/3]">
                   {deliveryModel.map((item, idx) => {
                     const isCurrent = idx === activeStepIndex;
                     return (
@@ -410,23 +441,21 @@ export default function ActivitiesPage() {
                     );
                   })}
 
-                  <div className={OSCAR_BORDER_CLASS} />
-
                   {/* Top Stage Counter Pill */}
-                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white/92 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm">
-                    <span className="h-2 w-2 rounded-full bg-[#8f7239]" />
+                  <div className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f172a] shadow-xs backdrop-blur-sm sm:left-4 sm:top-4 sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8f7239] sm:h-2 sm:w-2" />
                     Stage {activeStep.step} of 04
                   </div>
 
-                  {/* Bottom Active Stage Info (Frosted Light Card - Zero Dark Overlay) */}
-                  <div className="absolute inset-x-3 bottom-3 z-10 rounded-lg border border-white/80 bg-white/92 p-4 shadow-sm backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:p-5">
-                    <p className="text-[11px] font-bold uppercase tracking-[.15em] text-[#8f7239]">
+                  {/* Bottom Active Stage Info (Compact on Phone) */}
+                  <div className="absolute inset-x-2.5 bottom-2.5 z-10 rounded-lg border border-white/80 bg-white/95 p-3 shadow-sm backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:p-5">
+                    <p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#8f7239] sm:text-[11px]">
                       {activeStep.tag}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-[#0f172a] sm:text-2xl">
+                    <h3 className="mt-0.5 text-sm font-bold text-[#0f172a] sm:mt-1 sm:text-2xl">
                       {activeStep.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#475569] sm:text-sm">
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-[#475569] sm:mt-1 sm:line-clamp-none sm:text-sm">
                       {activeStep.highlight}
                     </p>
 

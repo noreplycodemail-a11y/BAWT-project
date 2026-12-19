@@ -11,8 +11,8 @@ export default function PageHeader({
   bgPosition = "object-center",
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#111c33] px-5 py-16 text-white md:py-24">
-      {/* Background Image + Emerald Readability Gradient */}
+    <section className="relative overflow-hidden bg-[#111c33] px-4 py-9 text-white sm:px-5 sm:py-16 md:py-24">
+      {/* Background Image + Readability Gradient */}
       {bgImage ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <img
@@ -38,7 +38,7 @@ export default function PageHeader({
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-white/80">
+        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-medium text-white/80 sm:mb-5 sm:text-xs">
           <Link to="/" className="transition-colors hover:text-[#d6be8a]">
             Home
           </Link>
@@ -54,18 +54,18 @@ export default function PageHeader({
           <span className="text-[#d6be8a]">{breadcrumb}</span>
         </nav>
 
-        <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#d6be8a]">
-          <span className="h-px w-6 bg-[#d6be8a]"></span>
+        <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#d6be8a] sm:mb-3 sm:text-xs">
+          <span className="h-px w-5 bg-[#d6be8a] sm:w-6"></span>
           {eyebrow}
         </p>
 
-        <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-6xl">
+        <h1 className="max-w-3xl text-2xl font-extrabold leading-tight tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-6xl">
           {title}{" "}
           {highlight && <span className="text-[#d6be8a]">{highlight}</span>}
         </h1>
 
         {description && (
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:text-base md:text-lg">
+          <p className="mt-2.5 max-w-2xl line-clamp-2 text-xs leading-relaxed text-slate-100 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mt-4 sm:line-clamp-none sm:text-base md:text-lg">
             {description}
           </p>
         )}
